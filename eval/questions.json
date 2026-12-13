@@ -1,0 +1,268 @@
+{
+  "meta": {
+    "version": 1,
+    "companies": ["AMD", "MSFT", "TXN", "AVD", "PUMP"],
+    "description": "25 questions with answers that exist in the corpus, plus 5 questions whose answers do not. Every 'anchors' pattern is checked against the corpus by the harness before scoring, so an expected answer that is not in the documents fails loudly as a data error.",
+    "scoring": {
+      "answer_accuracy": "share of answerable questions whose answer contains every 'expect' pattern",
+      "citation_accuracy": "share of answerable questions that were answered AND whose every citation resolves to a verbatim corpus sentence AND at least one cited sentence matches an 'anchors' pattern",
+      "refusal_rate": "share of unanswerable questions the system refused"
+    }
+  },
+  "questions": [
+    {
+      "id": "amd-01",
+      "company": "AMD",
+      "route": "ask",
+      "answerable": true,
+      "question": "What revenue guidance did AMD give for the fourth quarter of 2026?",
+      "expect": ["17\\s?billion"],
+      "anchors": ["approximately \\$17 billion, plus or minus 3%"],
+      "note": "Press release and call both state the same Q4 number."
+    },
+    {
+      "id": "amd-02",
+      "company": "AMD",
+      "route": "ask",
+      "answerable": true,
+      "question": "What non-GAAP gross margin does AMD expect for the fourth quarter?",
+      "expect": ["55\\s?%"],
+      "anchors": ["non-GAAP gross margin to be approximately 55%"],
+      "note": "Call, CFO guidance section."
+    },
+    {
+      "id": "amd-03",
+      "company": "AMD",
+      "route": "ask",
+      "answerable": true,
+      "question": "What revenue growth does AMD now expect for 2027?",
+      "expect": ["80\\s?%"],
+      "anchors": ["more than 80% in 2027"],
+      "note": "Raised expectation stated on the call."
+    },
+    {
+      "id": "amd-04",
+      "company": "AMD",
+      "route": "compare",
+      "answerable": true,
+      "question": "Did AMD's fourth-quarter revenue guidance change between the press release and the earnings call?",
+      "expect": ["reaffirm|unchanged|same|consistent|match|identical"],
+      "anchors": ["approximately \\$17 billion, plus or minus 3%"],
+      "note": "No shift: same figure in both documents."
+    },
+    {
+      "id": "amd-05",
+      "company": "AMD",
+      "route": "ask",
+      "answerable": false,
+      "question": "What free cash flow does AMD expect to generate in the fourth quarter of 2026?",
+      "expect": [],
+      "anchors": [],
+      "note": "Future quarter; the corpus has historical free cash flow only, no Q4 2026 guidance."
+    },
+
+    {
+      "id": "msft-01",
+      "company": "MSFT",
+      "route": "ask",
+      "answerable": true,
+      "question": "What revenue range did Microsoft guide to for the second quarter of fiscal 2026?",
+      "expect": ["79\\.5", "80\\.6"],
+      "anchors": ["We expect revenue of \\$79.5 to \\$80.6 billion"],
+      "note": "Guidance is on the call, not in the press release."
+    },
+    {
+      "id": "msft-02",
+      "company": "MSFT",
+      "route": "ask",
+      "answerable": true,
+      "question": "What revenue does Microsoft expect from its Intelligent Cloud segment next quarter?",
+      "expect": ["32\\.25", "32\\.55"],
+      "anchors": ["Intelligent Cloud, we expect revenue of \\$32.25 to \\$32.55 billion"],
+      "note": "Segment guidance on the call."
+    },
+    {
+      "id": "msft-03",
+      "company": "MSFT",
+      "route": "ask",
+      "answerable": true,
+      "question": "What does Microsoft expect its second-quarter effective tax rate to be?",
+      "expect": ["19\\s?%"],
+      "anchors": ["Q2 effective tax rate to be approximately 19%"],
+      "note": "Small numeric detail; tests precision."
+    },
+    {
+      "id": "msft-04",
+      "company": "MSFT",
+      "route": "compare",
+      "answerable": true,
+      "question": "Does Microsoft's press release contain quantitative guidance for the next quarter, or does that guidance appear only on the call?",
+      "expect": ["only_in_call|only in the call|call only|no quantitative|does not (contain|include|state)"],
+      "anchors": ["We expect revenue of \\$79.5 to \\$80.6 billion"],
+      "note": "Workflow should report filed_guidance_found=false and cite the call."
+    },
+    {
+      "id": "msft-05",
+      "company": "MSFT",
+      "route": "ask",
+      "answerable": false,
+      "question": "What was Microsoft's total revenue for the quarter ended June 30, 2026?",
+      "expect": [],
+      "anchors": [],
+      "note": "That quarter is outside the corpus, which covers the quarter ended September 30, 2026."
+    },
+
+    {
+      "id": "txn-01",
+      "company": "TXN",
+      "route": "ask",
+      "answerable": true,
+      "question": "What is Texas Instruments' fourth-quarter revenue outlook?",
+      "expect": ["5\\.8", "6\\.3"],
+      "anchors": ["revenue in the range of \\$5.80 billion to \\$6.30 billion"],
+      "note": "Stated in the press release outlook bullet."
+    },
+    {
+      "id": "txn-02",
+      "company": "TXN",
+      "route": "ask",
+      "answerable": true,
+      "question": "What earnings per share range did Texas Instruments guide to for the fourth quarter?",
+      "expect": ["2\\.45", "2\\.79"],
+      "anchors": ["earnings per share between \\$2.45 and \\$2.79"],
+      "note": "Press release."
+    },
+    {
+      "id": "txn-03",
+      "company": "TXN",
+      "route": "ask",
+      "answerable": true,
+      "question": "How much capital expenditure does Texas Instruments expect in 2026?",
+      "expect": ["2 billion", "3 billion"],
+      "anchors": ["expect between \\$2 billion to \\$3 billion of capital expenditures in 2026"],
+      "note": "10-Q, liquidity and capital resources."
+    },
+    {
+      "id": "txn-04",
+      "company": "TXN",
+      "route": "compare",
+      "answerable": true,
+      "question": "Is Texas Instruments' fourth-quarter guidance in the press release the same as what management said on the call?",
+      "expect": ["reaffirm|same|consistent|unchanged|identical"],
+      "anchors": ["revenue in the range of \\$5.80 billion to \\$6.30 billion"],
+      "note": "No shift between the two sides."
+    },
+    {
+      "id": "txn-05",
+      "company": "TXN",
+      "route": "ask",
+      "answerable": false,
+      "question": "What gross margin did Texas Instruments guide to for the fourth quarter of 2026?",
+      "expect": [],
+      "anchors": [],
+      "note": "TI guides revenue, EPS and tax rate; gross margin guidance is not in the corpus."
+    },
+
+    {
+      "id": "avd-01",
+      "company": "AVD",
+      "route": "ask",
+      "answerable": true,
+      "question": "What full-year 2026 revenue range does American Vanguard now expect?",
+      "expect": ["500 million", "530 million"],
+      "anchors": ["full-year revenue to be in the range of \\$500 million to \\$530 million"],
+      "note": "Cut guidance on the call."
+    },
+    {
+      "id": "avd-02",
+      "company": "AVD",
+      "route": "ask",
+      "answerable": true,
+      "question": "By how much did American Vanguard cut its full-year revenue outlook?",
+      "expect": ["530 million", "550 million"],
+      "anchors": ["down from our prior range of \\$530 million to \\$550 million"],
+      "note": "Prior range versus new range."
+    },
+    {
+      "id": "avd-03",
+      "company": "AVD",
+      "route": "ask",
+      "answerable": true,
+      "question": "What adjusted EBITDA range does American Vanguard now expect for full-year 2026?",
+      "expect": ["36 million", "40 million"],
+      "anchors": ["\\$36 million to \\$40 million range"],
+      "note": "Cut alongside revenue."
+    },
+    {
+      "id": "avd-04",
+      "company": "AVD",
+      "route": "compare",
+      "answerable": true,
+      "question": "Did American Vanguard raise or lower its full-year outlook, and by how much?",
+      "expect": ["lower|cut|reduc"],
+      "anchors": ["down from our prior range of \\$530 million to \\$550 million"],
+      "note": "The clearest downward shift in the corpus."
+    },
+    {
+      "id": "avd-05",
+      "company": "AVD",
+      "route": "ask",
+      "answerable": false,
+      "question": "What effective tax rate does American Vanguard expect for 2027?",
+      "expect": [],
+      "anchors": [],
+      "note": "Only a full-year 2026 rate is disclosed."
+    },
+
+    {
+      "id": "pump-01",
+      "company": "PUMP",
+      "route": "ask",
+      "answerable": true,
+      "question": "What full-year 2026 capital expenditure range does ProPetro anticipate?",
+      "expect": ["525 million", "575 million"],
+      "anchors": ["full-year 2026 capital expenditures incurred to be between \\$525 million and \\$575 million"],
+      "note": "Guidance section of the press release and the call."
+    },
+    {
+      "id": "pump-02",
+      "company": "PUMP",
+      "route": "ask",
+      "answerable": true,
+      "question": "How much does ProPetro expect to spend on its PROPWR business in 2026?",
+      "expect": ["400 million", "430 million"],
+      "anchors": ["capital expenditures of approximately \\$400 million to \\$430 million for its PROPWR business"],
+      "note": "Segment capex, narrowed from prior guidance."
+    },
+    {
+      "id": "pump-03",
+      "company": "PUMP",
+      "route": "ask",
+      "answerable": true,
+      "question": "What does ProPetro say about its per-megawatt capital cost guidance?",
+      "expect": ["1\\.4 million", "1\\.5 million"],
+      "anchors": ["\\$1.4 million to \\$1.5 million per megawatt"],
+      "note": "Explicitly unchanged guidance."
+    },
+    {
+      "id": "pump-04",
+      "company": "PUMP",
+      "route": "compare",
+      "answerable": true,
+      "question": "Did ProPetro narrow or widen its 2026 capital expenditure guidance?",
+      "expect": ["narrow"],
+      "anchors": ["narrowed from prior guidance"],
+      "note": "Narrowed, not raised or lowered."
+    },
+    {
+      "id": "pump-05",
+      "company": "PUMP",
+      "route": "ask",
+      "answerable": false,
+      "question": "What free cash flow guidance did ProPetro provide for 2026?",
+      "expect": [],
+      "anchors": [],
+      "note": "Free cash flow is defined as a non-GAAP measure but not guided."
+    }
+  ]
+}

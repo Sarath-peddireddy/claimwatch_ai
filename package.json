@@ -1,0 +1,20 @@
+{
+  "name": "guidance-drift",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Cited prototype: compares forward guidance in SEC filings and press releases against what management said on the earnings call.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/node/server.js",
+    "dev": "node --watch src/node/server.js",
+    "test": "node scripts/smoke-test.mjs",
+    "preview:stub": "node scripts/preview-with-stub.mjs",
+    "build:corpus": "node scripts/build-corpus.mjs",
+    "inspect": "node scripts/inspect.mjs",
+    "eval": "node eval/run-eval.js",
+    "eval:baseline": "node eval/run-eval.js --baseline"
+  }
+}

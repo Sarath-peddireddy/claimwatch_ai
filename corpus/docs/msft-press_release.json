@@ -1,0 +1,352 @@
+{
+ "id": "msft-press_release",
+ "ticker": "MSFT",
+ "company": "Microsoft Corporation",
+ "role": "press_release",
+ "form": "8-K (Exhibit 99.1)",
+ "filingDate": "2026-10-28",
+ "periodOfReport": "2026-10-28",
+ "accession": "0001193125-26-436122",
+ "sourceUrl": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436122/msft-ex99_1.htm",
+ "title": "Microsoft Corporation earnings press release, filed 2026-10-28",
+ "defaultSection": "Earnings press release",
+ "sections": [
+  {
+   "heading": "MICROSOFT CORPORATION",
+   "paragraphIndex": 42
+  }
+ ],
+ "paragraphs": [
+  {
+   "i": 0,
+   "text": "msft-ex99_1.htm Exhibit 99.1 Microsoft Announces First Quarter Results REDMOND, Wash. — October 28, 2026 — Microsoft Corp. today announced the following results for the quarter ended September 30, 2026, as compared to the corresponding period of last fiscal year:",
+   "section": "Earnings press release"
+  },
+  {
+   "i": 1,
+   "text": "Revenue was $92.3 billion and increased 19% Operating income was $45.9 billion and increased 21% (up 22% in constant currency)",
+   "section": "Earnings press release"
+  },
+  {
+   "i": 2,
+   "text": "Net income was $36.6 billion and increased 32% on a GAAP basis, and was $36.4 billion and increased 18% (up 19% in constant currency) on a non-GAAP basis Diluted earnings per share was $4.92 and increased 32% on a GAAP basis, and was $4.89 and increased 18% (up 19% in constant currency) on a non-GAAP basis Non-GAAP results exclude the impact from investments in OpenAI, explained in the Non-GAAP Definition section below “We are delivering greater capability, choice, control, and cost efficiency for customers across our entire stack,” said Satya Nadella, chairman and chief executive officer of Microsoft. “By helping organizations build and own their own intelligence, and earning trust through agent safety and security, we are translating our innovation into growing adoption and real-world impact across every industry.”",
+   "section": "Earnings press release"
+  },
+  {
+   "i": 3,
+   "text": "“We delivered a strong start to the fiscal year with Microsoft Cloud revenue of $63.9 billion, with growth accelerating to 30% (up 31% in constant currency) year-over-year,” said Amy Hood, executive vice president and chief financial officer of Microsoft. “Results exceeded expectations across revenue, operating income, and earnings per share.” The following table adjusts for the impact from investments in OpenAI and reconciles our financial results reported in accordance with generally accepted accounting principles (GAAP) to non-GAAP financial results. Additional information regarding our non-GAAP definition is provided below. All growth comparisons relate to the corresponding period in the last fiscal year.",
+   "section": "Earnings press release"
+  },
+  {
+   "i": 4,
+   "text": "Three Months Ended September 30, Percentage Change Y/Y ($ in millions, except per share amounts)",
+   "section": "Earnings press release"
+  },
+  {
+   "i": 5,
+   "text": "As Reported (GAAP)",
+   "section": "Earnings press release"
+  },
+  {
+   "i": 6,
+   "text": "Impact from OpenAI* As Adjusted (non-GAAP)",
+   "section": "Earnings press release"
+  },
+  {
+   "i": 7,
+   "text": "As Reported (GAAP)",
+   "section": "Earnings press release"
+  },
+  {
+   "i": 8,
+   "text": "Impact from OpenAI* As Adjusted (non-GAAP)",
+   "section": "Earnings press release"
+  },
+  {
+   "i": 9,
+   "text": "GAAP Constant Currency Net Impact from OpenAI* Non-GAAP Non-GAAP Constant Currency Net income Diluted earnings per share *Impact from OpenAI adjusts for the impact from investments in OpenAI Business Highlights Revenue in Agents and Infra was $76.8 billion and increased 25%, with the following business highlights:",
+   "section": "Earnings press release"
+  },
+  {
+   "i": 10,
+   "text": "Commercial remaining performance obligation increased 73% to $677 billion Microsoft Cloud revenue was $63.9 billion and increased 30% (up 31% in constant currency)",
+   "section": "Earnings press release"
+  },
+  {
+   "i": 11,
+   "text": "Azure revenue increased 48% Microsoft 365 commercial cloud revenue increased 18% (up 19% in constant currency) on an adjusted basis, normalized for a 1-point benefit from in-period revenue recognition in the prior year, and increased 17% (up 18% in constant currency) on a reported basis Microsoft 365 consumer cloud revenue increased 17% (up 16% in constant currency)",
+   "section": "Earnings press release"
+  },
+  {
+   "i": 12,
+   "text": "Industry solutions cloud revenue increased 10% Revenue in Devices and Consumer was $15.5 billion and decreased 3%, with the following business highlights:",
+   "section": "Earnings press release"
+  },
+  {
+   "i": 13,
+   "text": "Search and advertising revenue excluding traffic acquisition costs increased 12% XBOX content and services revenue decreased 2% (down 1% in constant currency)",
+   "section": "Earnings press release"
+  },
+  {
+   "i": 14,
+   "text": "Windows OEM and Devices revenue decreased 22% Microsoft returned $10.2 billion to shareholders in the form of dividends and share repurchases in the first quarter of fiscal year 2027.",
+   "section": "Earnings press release"
+  },
+  {
+   "i": 15,
+   "text": "Business Outlook Microsoft will provide forward-looking guidance in connection with this quarterly earnings announcement on its earnings conference call and webcast.",
+   "section": "Earnings press release"
+  },
+  {
+   "i": 16,
+   "text": "Quarterly Highlights, Product Releases, and Customer Stories Every quarter Microsoft delivers hundreds of products, services, and enhancements. These releases are driven by years of significant research and development investments, to empower customers with greater productivity, security, and differentiated value.",
+   "section": "Earnings press release"
+  },
+  {
+   "i": 17,
+   "text": "This momentum is reflected in stories that showcase how our technology is shaping industries and driving customer success. We share innovation updates on our product blogs across Azure, Microsoft 365, and more on our Official Microsoft blog.",
+   "section": "Earnings press release"
+  },
+  {
+   "i": 18,
+   "text": "Webcast Details Satya Nadella, chairman and chief executive officer, Amy Hood, executive vice president and chief financial officer, Alice Jolla, chief accounting officer, Brian DeFoe, deputy general counsel and corporate secretary, and Jonathan Neilson, vice president of investor relations, will host a conference call and webcast at 2:30 p.m. Pacific time (5:30 p.m. Eastern time) today to discuss details of the company’s performance for the quarter and certain forward-looking information. The session may be accessed at http://www.microsoft.com/en-us/investor. Participants can also dial into the conference call at (877) 407-0666 or +1 (201) 689-8023 for international, no password required. The webcast will be available for replay through the close of business on October 28, 2027.",
+   "section": "Earnings press release"
+  },
+  {
+   "i": 19,
+   "text": "Non-GAAP Definition Impact from investments in OpenAI. In the first quarter of fiscal year 2027, net income and diluted earnings per share were impacted by net gains from investments in OpenAI, which resulted in an increase in net income and diluted earnings per share of $207 million and $0.03, respectively. In the first quarter of fiscal year 2026, net income and diluted earnings per share were impacted by net losses from investments in OpenAI, which resulted in a decrease in net income and diluted earnings per share of $3.1 billion and $0.41, respectively.",
+   "section": "Earnings press release"
+  },
+  {
+   "i": 20,
+   "text": "Microsoft has provided non-GAAP financial measures related to the impact from investments in OpenAI to aid investors in better understanding our performance. Microsoft believes these non-GAAP measures assist investors by providing additional insight into its operational performance and help clarify trends affecting its business. For comparability of reporting, management considers non-GAAP measures in conjunction with GAAP financial results in evaluating business performance. The non-GAAP financial measures presented in this release should not be considered as a substitute for, or superior to, the measures of financial performance prepared in accordance with GAAP.",
+   "section": "Earnings press release"
+  },
+  {
+   "i": 21,
+   "text": "Constant Currency Microsoft presents constant currency information to provide a framework for assessing how our underlying businesses performed excluding the effect of foreign currency rate fluctuations. To present this information, current and comparative prior period results for entities reporting in currencies other than United States dollars are converted into United States dollars using the average exchange rates from the comparative period rather than the actual exchange rates in effect during the respective periods. All growth comparisons relate to the corresponding period in the last fiscal year.",
+   "section": "Earnings press release"
+  },
+  {
+   "i": 22,
+   "text": "Microsoft has provided this non-GAAP financial information to aid investors in better understanding our performance. The non-GAAP financial measures presented in this release should not be considered as a substitute for, or superior to, the measures of financial performance prepared in accordance with GAAP.",
+   "section": "Earnings press release"
+  },
+  {
+   "i": 23,
+   "text": "Financial Performance Constant Currency Reconciliation Three Months Ended September 30, Percentage Change Y/Y ($ in millions, except per share amounts)",
+   "section": "Earnings press release"
+  },
+  {
+   "i": 24,
+   "text": "As Reported (GAAP)",
+   "section": "Earnings press release"
+  },
+  {
+   "i": 25,
+   "text": "As Adjusted (non-GAAP)",
+   "section": "Earnings press release"
+  },
+  {
+   "i": 26,
+   "text": "As Reported (GAAP)",
+   "section": "Earnings press release"
+  },
+  {
+   "i": 27,
+   "text": "As Adjusted (non-GAAP)",
+   "section": "Earnings press release"
+  },
+  {
+   "i": 28,
+   "text": "GAAP Non-GAAP Constant Currency Impact Constant Currency Non-GAAP Constant Currency Revenue Operating income Net income Diluted earnings per share Segment Revenue Constant Currency Reconciliation Three Months Ended September 30, Percentage Change Y/Y ($ in millions)",
+   "section": "Earnings press release"
+  },
+  {
+   "i": 29,
+   "text": "As Reported (GAAP)",
+   "section": "Earnings press release"
+  },
+  {
+   "i": 30,
+   "text": "GAAP Constant Currency Impact Constant Currency Agents and Infra Devices and Consumer We have recast certain prior period amounts to conform to the way we internally manage and monitor our business, which reflects the fiscal year 2027 changes to our segments announced in September 2026.",
+   "section": "Earnings press release"
+  },
+  {
+   "i": 31,
+   "text": "Selected Product and Service Information Constant Currency Reconciliation Three Months Ended September 30, 2026 Percentage Change Y/Y (GAAP)",
+   "section": "Earnings press release"
+  },
+  {
+   "i": 32,
+   "text": "Constant Currency Impact Percentage Change Y/Y Constant Currency Commercial remaining performance obligation Microsoft Cloud revenue Azure revenue Microsoft 365 commercial cloud revenue Microsoft 365 consumer cloud revenue Industry solutions cloud revenue Search and advertising revenue excluding traffic acquisition costs XBOX content and services revenue Windows OEM and devices revenue About Microsoft Microsoft (Nasdaq “MSFT” @microsoft) creates platforms and tools powered by AI to deliver innovative solutions that meet the evolving needs of our customers. The technology company is committed to making AI available broadly and doing so responsibly, with a mission to empower every person and every organization on the planet to achieve more.",
+   "section": "Earnings press release"
+  },
+  {
+   "i": 33,
+   "text": "Forward-Looking Statements Statements in this release that are “forward-looking statements” are based on current expectations and assumptions that are subject to risks and uncertainties. Actual results could differ materially because of factors such as: intense competition in all of our markets that could adversely affect our results of operations; substantial investments in cloud and AI strategy that depend on customer demand, technological developments, competitive dynamics, and regulatory condition; development, delivery, and maintenance of competitive cloud-based and AI products and services that achieve broad customer adoption and sustainable revenue growth; significant investments in products and services that may not achieve expected returns; acquisitions, joint ventures, and strategic alliances that could have an adverse effect on our business;",
+   "section": "Earnings press release"
+  },
+  {
+   "i": 34,
+   "text": "cyberattacks and security vulnerabilities that could lead to reduced revenue, increased costs, liability claims, or harm to our reputation or competitive position; disclosure and misuse of personal data that could cause liability and harm to our reputation; the possibility that we may not be able to protect information in our products and services from use by others; abuse of our platforms that may harm our reputation or user engagement; products and services, how they are used by customers, and how third-party products and services interact with them, presenting security, privacy, and execution risks; issues about the development, deployment, and use of AI that may result in reputational or competitive harm, or liability; inability to develop and expand adequate infrastructure; supply or other quality problems;",
+   "section": "Earnings press release"
+  },
+  {
+   "i": 35,
+   "text": "excessive outages, disruptions, or capacity constraints of our services if we fail to maintain an adequate operations infrastructure or secure resources necessary to support it; potential consequences of new, existing, and evolving legal and regulatory requirements; claims against us that could result in adverse outcomes in legal disputes; uncertainties relating to our business with government customers; additional tax liabilities; an inability to protect and utilize our intellectual property may harm our business and operating results; claims that Microsoft has infringed the intellectual property rights of others; damage to our reputation or our brands that may harm our business and results of operations; adverse economic or market conditions that could harm our business; catastrophic events or geopolitical conditions that could disrupt our business;",
+   "section": "Earnings press release"
+  },
+  {
+   "i": 36,
+   "text": "exposure to increased economic and operational uncertainties from operating a global business, including the effects of foreign currency exchange; and the dependence of our business on our ability to attract and retain talented employees.",
+   "section": "Earnings press release"
+  },
+  {
+   "i": 37,
+   "text": "For more information about risks and uncertainties associated with Microsoft’s business, please refer to the “Management’s Discussion and Analysis of Financial Condition and Results of Operations” and “Risk Factors” sections of Microsoft’s SEC filings, including, but not limited to, its annual report on Form 10-K and quarterly reports on Form 10-Q, copies of which may be obtained by contacting Microsoft’s Investor Relations department at (800) 285-7772 or at Microsoft’s Investor Relations website at http://www.microsoft.com/en-us/investor.",
+   "section": "Earnings press release"
+  },
+  {
+   "i": 38,
+   "text": "All information in this release is as of September 30, 2026. The company undertakes no duty to update any forward-looking statement to conform the statement to actual results or changes in the company’s expectations.",
+   "section": "Earnings press release"
+  },
+  {
+   "i": 39,
+   "text": "For more information, press only:",
+   "section": "Earnings press release"
+  },
+  {
+   "i": 40,
+   "text": "Microsoft Media Relations, WE Communications for Microsoft, (425) 638-7777, rrt@we-worldwide.com For more information, financial analysts and investors only:",
+   "section": "Earnings press release"
+  },
+  {
+   "i": 41,
+   "text": "Jonathan Neilson, Vice President, Investor Relations, (425) 706-4400 Note to editors: For more information, news and perspectives from Microsoft, please visit the Microsoft News Center at http://www.microsoft.com/news. Web links, telephone numbers, and titles were correct at time of publication, but may since have changed. Shareholder and financial information, as well as today’s 2:30 p.m. Pacific time conference call with investors and analysts, is available at http://www.microsoft.com/en-us/investor.",
+   "section": "Earnings press release"
+  },
+  {
+   "i": 42,
+   "text": "INCOME STATEMENTS (In millions, except per share amounts) (Unaudited)",
+   "section": "MICROSOFT CORPORATION"
+  },
+  {
+   "i": 43,
+   "text": "Three Months Ended September 30, Revenue:",
+   "section": "MICROSOFT CORPORATION"
+  },
+  {
+   "i": 44,
+   "text": "Product Service and other Total revenue Cost of revenue:",
+   "section": "MICROSOFT CORPORATION"
+  },
+  {
+   "i": 45,
+   "text": "Product Service and other Total cost of revenue Gross margin Research and development Sales and marketing General and administrative Operating income Other income (expense), net Income before income taxes Provision for income taxes Net income Earnings per share:",
+   "section": "MICROSOFT CORPORATION"
+  },
+  {
+   "i": 46,
+   "text": "Basic Diluted Weighted average shares outstanding:",
+   "section": "MICROSOFT CORPORATION"
+  },
+  {
+   "i": 47,
+   "text": "Basic Diluted",
+   "section": "MICROSOFT CORPORATION"
+  },
+  {
+   "i": 48,
+   "text": "COMPREHENSIVE INCOME STATEMENTS (In millions) (Unaudited)",
+   "section": "MICROSOFT CORPORATION"
+  },
+  {
+   "i": 49,
+   "text": "Three Months Ended September 30, Net income Other comprehensive income (loss), net of tax:",
+   "section": "MICROSOFT CORPORATION"
+  },
+  {
+   "i": 50,
+   "text": "Net change related to derivatives Net change related to investments Translation adjustments and other Other comprehensive income (loss)",
+   "section": "MICROSOFT CORPORATION"
+  },
+  {
+   "i": 51,
+   "text": "Comprehensive income",
+   "section": "MICROSOFT CORPORATION"
+  },
+  {
+   "i": 52,
+   "text": "BALANCE SHEETS (In millions) (Unaudited)",
+   "section": "MICROSOFT CORPORATION"
+  },
+  {
+   "i": 53,
+   "text": "September 30, June 30, Assets Current assets:",
+   "section": "MICROSOFT CORPORATION"
+  },
+  {
+   "i": 54,
+   "text": "Cash and cash equivalents Short-term investments Total cash, cash equivalents, and short-term investments Accounts receivable, net of allowance for doubtful accounts of $728 and $1,040 Inventories Other current assets Total current assets Property and equipment, net of accumulated depreciation of $127,208 and $118,691 Operating lease right-of-use assets Equity and other investments Goodwill Intangible assets, net Other long-term assets Total assets Liabilities and stockholders' equity Current liabilities:",
+   "section": "MICROSOFT CORPORATION"
+  },
+  {
+   "i": 55,
+   "text": "Accounts payable Current portion of long-term debt Accrued compensation Short-term income taxes Short-term unearned revenue Other current liabilities Total current liabilities Long-term debt Long-term income taxes Long-term unearned revenue Deferred income taxes Operating lease liabilities Other long-term liabilities Total liabilities Commitments and contingencies Stockholders' equity:",
+   "section": "MICROSOFT CORPORATION"
+  },
+  {
+   "i": 56,
+   "text": "Common stock and paid-in capital - shares authorized 24,000; outstanding 7,427 and 7,427 Retained earnings Accumulated other comprehensive loss Total stockholders' equity Total liabilities and stockholders' equity",
+   "section": "MICROSOFT CORPORATION"
+  },
+  {
+   "i": 57,
+   "text": "CASH FLOWS STATEMENTS (In millions) (Unaudited)",
+   "section": "MICROSOFT CORPORATION"
+  },
+  {
+   "i": 58,
+   "text": "Three Months Ended September 30, Operations Net income Adjustments to reconcile net income to net cash from operations:",
+   "section": "MICROSOFT CORPORATION"
+  },
+  {
+   "i": 59,
+   "text": "Depreciation, amortization, and other Stock-based compensation expense Net recognized losses (gains) on investments and derivatives Deferred income taxes Changes in operating assets and liabilities:",
+   "section": "MICROSOFT CORPORATION"
+  },
+  {
+   "i": 60,
+   "text": "Accounts receivable Inventories Other current assets Other long-term assets Accounts payable Unearned revenue Income taxes Other current liabilities Other long-term liabilities Net cash from operations Financing Repayments of debt Common stock issued Common stock repurchased Common stock cash dividends paid Other, net Net cash used in financing Investing Additions to property and equipment Acquisition of companies, net of cash acquired and divestitures, and purchases of intangible and other assets Purchases of investments Maturities of investments Sales of investments Other, net Net cash used in investing Effect of foreign exchange rates on cash and cash equivalents Net change in cash and cash equivalents Cash and cash equivalents, beginning of period Cash and cash equivalents, end of period",
+   "section": "MICROSOFT CORPORATION"
+  },
+  {
+   "i": 61,
+   "text": "We have recast certain prior period amounts to conform to the current period presentation.",
+   "section": "MICROSOFT CORPORATION"
+  },
+  {
+   "i": 62,
+   "text": "SEGMENT RESULTS (In millions) (Unaudited)",
+   "section": "MICROSOFT CORPORATION"
+  },
+  {
+   "i": 63,
+   "text": "Three Months Ended September 30, Agents and Infra Revenue Cost of revenue Operating expenses Operating income Devices and Consumer Revenue Cost of revenue Operating expenses Operating income Total Revenue Cost of revenue Operating expenses Operating income We have recast certain prior period amounts to conform to the way we internally manage and monitor our business, which reflects the fiscal year 2027 changes to our segments announced in September 2026.",
+   "section": "MICROSOFT CORPORATION"
+  },
+  {
+   "i": 64,
+   "text": "PRODUCT AND SERVICE OFFERINGS REVENUE (In millions) (Unaudited)",
+   "section": "MICROSOFT CORPORATION"
+  },
+  {
+   "i": 65,
+   "text": "Three Months Ended September 30, Azure Microsoft 365 cloud Productivity and server licensing Search and advertising XBOX Industry solutions Windows OEM and devices Frontier and support services Total revenue We have recast certain prior period amounts to conform to the way we internally manage and monitor our business, which reflects the fiscal year 2027 changes to our segments announced in September 2026.",
+   "section": "MICROSOFT CORPORATION"
+  }
+ ],
+ "retrievedAt": "2026-12-13"
+}

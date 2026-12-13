@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Guidance drift — cited research prototype</title>
+<style>
+  :root {
+    --ink: #14171a;
+    --muted: #5d6673;
+    --line: #dfe3e8;
+    --bg: #ffffff;
+    --panel: #f7f8fa;
+    --accent: #1f4ed8;
+    --warn: #8a4b00;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+  }
+  header {
+    border-bottom: 1px solid var(--line);
+    padding: 22px 24px 18px;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  h1 { font-size: 19px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); font-size: 13.5px; }
+  main { padding: 22px 24px 60px; }
+  .panel {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 18px;
+    background: var(--panel);
+  }
+  .panel h2 { font-size: 14px; margin: 0 0 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; }
+  select, input, button {
+    font: inherit;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 9px 11px;
+    background: #fff;
+    color: var(--ink);
+  }
+  input { flex: 1 1 320px; }
+  button {
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink);
+    cursor: pointer;
+    padding: 9px 16px;
+  }
+  button:disabled { opacity: 0.5; cursor: default; }
+  button.secondary { background: #fff; color: var(--ink); border-color: var(--line); }
+  .status { font-size: 13px; color: var(--muted); margin-top: 10px; min-height: 18px; }
+  .status.error { color: var(--warn); }
+  h3 { font-size: 15px; margin: 22px 0 8px; }
+  .answer { font-size: 15.5px; }
+  .meta { color: var(--muted); font-size: 12.5px; margin-top: 4px; }
+  .cite {
+    border-left: 3px solid var(--accent);
+    padding: 6px 0 6px 12px;
+    margin: 12px 0;
+    background: #fff;
+  }
+  .cite .quote { font-style: italic; }
+  .cite .where { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+  .cite a { color: var(--accent); text-decoration: none; }
+  .cite a:hover { text-decoration: underline; }
+  .tag {
+    display: inline-block;
+    font-size: 11.5px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 1px 8px;
+    color: var(--muted);
+    background: #fff;
+  }
+  .item { border-top: 1px solid var(--line); padding: 14px 0; }
+  .item:first-of-type { border-top: none; }
+  .item h4 { margin: 0 0 4px; font-size: 14.5px; }
+  .dir { font-weight: 600; }
+  .dir.raised { color: #146c2e; }
+  .dir.lowered { color: #a4262c; }
+  .dir.narrowed, .dir.widened { color: #5a3ea8; }
+  .empty { color: var(--muted); font-size: 13.5px; }
+  footer { border-top: 1px solid var(--line); padding: 16px 24px 40px; color: var(--muted); font-size: 12.5px; }
+  code { font-size: 12.5px; background: #eef0f3; padding: 1px 5px; border-radius: 4px; }
+  .banner {
+    border: 1px solid #f0d8b0;
+    background: #fdf6ea;
+    color: var(--warn);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 13.5px;
+    margin-bottom: 16px;
+    display: none;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Guidance drift</h1>
+    <div class="sub">Forward guidance in SEC filings and press releases, compared with what management said on the earnings call. Every answer carries the sentence it relied on.</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="banner" class="banner"></div>
+
+  <section class="panel">
+    <h2>1. Compare guidance with the call</h2>
+    <div class="row">
+      <select id="company"></select>
+      <button id="compareBtn">Compare</button>
+    </div>
+    <div class="status" id="compareStatus"></div>
+  </section>
+
+  <section class="panel">
+    <h2>2. Ask the documents</h2>
+    <div class="row">
+      <input id="question" placeholder="e.g. What revenue range did the company guide to for next quarter?" />
+      <button id="askBtn">Ask</button>
+    </div>
+    <div class="status" id="askStatus"></div>
+  </section>
+
+  <div id="output"></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Public data only: SEC EDGAR filings and company investor-relations pages. Prototype, not investment advice.
+    Corpus and eval live in this repo; see README.
+  </div>
+</footer>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const state = { companies: [] };
+
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function citationHtml(c) {
+  const where = c.page ? `p. ${c.page}` : `section “${esc(c.section)}”, para. ${c.paragraphIndex + 1}`;
+  return `<div class="cite">
+    <div class="quote">“${esc(c.quote)}”</div>
+    <div class="where">${esc(c.company)} · ${esc(c.form)} · filed ${esc(c.filingDate)} · ${where} ·
+      <a href="${esc(c.url)}" target="_blank" rel="noopener">open source</a></div>
+  </div>`;
+}
+
+function setStatus(el, message, isError) {
+  const node = $(el);
+  node.textContent = message || '';
+  node.className = 'status' + (isError ? ' error' : '');
+}
+
+function showBanner(message) {
+  const b = $('banner');
+  if (!message) { b.style.display = 'none'; return; }
+  b.textContent = message;
+  b.style.display = 'block';
+}
+
+async function loadCompanies() {
+  const res = await fetch('/api/companies');
+  const data = await res.json();
+  state.companies = data.companies || [];
+  $('company').innerHTML = state.companies
+    .map((c) => `<option value="${esc(c.ticker)}">${esc(c.name)} (${esc(c.ticker)})</option>`)
+    .join('');
+  const stats = data.corpus || {};
+  setStatus('compareStatus', `${stats.companies} companies · ${stats.documents} documents · ${stats.sentences} citable sentences`);
+  const health = await fetch('/api/health').then((r) => r.json());
+  if (!health.geminiConfigured) {
+    showBanner('GEMINI_API_KEY is not set on the server. The corpus loads and retrieval works, but Compare and Ask need the key. See the README.');
+  }
+}
+
+function renderCompare(data) {
+  if (!data.ok) {
+    return `<section class="panel"><h3>No cited finding</h3><p class="empty">${esc(data.message || 'Nothing to report.')}</p></section>`;
+  }
+  const items = data.items.map((it) => {
+    const dir = String(it.direction || '').replace(/_/g, ' ');
+    return `<div class="item">
+      <h4>${esc(it.metric)} — <span class="dir ${esc(it.direction)}">${esc(dir)}</span></h4>
+      <div>${esc(it.guidanceStated)}</div>
+      <div class="meta">${esc(it.detail)}</div>
+      ${it.filing ? citationHtml(it.filing) : '<div class="empty">No matching guidance sentence in the filed documents.</div>'}
+      ${it.call ? citationHtml(it.call) : '<div class="empty">Not addressed on the call.</div>'}
+    </div>`;
+  }).join('');
+  const tone = (data.toneShifts || []).map((t) => `<div class="item">
+      <h4>Tone: ${esc(t.topic)}</h4>
+      <div class="meta">${esc(t.note)}</div>
+      ${t.filing ? citationHtml(t.filing) : ''}
+      ${t.call ? citationHtml(t.call) : ''}
+    </div>`).join('');
+  const sources = (data.sources || []).map((s) =>
+    `<li>${esc(s.roleLabel)}: <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a></li>`).join('');
+  return `<section class="panel">
+      <h3>${esc(data.company)} — ${esc(data.period || 'latest quarter')}</h3>
+      <p class="answer">${esc(data.summary)}</p>
+      <p class="meta">${data.filedGuidanceFound ? 'Quantitative guidance found in the filed documents.' : 'No quantitative forward guidance found in the filed documents; guidance below comes from the call.'}</p>
+      ${items || '<p class="empty">No guidance items.</p>'}
+      ${tone ? `<h3>Tone shifts</h3>${tone}` : ''}
+      ${(data.rejected || []).length ? `<p class="meta">Dropped ${data.rejected.length} unverifiable model reference(s).</p>` : ''}
+      <h3>Documents used</h3>
+      <ul class="meta">${sources}</ul>
+    </section>`;
+}
+
+function renderAsk(data) {
+  if (data.refused) {
+    return `<section class="panel">
+      <h3>Refused</h3>
+      <p class="answer">${esc(data.answer)}</p>
+      <p class="meta">Reason: ${esc(data.refusalReason || 'not in the corpus')}</p>
+    </section>`;
+  }
+  return `<section class="panel">
+    <h3>Answer</h3>
+    <p class="answer">${esc(data.answer)}</p>
+    ${data.citations.map(citationHtml).join('')}
+    <p class="meta">${data.citations.length} verified citation(s) · model ${esc(data.model || '')}</p>
+  </section>`;
+}
+
+async function post(path, body) {
+  const res = await fetch(path, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  const data = await res.json();
+  if (!res.ok) {
+    showBanner(data.message || 'Request failed.');
+    throw new Error(data.message || 'request failed');
+  }
+  showBanner('');
+  return data;
+}
+
+$('compareBtn').addEventListener('click', async () => {
+  const ticker = $('company').value;
+  $('compareBtn').disabled = true;
+  setStatus('compareStatus', 'Reading the filing, the press release and the call…');
+  try {
+    const data = await post('/api/compare', { ticker });
+    $('output').innerHTML = renderCompare(data);
+    setStatus('compareStatus', `Compared ${data.reviewed ? data.reviewed.filingCandidates + data.reviewed.callCandidates : 0} candidate sentences.`);
+  } catch (e) {
+    setStatus('compareStatus', e.message, true);
+  } finally {
+    $('compareBtn').disabled = false;
+  }
+});
+
+$('askBtn').addEventListener('click', async () => {
+  const question = $('question').value.trim();
+  if (!question) return;
+  $('askBtn').disabled = true;
+  setStatus('askStatus', 'Searching the corpus…');
+  try {
+    const data = await post('/api/ask', { question, ticker: $('company').value });
+    $('output').innerHTML = renderAsk(data);
+    setStatus('askStatus', '');
+  } catch (e) {
+    setStatus('askStatus', e.message, true);
+  } finally {
+    $('askBtn').disabled = false;
+  }
+});
+
+$('question').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('askBtn').click(); });
+
+loadCompanies().catch((e) => {
+  showBanner('Could not load the corpus: ' + e.message);
+});
+</script>
+</body>
+</html>
