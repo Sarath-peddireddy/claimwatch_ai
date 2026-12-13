@@ -3,7 +3,7 @@
 
 import { state, runAsk, saveCurrentAsk, showAskFromHistory, resetAsk } from '../store.js';
 import { esc, icon, fmtMs, fmtDate, EXAMPLE_QUESTIONS, shortName } from '../util.js';
-import { errorCard } from '../ui.js';
+import { errorCard, syncAskBar } from '../ui.js';
 
 function citeHtml(citation) {
   const side = citation.role === 'call' ? 'call' : 'filed';
@@ -16,7 +16,7 @@ function citeHtml(citation) {
       <span>${esc(citation.form)}</span><span class="sep">·</span>
       <span>${esc(fmtDate(citation.filingDate))}</span><span class="sep">·</span>
       <span>${esc(where)}</span><span class="sep">·</span>
-      <a href="${esc(citation.url)}" target="_blank" rel="noopener">source</a>
+      <a href="${esc(citation.url)}" target="_blank" rel="noopener">source${icon('external', 'icon--sm')}</a>
     </div>
   </div>`;
 }
@@ -28,7 +28,7 @@ function panel() {
     return `<div class="ask__idle">
       <p class="ask__hint">Answers come only from the corpus, cite the sentence they used, and refuse when the documents do not cover the question.</p>
       <div class="ask__examples">
-        ${EXAMPLE_QUESTIONS.map((q) => `<button class="ask__example" type="button" data-action="ask-example" data-q="${esc(q)}">${esc(q)}</button>`).join('')}
+        ${EXAMPLE_QUESTIONS.map((q) => `<button class="ask__example" type="button" data-action="ask-example" data-q="${esc(q)}"><span>${esc(q)}</span>${icon('chevron', 'icon--sm')}</button>`).join('')}
       </div>
     </div>`;
   }
@@ -64,7 +64,7 @@ function panel() {
       </div>
       <div class="ask__foot">
         <span>${esc(fmtMs(ask.ms))} · 0 citations, by design</span>
-        <span class="actions"><button class="linkbtn" type="button" data-action="ask-reset">Ask something else</button></span>
+        <span class="actions"><button class="btn btn--ghost" type="button" data-action="ask-reset">Ask something else</button></span>
       </div>
     </div>`;
   }
@@ -77,9 +77,9 @@ function panel() {
     <div class="ask__foot">
       <span>${citations.length} citation${citations.length === 1 ? '' : 's'}, each resolved against the stored sentence${ask.ms ? ` · ${esc(fmtMs(ask.ms))}` : ''}</span>
       <span class="actions">
-        <button class="linkbtn" type="button" data-action="ask-save">${icon('pin', 'icon--sm')} Pin</button>
-        <button class="linkbtn" type="button" data-action="copy-answer" data-copy="${esc(`${data.answer} ${citations.map((c) => c.url).join(' ')}`)}">Copy</button>
-        <button class="linkbtn" type="button" data-action="ask-reset">Ask again</button>
+        <button class="btn btn--ghost" type="button" data-action="ask-save">${icon('pin', 'icon--sm')} Pin</button>
+        <button class="btn btn--ghost" type="button" data-action="copy-answer" data-copy="${esc(`${data.answer} ${citations.map((c) => c.url).join(' ')}`)}">Copy</button>
+        <button class="btn btn--ghost" type="button" data-action="ask-reset">Ask again</button>
       </span>
     </div>
   </div>`;
@@ -113,9 +113,10 @@ export function renderAsk() {
 
   const submit = document.getElementById('ask-submit');
   if (submit) {
-    submit.disabled = state.ask.status === 'loading';
-    submit.textContent = state.ask.status === 'loading' ? 'Asking…' : 'Ask';
+    const loading = state.ask.status === 'loading';
+    submit.innerHTML = loading ? '<span class="btn__spin"></span>Asking…' : 'Ask';
   }
+  syncAskBar();
 }
 
 export function openAsk() {

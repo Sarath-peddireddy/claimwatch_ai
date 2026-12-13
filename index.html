@@ -44,6 +44,7 @@
   <symbol id="i-pin" viewBox="0 0 16 16"><path d="M6 2.5h4l-.6 3.2 2.1 2.1v1H4.5v-1l2.1-2.1L6 2.5Z"/><path d="M8 8.8v4.7"/></symbol>
   <symbol id="i-doc" viewBox="0 0 16 16"><path d="M4 2.2h5l3 3v8.6H4V2.2Z"/><path d="M9 2.2v3h3"/></symbol>
   <symbol id="i-quote" viewBox="0 0 16 16"><path d="M6.2 4.2c-1.7.5-2.7 1.8-2.7 3.6v4h3.6V7.9H5.4c0-1.2.5-2 1.5-2.4l-.7-1.3Zm6 0c-1.7.5-2.7 1.8-2.7 3.6v4h3.6V7.9h-1.7c0-1.2.5-2 1.5-2.4l-.7-1.3Z"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 16 16"><path d="m6 3.5 4.5 4.5L6 12.5"/></symbol>
   <symbol id="i-corner-down" viewBox="0 0 16 16"><path d="M3 3v5.5a2 2 0 0 0 2 2h7.5"/><path d="m10 8 2.5 2.5L10 13"/></symbol>
 </svg>
 
@@ -65,10 +66,10 @@
 </div>
 
 <div class="askbar">
-  <button class="askbar__btn" type="button" data-action="ask-open" aria-haspopup="dialog">
-    <span>Ask the documents…</span>
-    <kbd class="kbd">/</kbd>
-  </button>
+  <form class="askbar__form" id="askbar-form" autocomplete="off">
+    <input class="askbar__input" id="askbar-input" type="text" placeholder="Ask the documents a question…" aria-label="Ask the documents a question" />
+    <button class="btn" type="submit" id="askbar-submit" disabled>Ask</button>
+  </form>
 </div>
 
 <div class="overlay" id="ask-overlay" hidden>

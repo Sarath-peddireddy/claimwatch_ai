@@ -2,7 +2,7 @@
 // Colour marks the movement; the word always sits next to it.
 
 import { state, runCompare, setFilter } from '../store.js';
-import { esc, icon, fmtInt, fmtMs, fmtDate, DIRECTION_ORDER, directionLabel, mvClass, toneClass, movement, shortName, firstSentence, timeAgo } from '../util.js';
+import { esc, icon, fmtInt, fmtMs, fmtDate, DIRECTION_ORDER, directionLabel, mvClass, movement, shortName, firstSentence, timeAgo } from '../util.js';
 import { quoteBlock, documentsLine, emptyState, errorCard, skeletonFindings } from '../ui.js';
 
 let timer = null;
@@ -74,8 +74,8 @@ function header(company, ticker, entry) {
         ${meta.map((m) => `<span class="sep">·</span><span>${m}</span>`).join('')}
       </div>
       <div class="kicker__actions">
-        <a class="linkbtn" href="#/c/${esc(ticker)}/documents">Documents</a>
-        <button class="linkbtn linkbtn--accent" type="button" data-action="compare-run" ${loading ? 'disabled' : ''}>${data?.ok ? 'Re-run comparison' : 'Run comparison'}</button>
+        <a class="btn btn--secondary" href="#/c/${esc(ticker)}/documents">Documents</a>
+        <button class="btn" type="button" data-action="compare-run" ${loading ? 'disabled' : ''}>${loading ? '<span class="btn__spin"></span>Running…' : data?.ok ? 'Re-run comparison' : 'Run comparison'}</button>
       </div>
     </div>
     <h1 class="view-title">${esc(shortName(company?.name || ticker))}</h1>
@@ -99,13 +99,15 @@ function filters(items) {
   for (const item of items) counts.set(item.direction, (counts.get(item.direction) || 0) + 1);
   const present = DIRECTION_ORDER.filter((d) => counts.has(d));
 
-  const chip = (value, label, count, tone) => `<button class="filter${state.filters.direction === value ? ' is-on' : ''}" type="button" data-action="filter-direction" data-direction="${esc(value)}" aria-pressed="${state.filters.direction === value}">${esc(label)}<span class="n ${tone}">${count}</span></button>`;
+  const segment = (value, label, count) => `<button class="seg__item${state.filters.direction === value ? ' is-on' : ''}" type="button" data-action="filter-direction" data-direction="${esc(value)}" aria-pressed="${state.filters.direction === value}">${esc(label)}<span class="seg__n">${count}</span></button>`;
 
-  return `<div class="filters" role="group" aria-label="Filter by movement">
-    ${chip('all', 'All', items.length, '')}
-    ${present.map((d) => chip(d, directionLabel(d), counts.get(d), toneClass(d))).join('')}
+  return `<div class="filters">
+    <div class="seg" role="group" aria-label="Filter by movement">
+      ${segment('all', 'All', items.length)}
+      ${present.map((d) => segment(d, directionLabel(d), counts.get(d))).join('')}
+    </div>
     <span class="filterbar__spacer"></span>
-    <input class="filter-text" id="filter-text" type="search" placeholder="Filter" value="${esc(state.filters.text)}" aria-label="Filter findings by text" />
+    <input class="filter-text" id="filter-text" type="search" placeholder="Filter findings" value="${esc(state.filters.text)}" aria-label="Filter findings by text" />
   </div>`;
 }
 
@@ -144,7 +146,7 @@ function findingsHtml(items) {
     return emptyState({
       title: 'No movements match',
       text: 'Clear the filter to see every movement in this comparison.',
-      action: '<button class="linkbtn linkbtn--accent" type="button" data-action="filter-reset">Clear the filter</button>',
+      action: '<button class="btn btn--secondary" type="button" data-action="filter-reset">Clear the filter</button>',
     });
   }
   return `<div class="findings">${visible.map(findingRow).join('')}</div>`;
@@ -172,14 +174,14 @@ export function renderCompare() {
     body = skeletonFindings(3);
   } else if (entry.status === 'blocked') {
     body = `<div class="notice">${icon('alert', 'icon--sm')}<div><b>No API key on the server.</b> Add <span class="mono">GEMINI_API_KEY</span> to the project's environment variables and redeploy. The corpus, the documents and every citation work without it.</div></div>
-      ${emptyState({ title: 'This step needs the model', text: 'The comparison asks the model to pair the filed guidance with the call.', action: `<a class="linkbtn linkbtn--accent" href="#/c/${esc(ticker)}/documents">See the documents</a>` })}`;
+      ${emptyState({ title: 'This step needs the model', text: 'The comparison asks the model to pair the filed guidance with the call.', action: `<a class="btn btn--secondary" href="#/c/${esc(ticker)}/documents">See the documents</a>` })}`;
   } else if (entry.status === 'error') {
     body = errorCard(entry.error, { retryAction: 'compare-run', retryLabel: 'Try again' });
   } else if (entry.data && entry.data.ok === false) {
     body = `${emptyState({
       title: 'Nothing to report for this company',
       text: entry.data.message || 'The comparison produced nothing that could be tied to a sentence in the corpus. That is the designed behaviour.',
-      action: '<button class="linkbtn linkbtn--accent" type="button" data-action="compare-run">Try again</button>',
+      action: '<button class="btn btn--secondary" type="button" data-action="compare-run">Try again</button>',
     })}`;
   } else if (entry.data && entry.data.ok) {
     const data = entry.data;

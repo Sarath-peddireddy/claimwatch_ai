@@ -6,6 +6,7 @@ framework preset **Other**, and `npm start` serves the same files locally.
 
 The layout is one column of content with a fixed sidebar. There are no cards:
 findings sit on hairlines, and colour carries meaning rather than decoration.
+Controls are the exception to the restraint: a button has to look like a button.
 
 ## Where things live
 
@@ -51,6 +52,37 @@ survive.
 4. If it needs data, add a function to `api.js` and an entry in `store.js`.
 5. If it needs a new movement or state colour, add it to the vocabulary in
    `util.js` and to `tokens.css`. Do not put a colour in a view.
+
+## Controls
+
+Three control types, and nothing clickable is styled like static text.
+
+| Class | Use | Look |
+| --- | --- | --- |
+| `.btn` | the one primary action on a screen | filled `--accent`, 36px, 8px radius, 600 weight, label in `--accent-fg` |
+| `.btn--secondary` | a peer action next to the primary (Documents) | 1px `--ctl-border`, transparent, fills with `--surface-2` on hover |
+| `.btn--ghost` | a small action inside a footer (Pin, Copy, Ask again) | 28px, bordered, muted label |
+
+Every one has hover, active (`translateY(1px)` plus a darker fill), `:focus-visible`
+(a 2px accent ring) and disabled states, on a 120ms transition. Disabled keeps
+the shape of a button rather than fading it out: a tinted fill (`--accent-disabled`)
+with a readable label (`--accent-disabled-fg`) and `cursor: not-allowed`.
+Tokens: `--ctl-h`, `--ctl-r`, `--ctl-border`, `--t`.
+
+- **Segmented control** (`.seg` / `.seg__item`) is the movement filter: one
+  bordered group, the selected segment filled with `--ink` and inverted text,
+  hover on the others. Counts sit inside each segment in tabular numbers. The
+  text filter next to it is a real bordered input.
+- **The ask bar** is a real form, not a button: a bordered field with a filled
+  Ask button inside it, disabled until there is a question and showing a
+  `.btn__spin` while the answer is in flight. The overlay uses the same field
+  and the same button. The bar is fixed, so the content column reserves
+  `calc(var(--askbar-h) + a gutter)` at the bottom and the bar carries a top
+  hairline, so a long finding scrolls under it instead of appearing clipped.
+- **Rows** (company rows, document rows) are whole-row links: hover background,
+  a chevron that shifts 2px, `:focus-visible` ring.
+- **Links** (source, document) stay links: accent colour, hover underline, the
+  external-link icon.
 
 ## The colour system
 

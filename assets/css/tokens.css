@@ -34,6 +34,8 @@
   --r-full: 999px;
 
   --sidebar-w: 252px;
+  /* ask bar height, so the column can clear it exactly */
+  --askbar-h: 92px;
   --col-max: 760px;
   --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
 }
@@ -60,6 +62,21 @@
   --accent: #4f46e5;
   --accent-ink: #4338ca;
   --accent-soft: #ece9fe;
+  --accent-hover: #4338ca;
+  --accent-active: #3730a3;
+  --accent-fg: #ffffff;
+  /* disabled still reads as a button: tinted fill, readable label */
+  --accent-disabled: #ddd9fb;
+  --accent-disabled-fg: #574dcb;
+
+  /* controls: one height, one radius, one duration */
+  --ctl-h: 36px;
+  --ctl-h-sm: 28px;
+  --ctl-r: 8px;
+  --ctl-r-sm: 6px;
+  --ctl-border: #d9d4c8;
+  --ctl-border-strong: #bdb7a8;
+  --t: 120ms;
 
   /* movement: text colour and the band tint behind the number */
   --green: #1f6b41;
@@ -104,6 +121,13 @@
   --accent: #a5a1ff;
   --accent-ink: #b9b6ff;
   --accent-soft: #221f3a;
+  --accent-hover: #b9b6ff;
+  --accent-active: #8f8aff;
+  --accent-fg: #14132a;
+  --accent-disabled: #2b2751;
+  --accent-disabled-fg: #b3aef5;
+  --ctl-border: #34353c;
+  --ctl-border-strong: #4b4d57;
 
   --green: #74d29a;
   --green-tint: rgba(116, 210, 154, 0.16);

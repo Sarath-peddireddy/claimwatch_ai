@@ -1,7 +1,7 @@
 // Documents: exactly what the corpus holds for this company.
 
 import { state } from '../store.js';
-import { esc, fmtDate, shortName } from '../util.js';
+import { esc, fmtDate, shortName, icon } from '../util.js';
 import { emptyState } from '../ui.js';
 
 export function renderDocuments() {
@@ -18,13 +18,13 @@ export function renderDocuments() {
         <span class="doc-row__title">${esc(doc.title)}</span>
         <span class="doc-row__meta">${esc(doc.form)} · filed ${esc(fmtDate(doc.filingDate))} · ${doc.hasPageNumbers ? 'page numbers in citations' : 'section and paragraph citations'}</span>
       </span>
-      <span class="doc-row__go">open</span>
+      <span class="doc-row__go">${icon('chevron', 'icon--sm')}</span>
     </a>`).join('');
 
   host.innerHTML = `<article>
     <div class="kicker">
       <div class="kicker__meta"><span>Documents</span><span class="sep">·</span><span>${esc(shortName(company?.name || ticker))}</span></div>
-      <div class="kicker__actions"><a class="linkbtn linkbtn--accent" href="#/c/${esc(ticker)}/compare">Guidance audit</a></div>
+      <div class="kicker__actions"><a class="btn btn--secondary" href="#/c/${esc(ticker)}/compare">Guidance audit</a></div>
     </div>
     <h1 class="view-title">${esc(shortName(company?.name || ticker))}</h1>
     <p class="lede">The ${docs.length} source documents this corpus holds. Every citation on the audit page resolves to a sentence inside one of them.</p>

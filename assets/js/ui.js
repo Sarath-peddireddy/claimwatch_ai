@@ -12,7 +12,7 @@ export function quoteBlock(citation, side) {
       <span>${esc(citation.form)}</span><span class="sep">·</span>
       <span>${esc(fmtDate(citation.filingDate))}</span><span class="sep">·</span>
       <span>${esc(where)}</span><span class="sep">·</span>
-      <a href="${esc(citation.url)}" target="_blank" rel="noopener">source</a>
+      <a href="${esc(citation.url)}" target="_blank" rel="noopener">source${icon('external', 'icon--sm')}</a>
       <button type="button" data-action="copy-cite" data-copy="${esc(citationText(citation))}" aria-label="Copy the quote and its source" title="Copy">${icon('copy', 'icon--sm')}</button>
     </div>`;
 }
@@ -74,7 +74,7 @@ export function errorCard(err, { retryAction = 'compare-run', retryLabel = 'Try 
       ${hint ? `<span>${esc(hint)}</span>` : ''}
       <span class="grow"></span>
       ${extra}
-      <button class="btn btn--quiet" type="button" data-action="${esc(retryAction)}">${esc(retryLabel)}</button>
+      <button class="btn btn--secondary" type="button" data-action="${esc(retryAction)}">${esc(retryLabel)}</button>
     </div>
   </div>`;
 }
@@ -92,6 +92,18 @@ export function skeletonFinding() {
 
 export function skeletonFindings(count = 3) {
   return `<div class="findings">${Array.from({ length: count }, skeletonFinding).join('')}</div>`;
+}
+
+// The ask bar's button is disabled until there is a question to send.
+export function syncAskBar() {
+  const barInput = document.getElementById('askbar-input');
+  const barButton = document.getElementById('askbar-submit');
+  if (barInput && barButton) barButton.disabled = !barInput.value.trim();
+  const sheetInput = document.getElementById('ask-input');
+  const sheetButton = document.getElementById('ask-submit');
+  if (sheetInput && sheetButton && !sheetButton.querySelector('.btn__spin')) {
+    sheetButton.disabled = !sheetInput.value.trim();
+  }
 }
 
 export function toast(message, iconName = 'check') {

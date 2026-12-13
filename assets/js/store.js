@@ -32,6 +32,7 @@ export const state = {
   ticker: null,
   route: { name: 'welcome', ticker: null },
   compare: {}, // ticker -> { status, data, error, ms, at }
+  lastRun: readLS('cw.lastRun', {}), // ticker -> timestamp, survives a reload
   filters: { direction: 'all', text: '' },
   ask: { status: 'idle', question: '', ticker: null, data: null, error: null, ms: 0, at: 0 },
   askHistory: [],
@@ -153,6 +154,8 @@ export async function runCompare(ticker) {
       status: 'ready', data, error: null,
       ms: Math.round(performance.now() - started), at: Date.now(),
     };
+    state.lastRun = { ...state.lastRun, [key]: Date.now() };
+    writeLS('cw.lastRun', state.lastRun);
   } catch (err) {
     state.compare[key] = {
       status: 'error', data: null, error: err,

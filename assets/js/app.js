@@ -2,7 +2,7 @@
 
 import {
   state, load, subscribe, applyRoute, runCompare, setFilter, toggleTheme,
-  setSidebar, saveCurrentAsk, showAskFromHistory, resetAsk, loadSaved,
+  setSidebar, saveCurrentAsk, showAskFromHistory, resetAsk, loadSaved, runAsk,
 } from './store.js';
 import { renderSidebar } from './sidebar.js';
 import { renderWorkspace } from './views/workspace.js';
@@ -10,7 +10,7 @@ import { rerenderFindings } from './views/compare.js';
 import { renderAsk, openAsk, closeAsk, submitAsk } from './views/ask.js';
 import { initPalette, openPalette, close as closePalette, isPaletteOpen } from './palette.js';
 import { copyText } from './util.js';
-import { toast } from './ui.js';
+import { toast, syncAskBar } from './ui.js';
 
 function syncChrome() {
   const app = document.getElementById('app');
@@ -23,6 +23,7 @@ function renderAll() {
   renderWorkspace();
   renderAsk();
   syncChrome();
+  syncAskBar();
 }
 
 function handleScope(scope) {
@@ -135,7 +136,21 @@ function bindEvents() {
     if (event.target.id === 'ask-form') {
       event.preventDefault();
       submitAsk();
+      return;
     }
+    if (event.target.id === 'askbar-form') {
+      event.preventDefault();
+      const input = document.getElementById('askbar-input');
+      const question = input ? input.value.trim() : '';
+      if (!question) return;
+      input.value = '';
+      syncAskBar();
+      runAsk(question);
+    }
+  });
+
+  document.addEventListener('input', (event) => {
+    if (event.target.id === 'askbar-input' || event.target.id === 'ask-input') syncAskBar();
   });
 
   document.addEventListener('keydown', (event) => {
