@@ -22,6 +22,21 @@ export function fmtInt(n) {
   return Number.isFinite(num) ? num.toLocaleString('en-US') : '';
 }
 
+// An absolute local date and time. Recorded results are labelled with this, never
+// with a relative phrase, so nothing reads as if it were captured just now.
+export function fmtDateTime(iso) {
+  if (!iso) return '';
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return '';
+  try {
+    return new Intl.DateTimeFormat(undefined, {
+      day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit',
+    }).format(date);
+  } catch {
+    return date.toISOString().slice(0, 16).replace('T', ' ');
+  }
+}
+
 export function fmtMs(ms) {
   if (!Number.isFinite(ms) || ms <= 0) return '';
   return ms < 1000 ? `${Math.round(ms)}ms` : `${(ms / 1000).toFixed(1)}s`;

@@ -10,6 +10,8 @@ Claimwatch reads a company's quarterly filing and its earnings call together, an
 
 An analyst covering a company reads the 10-Q, the press release and the call transcript, then holds all three in their head to notice what changed: a range that narrowed, a hedge that appeared, a metric that was in the filing and gone from the call. It takes hours per company, and the thing that matters most is the easiest to miss, because nothing in that workflow puts the two versions of the same sentence side by side.
 
+A comparison opens from a recorded file when one exists. `recorded/` holds a captured audit per company, stamped with the time it was taken, and the page renders it from disk with no model call and no claim that it is live. When there is no recorded file for a company, the app runs the comparison live in the same gesture: one model call with a 26 second budget, and if it does not come back the reader gets a plain sentence saying the run did not finish, instead of a hang or an empty panel. `npm run record` captures the files.
+
 I built it to test a harder question than whether an agent can answer. The question was whether it can be trusted on a task where a wrong number is expensive, and the answer has to be measured, not asserted.
 
 ## What it changes

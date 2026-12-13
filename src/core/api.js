@@ -7,10 +7,14 @@
 import { companies, corpusStats } from './corpus.js';
 import { askQuestion } from './ask.js';
 import { compareGuidance } from './compare.js';
-import { ConfigError, ModelError, isConfigured, modelName } from './gemini.js';
+import { ConfigError, ModelError, isConfigured, modelName, thinkingLevel } from './gemini.js';
 
-const COMPARE_DEADLINE_MS = 50_000;
-const ASK_DEADLINE_MS = 45_000;
+// Both ceilings sit well under the 60 second function limit, so a slow model
+// returns a JSON error the UI can render instead of a connection that dies with
+// no body. The compare budget is shorter than the ask budget because a compare
+// has a recorded answer to fall back on and a question does not.
+const COMPARE_DEADLINE_MS = 30_000;
+const ASK_DEADLINE_MS = 32_000;
 
 class DeadlineError extends Error {
   constructor(ms, what) {
@@ -33,7 +37,7 @@ function json(status, payload) {
   return { status, body: payload };
 }
 
-function errorPayload(err) {
+function errorPayload(err, route = '') {
   if (err instanceof ConfigError) {
     return json(503, {
       ok: false,
@@ -54,11 +58,24 @@ function errorPayload(err) {
   }
 
   if (err?.code === 'timeout' || err?.status === 504) {
+    const compare = route === '/api/compare';
     return json(504, {
       ok: false,
       status: 'timeout',
+      degraded: true,
       message: err?.message || 'The model did not finish in time.',
-      hint: 'Retry once; if it keeps timing out the model is congested.',
+      hint: compare
+        ? 'Nothing was invented: the recorded comparison is unchanged. Run it again to retry the live model.'
+        : 'Ask a narrower question, or try again in a moment.',
+    });
+  }
+
+  if (err?.code === 'output_truncated') {
+    return json(502, {
+      ok: false,
+      status: 'output_truncated',
+      message: err?.message || 'The model stopped before it finished the JSON.',
+      hint: 'Retry; a partial answer is never reported.',
     });
   }
 
@@ -77,6 +94,7 @@ export async function handle({ method, path, body }) {
       ok: true,
       geminiConfigured: isConfigured(),
       model: modelName(),
+      thinking: thinkingLevel(),
       corpus: corpusStats(),
     });
   }
@@ -92,7 +110,7 @@ export async function handle({ method, path, body }) {
     try {
       return json(200, await withDeadline(compareGuidance({ ticker: body.ticker }), COMPARE_DEADLINE_MS, 'The comparison'));
     } catch (err) {
-      return errorPayload(err);
+      return errorPayload(err, route);
     }
   }
 
@@ -105,7 +123,7 @@ export async function handle({ method, path, body }) {
         await withDeadline(askQuestion({ question: body.question, ticker: body.ticker }), ASK_DEADLINE_MS, 'The answer'),
       );
     } catch (err) {
-      return errorPayload(err);
+      return errorPayload(err, route);
     }
   }
 

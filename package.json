@@ -18,6 +18,10 @@
     "eval:baseline": "node eval/run-eval.js --baseline",
     "eval:stub": "node eval/run-eval.js --stub",
     "eval:plan": "node eval/run-eval.js --plan",
-    "eval:validate": "node eval/run-eval.js --validate"
+    "eval:validate": "node eval/run-eval.js --validate",
+    "record": "node scripts/record-compares.mjs",
+    "record:validate": "node scripts/record-compares.mjs --validate",
+    "measure:render": "node scripts/measure-render.mjs",
+    "check:live": "node scripts/check-live-path.mjs"
   }
 }

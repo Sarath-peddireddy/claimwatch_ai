@@ -51,7 +51,22 @@ function stub(input) {
   };
 }
 
+// STUB_DELAY_MS makes the canned model answer late, which is how the slow path
+// and the deadline are reviewed in the browser without a real call.
+const DELAY_MS = Number(process.env.STUB_DELAY_MS || 0);
+
 globalThis.fetch = async (url, init) => {
+  if (String(url).includes('generativelanguage.googleapis.com') && DELAY_MS > 0) {
+    await new Promise((resolve, reject) => {
+      const timer = setTimeout(resolve, DELAY_MS);
+      init?.signal?.addEventListener('abort', () => {
+        clearTimeout(timer);
+        const err = new Error('The operation was aborted.');
+        err.name = 'AbortError';
+        reject(err);
+      }, { once: true });
+    });
+  }
   if (String(url).includes('generativelanguage.googleapis.com')) {
     const body = JSON.parse(init.body);
     const payload = stub(body.input || '');

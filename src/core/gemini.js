@@ -11,6 +11,15 @@
 const ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/interactions';
 const DEFAULT_MODEL = 'gemini-flash-latest';
 
+// gemini-flash-latest currently resolves to a thinking model whose default
+// effort is "medium". That default is what made a compare take 40+ seconds: the
+// model reasons before it writes a byte of JSON, and the wall clock is the
+// reasoning, not the prompt. These workflows are extraction against a supplied
+// list of sentences, so "low" is enough and it is several times faster. Set
+// GEMINI_THINKING_LEVEL=none to leave the field out entirely (for a model that
+// rejects it), or to minimal/low/medium/high to override.
+const DEFAULT_THINKING_LEVEL = 'low';
+
 export class ConfigError extends Error {
   constructor(message) {
     super(message);
@@ -40,6 +49,11 @@ export function apiKey() {
 }
 
 export const modelName = () => process.env.GEMINI_MODEL || DEFAULT_MODEL;
+
+export const thinkingLevel = () => {
+  const raw = String(process.env.GEMINI_THINKING_LEVEL || DEFAULT_THINKING_LEVEL).trim().toLowerCase();
+  return raw === 'none' || raw === 'off' ? null : raw;
+};
 
 export function isConfigured() {
   return Boolean(process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY.trim());
@@ -94,20 +108,24 @@ export async function generateJSON({
   system,
   input,
   schema,
-  maxOutputTokens = 2400,
-  deadlineMs = 45_000,
-  maxAttempts = 2,
+  maxOutputTokens = 4096,
+  deadlineMs = 26_000,
+  maxAttempts = 1,
 }) {
   const key = apiKey();
   const started = Date.now();
   const remaining = () => deadlineMs - (Date.now() - started);
+
+  const generationConfig = { max_output_tokens: maxOutputTokens };
+  const level = thinkingLevel();
+  if (level) generationConfig.thinking_level = level;
 
   const body = {
     model: modelName(),
     system_instruction: system,
     input,
     response_format: { type: 'text', mime_type: 'application/json', schema },
-    generation_config: { max_output_tokens: maxOutputTokens },
+    generation_config: generationConfig,
   };
 
   let lastError = new ModelError('The model call did not run.', 500, { code: 'model_error' });
@@ -153,10 +171,19 @@ export async function generateJSON({
       }
 
       const payload = JSON.parse(raw);
+      if (payload.status === 'incomplete') {
+        // max_output_tokens covers thought tokens too, so a truncated answer is
+        // the model running out of output budget rather than a network fault.
+        throw new ModelError(
+          'The model hit its output token budget before it finished the JSON. Nothing partial is reported.',
+          502,
+          { code: 'output_truncated', retryable: false },
+        );
+      }
       if (payload.status && payload.status !== 'completed') {
         throw new ModelError(`Gemini interaction status "${payload.status}"`, 502, {
           code: 'model_error',
-          retryable: true,
+          retryable: false,
         });
       }
 

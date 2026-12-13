@@ -40,8 +40,8 @@ function buildItems() {
     });
     list.push({
       group: 'Actions',
-      label: 'Re-run this comparison',
-      hint: 'One model call',
+      label: 'Re-run this comparison live',
+      hint: 'Calls the model now',
       iconName: 'refresh',
       run: () => {
         go({ name: 'compare', ticker: state.ticker });

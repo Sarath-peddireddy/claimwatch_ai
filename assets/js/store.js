@@ -31,9 +31,13 @@ export const state = {
   healthError: null,
   ticker: null,
   route: { name: 'welcome', ticker: null },
-  compare: {}, // ticker -> { status, data, error, ms, at }
+  // ticker -> { status, source, data, error, liveError, capturedAt, model, ms, at }
+  // status: 'idle' | 'loading' | 'recorded' | 'ready' | 'error'
+  // source: 'recorded' | 'live'
+  compare: {},
   lastRun: readLS('cw.lastRun', {}), // ticker -> timestamp, survives a reload
   filters: { direction: 'all', text: '' },
+  recorded: null, // the recorded index: which companies ship with a stored comparison
   ask: { status: 'idle', question: '', ticker: null, data: null, error: null, ms: 0, at: 0 },
   askHistory: [],
   askOpen: false,
@@ -98,13 +102,15 @@ export function applyRoute() {
 /* ------------------------------------------------------------------ boot */
 export async function load() {
   try {
-    const [companiesPayload, healthPayload] = await Promise.all([
+    const [companiesPayload, healthPayload, recordedIndex] = await Promise.all([
       api.getCompanies(),
       api.getHealth().catch((err) => {
         state.healthError = err;
         return null;
       }),
+      api.getRecordedIndex(),
     ]);
+    state.recorded = recordedIndex;
     state.companies = companiesPayload.companies || [];
     state.corpus = companiesPayload.corpus || null;
     state.health = healthPayload;
@@ -128,39 +134,105 @@ export async function load() {
 }
 
 /* --------------------------------------------------------------- compare */
+// A comparison the reader opens is served from the recorded file. The model is
+// only called when someone presses "Re-run live", so a demo never waits on it
+// and a page load never spends a call.
+const up = (ticker) => String(ticker || '').toUpperCase();
+
+export function recordedRow(ticker) {
+  const key = up(ticker);
+  const rows = state.recorded?.companies || [];
+  return rows.find((row) => row.ticker === key) || null;
+}
+
 export function ensureCompare(ticker) {
-  const key = String(ticker || '').toUpperCase();
+  const key = up(ticker);
   if (!key) return;
   const entry = state.compare[key];
-  if (entry && (entry.status === 'loading' || entry.status === 'ready')) return;
-  if (state.health && state.health.geminiConfigured === false) {
-    state.compare[key] = { status: 'blocked', data: null, error: null, ms: 0, at: Date.now() };
+  if (entry && ['loading', 'recorded', 'ready'].includes(entry.status)) return;
+  openCompare(key);
+}
+
+// Opening a company always tries the recorded file first and, when there is
+// none, runs the comparison live in the same gesture. There is no "nothing
+// recorded" state to land in: either a stored result renders from disk, or the
+// live path runs under its own budget and degrades readably.
+export async function openCompare(ticker) {
+  const key = up(ticker);
+  const started = performance.now();
+  state.compare[key] = {
+    status: 'loading', source: 'recorded', data: null, error: null, liveError: null,
+    capturedAt: null, model: null, ms: 0, at: 0,
+  };
+  notify('workspace');
+
+  const payload = await api.getRecordedCompare(key);
+  // A recording made by the offline stub is harness output, never a real
+  // comparison. It is refused here so it can never reach a reader.
+  if (payload && payload.stub) {
+    console.warn(`[claimwatch] ignoring stub recording for ${key}`);
+  }
+  if (payload && !payload.stub && payload.result && payload.result.ok) {
+    state.compare[key] = {
+      status: 'recorded',
+      source: 'recorded',
+      data: payload.result,
+      error: null,
+      liveError: null,
+      capturedAt: payload.capturedAt || null,
+      model: payload.model || null,
+      elapsedMs: payload.elapsedMs || 0,
+      ms: Math.round(performance.now() - started),
+      at: 0,
+    };
     notify('workspace');
     return;
   }
-  runCompare(key);
+
+  await runCompare(key);
 }
 
+// The explicit path: one live model call, and a failure never throws away the
+// recorded comparison that is already on screen.
 export async function runCompare(ticker) {
-  const key = String(ticker || '').toUpperCase();
+  const key = up(ticker);
   if (!key) return;
+  const previous = state.compare[key] || {};
   const started = performance.now();
-  state.compare[key] = { status: 'loading', data: null, error: null, ms: 0, at: Date.now() };
+  state.compare[key] = {
+    ...previous,
+    status: 'loading',
+    source: 'live',
+    liveError: null,
+    startedAt: Date.now(),
+    ms: 0,
+    at: 0,
+  };
   notify('workspace');
 
   try {
     const data = await api.compareGuidance(key);
     state.compare[key] = {
-      status: 'ready', data, error: null,
-      ms: Math.round(performance.now() - started), at: Date.now(),
+      status: 'ready',
+      source: 'live',
+      data,
+      error: null,
+      liveError: null,
+      capturedAt: null,
+      model: data.model || null,
+      ms: Math.round(performance.now() - started),
+      at: Date.now(),
     };
     state.lastRun = { ...state.lastRun, [key]: Date.now() };
     writeLS('cw.lastRun', state.lastRun);
   } catch (err) {
-    state.compare[key] = {
-      status: 'error', data: null, error: err,
-      ms: Math.round(performance.now() - started), at: Date.now(),
-    };
+    const keep = previous.data && previous.status === 'recorded' ? previous : null;
+    state.compare[key] = keep
+      ? { ...keep, status: 'recorded', source: 'recorded', liveError: err, ms: Math.round(performance.now() - started) }
+      : {
+          status: 'error', source: 'live', data: null, error: err, liveError: null,
+          capturedAt: null, model: null, ms: Math.round(performance.now() - started), at: Date.now(),
+        };
   }
   notify('workspace');
 }

@@ -52,6 +52,13 @@ async function request(path, { method = 'GET', body = null, signal = null } = {}
 export const getCompanies = () => request('/api/companies');
 export const getHealth = () => request('/api/health');
 
+// Recorded comparisons are plain JSON files next to the app, so opening a
+// company costs one static fetch and no model call. A missing file is a normal
+// answer, not an error: it means that company was never recorded.
+export const getRecordedIndex = () => request('/recorded/index.json').catch(() => null);
+export const getRecordedCompare = (ticker) =>
+  request(`/recorded/${encodeURIComponent(String(ticker || '').toUpperCase())}.json`).catch(() => null);
+
 export const compareGuidance = (ticker) => request('/api/compare', { method: 'POST', body: { ticker } });
 
 export const askQuestion = (question, ticker) =>

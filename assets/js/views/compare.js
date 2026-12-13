@@ -2,7 +2,7 @@
 // Colour marks the movement; the word always sits next to it.
 
 import { state, runCompare, setFilter } from '../store.js';
-import { esc, icon, fmtInt, fmtMs, fmtDate, DIRECTION_ORDER, directionLabel, mvClass, movement, shortName, firstSentence, timeAgo } from '../util.js';
+import { esc, icon, fmtInt, fmtMs, fmtDate, fmtDateTime, DIRECTION_ORDER, directionLabel, mvClass, movement, shortName, firstSentence, timeAgo } from '../util.js';
 import { quoteBlock, documentsLine, emptyState, errorCard, skeletonFindings } from '../ui.js';
 
 let timer = null;
@@ -36,6 +36,7 @@ function filedDates(sources = []) {
 
 function header(company, ticker, entry) {
   const data = entry?.data;
+  const live = entry?.source === 'live';
   const loading = entry?.status === 'loading' || entry?.status === 'idle';
 
   const meta = [];
@@ -44,10 +45,12 @@ function header(company, ticker, entry) {
   if (dates) meta.push(esc(dates));
 
   let lede;
-  if (loading) {
-    lede = `Reading the filing, the press release and the call for ${esc(shortName(company?.name || ticker))}.`;
+  if (loading && live) {
+    lede = `Reading the filing, the press release and the call for ${esc(shortName(company?.name || ticker))}, live.`;
+  } else if (loading) {
+    lede = `Opening the recorded comparison for ${esc(shortName(company?.name || ticker))}.`;
   } else if (entry?.status === 'error') {
-    lede = 'The comparison did not complete. The reason the server gave is below.';
+    lede = 'The live comparison did not complete. The reason the server gave is below.';
   } else if (entry?.status === 'blocked') {
     lede = 'The server has no API key, so the model cannot run. The corpus and the documents still work.';
   } else if (data?.ok) {
@@ -57,16 +60,27 @@ function header(company, ticker, entry) {
   }
 
   const stats = [];
-  if (loading) {
-    stats.push(`<span>elapsed <span id="compare-timer">0s</span></span>`, '<span class="sep">·</span>', '<span>one model call, capped at 50 seconds</span>');
+  if (loading && live) {
+    stats.push(`<span>elapsed <span id="compare-timer">0s</span></span>`, '<span class="sep">·</span>', '<span>one live model call, capped at 26 seconds</span>');
+  } else if (loading) {
+    stats.push('<span>reading the stored comparison</span>');
   } else if (data?.ok) {
     const items = data.items || [];
     const tone = data.toneShifts || [];
     stats.push(`<span><b>${items.length}</b> movements</span>`);
-    if (tone.length) stats.push('<span class="sep">·</span>', `<span><b>${tone.length}</b> tone shift</span>`);
-    if (data.reviewed) stats.push('<span class="sep">·</span>', `<span><b>${data.reviewed.filingCandidates}</b> filed and <b>${data.reviewed.callCandidates}</b> call sentences read</span>`);
-    if (entry.ms) stats.push('<span class="sep">·</span>', `<span>${esc(fmtMs(entry.ms))}</span>`);
+    if (tone.length) stats.push('<span class="sep">·</span>', `<span><b>${tone.length}</b> tone shift${tone.length === 1 ? '' : 's'}</span>`);
+    if (entry.source === 'recorded') {
+      // The capture time, never a relative phrase: this is a stored result.
+      if (entry.capturedAt) stats.push('<span class="sep">·</span>', `<span>recorded ${esc(fmtDateTime(entry.capturedAt))}</span>`);
+      if (entry.model) stats.push('<span class="sep">·</span>', `<span class="mono">${esc(entry.model)}</span>`);
+    } else {
+      if (data.reviewed) stats.push('<span class="sep">·</span>', `<span><b>${data.reviewed.filingCandidates}</b> filed and <b>${data.reviewed.callCandidates}</b> call sentences read</span>`);
+      if (entry.ms) stats.push('<span class="sep">·</span>', `<span>${esc(fmtMs(entry.ms))}</span>`);
+    }
   }
+
+  const running = loading && live;
+  const label = running ? '<span class="btn__spin"></span>Running…' : data?.ok ? 'Re-run live' : 'Run live';
 
   return `<div class="kicker">
       <div class="kicker__meta">
@@ -75,12 +89,22 @@ function header(company, ticker, entry) {
       </div>
       <div class="kicker__actions">
         <a class="btn btn--secondary" href="#/c/${esc(ticker)}/documents">Documents</a>
-        <button class="btn" type="button" data-action="compare-run" ${loading ? 'disabled' : ''}>${loading ? '<span class="btn__spin"></span>Running…' : data?.ok ? 'Re-run comparison' : 'Run comparison'}</button>
+        <button class="btn" type="button" data-action="compare-run" ${running ? 'disabled' : ''} title="Calls the model now; the stored comparison stays if it fails">${label}</button>
       </div>
     </div>
     <h1 class="view-title">${esc(shortName(company?.name || ticker))}</h1>
     <p class="lede">${lede}</p>
     ${stats.length ? `<div class="statline">${stats.join('')}</div>` : ''}`;
+}
+
+// A failed live re-run keeps the stored comparison on screen and says plainly
+// what happened, so the reader is never left with an empty panel or the idea
+// that the findings in front of them came from the call that just failed.
+function liveFailure(entry) {
+  const err = entry?.liveError;
+  if (!err) return '';
+  const message = err?.message || 'The live model did not answer.';
+  return `<div class="notice">${icon('alert', 'icon--sm')}<div><b>The live re-run did not finish.</b> ${esc(message)} The comparison below is the one recorded${entry.capturedAt ? ` on ${esc(fmtDateTime(entry.capturedAt))}` : ''}; it is unchanged.</div></div>`;
 }
 
 function quietLine(data) {
@@ -189,20 +213,24 @@ export function renderCompare() {
     const toneShifts = data.toneShifts || [];
     const tokens = data.usage?.total_tokens ? `${fmtInt(data.usage.total_tokens)} tokens` : '';
 
-    body = `${quietLine(data)}
+    body = `${liveFailure(entry)}${quietLine(data)}
       ${filters(items)}
       <div id="findings">${findingsHtml(items)}</div>
       ${toneShifts.length ? `<div class="tone"><div class="tone__label">Tone shifts</div>${toneShifts.map(toneRow).join('')}</div>` : ''}
       <div class="docline">
         ${documentsLine(data.sources)}
-        <div class="run">${esc(data.model || 'model')}${entry.ms ? ` · ${esc(fmtMs(entry.ms))}` : ''}${tokens ? ` · ${esc(tokens)}` : ''}${entry.at ? ` · run ${esc(timeAgo(entry.at))}` : ''}</div>
+        <div class="run">${
+          entry.source === 'recorded'
+            ? `recorded ${esc(fmtDateTime(entry.capturedAt))}${entry.model ? ` · ${esc(entry.model)}` : ''}${tokens ? ` · ${esc(tokens)}` : ''} · not a live call`
+            : `${esc(data.model || 'model')}${entry.ms ? ` · ${esc(fmtMs(entry.ms))}` : ''}${tokens ? ` · ${esc(tokens)}` : ''}${entry.at ? ` · run ${esc(timeAgo(entry.at))}` : ''}`
+        }</div>
         <div>Public filings only. Every quotation is resolved from the stored sentence; nothing is paraphrased.</div>
       </div>`;
   }
 
   host.innerHTML = `<article>${header(company, ticker, entry)}${body}</article>`;
 
-  if (entry.status === 'loading') startTimer(entry.at);
+  if (entry.status === 'loading' && entry.source === 'live') startTimer(entry.startedAt || Date.now());
 
   const input = document.getElementById('filter-text');
   if (input) {

@@ -104,7 +104,9 @@ export async function askQuestion({ question, ticker }) {
     input,
     schema: SCHEMA,
     maxOutputTokens: 1200,
-    deadlineMs: 40_000,
+    // Under the route's own deadline (32s), so the model client returns its own
+    // clean timeout instead of the transport cutting a live socket.
+    deadlineMs: 26_000,
   });
 
   const allowed = new Set(hits.map((h) => h.id));

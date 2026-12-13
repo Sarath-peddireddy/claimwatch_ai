@@ -7,7 +7,7 @@ import { docsFor, resolveTicker, roleLabel } from './corpus.js';
 import { guidanceCandidates } from './retrieve.js';
 import { citationFor } from './cite.js';
 import { sentenceById } from './corpus.js';
-import { generateJSON, modelName } from './gemini.js';
+import { generateJSON, modelName, thinkingLevel } from './gemini.js';
 
 const SYSTEM = `You are an equity research analyst building a guidance audit for one US-listed company.
 
@@ -80,9 +80,24 @@ const SCHEMA = {
   required: ['company', 'period', 'filed_guidance_found', 'summary', 'items', 'tone_shifts'],
 };
 
+// Candidate breadth is kept: it drives recall, and the measured prompt is not
+// the bottleneck (AMD: 72 candidates, 16.5k characters, 5.4k input tokens, which
+// a flash model reads in about a second). What is bounded here is the tail: a
+// handful of candidates run past 400 characters and add nothing the model needs
+// to pair a figure, so they are cut at a word boundary. The id stays whole, so
+// the quote the reader sees is still the full stored sentence, resolved by id.
+const CANDIDATE_CHAR_CAP = 480;
+
+function clip(text) {
+  if (text.length <= CANDIDATE_CHAR_CAP) return text;
+  const cut = text.slice(0, CANDIDATE_CHAR_CAP);
+  const at = cut.lastIndexOf(' ');
+  return `${(at > 200 ? cut.slice(0, at) : cut).trimEnd()}...`;
+}
+
 const line = (s) => {
   const where = s.page ? `p. ${s.page}` : (s.section || '').slice(0, 70);
-  return `[${s.id}] (${where}) ${s.text}`;
+  return `[${s.id}] (${where}) ${clip(s.text)}`;
 };
 
 // A finished comparison is expensive (one model call, 20 to 50 seconds), so a
@@ -91,6 +106,8 @@ const line = (s) => {
 // a running instance.
 const CACHE = new Map();
 const CACHE_TTL_MS = 15 * 60 * 1000;
+
+export const COMPARE_MODEL_BUDGET_MS = 26_000;
 
 export function clearCompareCache() {
   CACHE.clear();
@@ -146,14 +163,19 @@ export async function compareGuidance({ ticker }) {
     '4. Return the JSON object described by the schema. Use only the ids above.',
   ].join('\n');
 
-  // One model call for the whole comparison, under a budget that leaves the
-  // handler room to return a JSON error before the function's ceiling.
+  // One model call for the whole comparison. The budget is short on purpose:
+  // the function ceiling is 60 seconds, and a compare that has not answered in
+  // 26 is not going to make the reader's time back. On a miss this throws a
+  // typed timeout, which the transport turns into a readable error; the client
+  // keeps showing the recorded comparison instead of an empty panel.
+  const started = Date.now();
   const { data, usage } = await generateJSON({
     system: SYSTEM,
     input,
     schema: SCHEMA,
-    maxOutputTokens: 3000,
-    deadlineMs: 44_000,
+    maxOutputTokens: 4096,
+    deadlineMs: COMPARE_MODEL_BUDGET_MS,
+    maxAttempts: 1,
   });
 
   const allowed = new Set([...filingSide, ...callSide].map((s) => s.id));
@@ -194,6 +216,7 @@ export async function compareGuidance({ ticker }) {
     return {
       ok: false,
       status: 'no_cited_findings',
+      elapsedMs: Date.now() - started,
       ticker: resolved,
       company: docs[0].company,
       summary: data.summary || '',
@@ -215,6 +238,8 @@ export async function compareGuidance({ ticker }) {
     notFound: data.not_found || [],
     rejected,
     model: modelName(),
+    thinking: thinkingLevel(),
+    elapsedMs: Date.now() - started,
     usage,
     sources: docs.map((d) => ({
       id: d.id,
