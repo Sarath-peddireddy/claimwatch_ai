@@ -1,9 +1,9 @@
 {
-  "name": "guidance-drift",
+  "name": "claimwatch",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Cited prototype: compares forward guidance in SEC filings and press releases against what management said on the earnings call.",
+  "description": "Claimwatch: cited prototype that compares forward guidance in SEC filings and press releases against what management said on the earnings call.",
   "engines": {
     "node": ">=20"
   },

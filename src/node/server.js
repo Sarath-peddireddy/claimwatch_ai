@@ -86,7 +86,7 @@ const server = http.createServer(async (req, res) => {
 await loadEnv();
 server.listen(PORT, () => {
   const stats = corpusStats();
-  console.log(`guidance-drift on http://localhost:${PORT}`);
+  console.log(`claimwatch on http://localhost:${PORT}`);
   console.log(`corpus: ${stats.companies} companies, ${stats.documents} documents, ${stats.sentences} citable sentences`);
   console.log(`gemini: ${isConfigured() ? `key found, model ${modelName()}` : 'GEMINI_API_KEY not set — add it to .env to enable answers'}`);
 });
