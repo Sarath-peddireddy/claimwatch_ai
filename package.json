@@ -15,6 +15,9 @@
     "build:corpus": "node scripts/build-corpus.mjs",
     "inspect": "node scripts/inspect.mjs",
     "eval": "node eval/run-eval.js",
-    "eval:baseline": "node eval/run-eval.js --baseline"
+    "eval:baseline": "node eval/run-eval.js --baseline",
+    "eval:stub": "node eval/run-eval.js --stub",
+    "eval:plan": "node eval/run-eval.js --plan",
+    "eval:validate": "node eval/run-eval.js --validate"
   }
 }

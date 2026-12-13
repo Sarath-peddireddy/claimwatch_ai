@@ -1,0 +1,127 @@
+/* Claimwatch design tokens.
+   Colour carries meaning: movement direction, quote side, and one accent for
+   the primary action, source links and focus. Nothing else is coloured. */
+
+:root {
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --fs-2xs: 11px;
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-md: 15px;
+  --fs-lg: 17px;
+  --fs-xl: 20px;
+  --fs-2xl: 26px;
+  --fs-3xl: 30px;
+
+  --lh-tight: 1.2;
+  --lh-base: 1.55;
+
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 44px;
+  --sp-8: 64px;
+
+  --r-xs: 3px;
+  --r-sm: 5px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --r-full: 999px;
+
+  --sidebar-w: 252px;
+  --col-max: 760px;
+  --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+/* Light: warm paper, never pure white ------------------------------- */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #faf9f6;
+  --surface: #fffefc;
+  --surface-2: #f4f2ed;
+  --surface-3: #efede6;
+  --surface-hover: #f6f4ef;
+
+  --ink: #191817;
+  --ink-2: #4d4a45;
+  --ink-3: #7a756d;
+  --ink-4: #9a958c;
+
+  --rule: #e5e1d8;
+  --rule-soft: #eeebe3;
+
+  --accent: #4f46e5;
+  --accent-ink: #4338ca;
+  --accent-soft: #ece9fe;
+
+  /* movement: text colour and the band tint behind the number */
+  --green: #1f6b41;
+  --green-tint: rgba(31, 107, 65, 0.09);
+  --red: #a3352b;
+  --red-tint: rgba(163, 53, 43, 0.085);
+  --blue: #1a5da8;
+  --blue-tint: rgba(26, 93, 168, 0.09);
+  --slate: #5d6470;
+  --slate-tint: rgba(93, 100, 112, 0.085);
+  --grey: #8a8579;
+  --grey-tint: rgba(138, 133, 121, 0.1);
+
+  --focus: #4f46e5;
+  --sel: rgba(79, 70, 229, 0.14);
+
+  --shadow-sheet: 0 28px 70px -30px rgba(40, 36, 28, 0.42), 0 2px 8px rgba(40, 36, 28, 0.06);
+  --scrim: rgba(38, 34, 27, 0.3);
+
+  --skeleton-a: #efece5;
+  --skeleton-b: #f8f6f1;
+}
+
+/* Dark: lifted charcoal, never pure black ---------------------------- */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #15161a;
+  --surface: #1a1c21;
+  --surface-2: #181a1e;
+  --surface-3: #212429;
+  --surface-hover: #1f2227;
+
+  --ink: #ecebe7;
+  --ink-2: #b8b5ae;
+  --ink-3: #8b877f;
+  --ink-4: #6f6c66;
+
+  --rule: #2a2c31;
+  --rule-soft: #232529;
+
+  --accent: #a5a1ff;
+  --accent-ink: #b9b6ff;
+  --accent-soft: #221f3a;
+
+  --green: #74d29a;
+  --green-tint: rgba(116, 210, 154, 0.16);
+  --red: #f2938b;
+  --red-tint: rgba(242, 147, 139, 0.16);
+  --blue: #8ab4f8;
+  --blue-tint: rgba(138, 180, 248, 0.16);
+  --slate: #a6acb8;
+  --slate-tint: rgba(166, 172, 184, 0.14);
+  --grey: #8b877f;
+  --grey-tint: rgba(139, 135, 127, 0.16);
+
+  --focus: #a5a1ff;
+  --sel: rgba(165, 161, 255, 0.2);
+
+  --shadow-sheet: 0 30px 80px -30px rgba(0, 0, 0, 0.8), 0 2px 10px rgba(0, 0, 0, 0.5);
+  --scrim: rgba(4, 5, 7, 0.66);
+
+  --skeleton-a: #202329;
+  --skeleton-b: #262a30;
+}

@@ -2,293 +2,105 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Claimwatch — cited research prototype</title>
-<style>
-  :root {
-    --ink: #14171a;
-    --muted: #5d6673;
-    --line: #dfe3e8;
-    --bg: #ffffff;
-    --panel: #f7f8fa;
-    --accent: #1f4ed8;
-    --warn: #8a4b00;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-    color: var(--ink);
-    background: var(--bg);
-  }
-  header {
-    border-bottom: 1px solid var(--line);
-    padding: 22px 24px 18px;
-  }
-  .wrap { max-width: 980px; margin: 0 auto; }
-  h1 { font-size: 19px; margin: 0 0 4px; letter-spacing: -0.01em; }
-  .sub { color: var(--muted); font-size: 13.5px; }
-  main { padding: 22px 24px 60px; }
-  .panel {
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 18px;
-    margin-bottom: 18px;
-    background: var(--panel);
-  }
-  .panel h2 { font-size: 14px; margin: 0 0 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
-  .row { display: flex; gap: 10px; flex-wrap: wrap; }
-  select, input, button {
-    font: inherit;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    padding: 9px 11px;
-    background: #fff;
-    color: var(--ink);
-  }
-  input { flex: 1 1 320px; }
-  button {
-    background: var(--ink);
-    color: #fff;
-    border-color: var(--ink);
-    cursor: pointer;
-    padding: 9px 16px;
-  }
-  button:disabled { opacity: 0.5; cursor: default; }
-  button.secondary { background: #fff; color: var(--ink); border-color: var(--line); }
-  .status { font-size: 13px; color: var(--muted); margin-top: 10px; min-height: 18px; }
-  .status.error { color: var(--warn); }
-  h3 { font-size: 15px; margin: 22px 0 8px; }
-  .answer { font-size: 15.5px; }
-  .meta { color: var(--muted); font-size: 12.5px; margin-top: 4px; }
-  .cite {
-    border-left: 3px solid var(--accent);
-    padding: 6px 0 6px 12px;
-    margin: 12px 0;
-    background: #fff;
-  }
-  .cite .quote { font-style: italic; }
-  .cite .where { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
-  .cite a { color: var(--accent); text-decoration: none; }
-  .cite a:hover { text-decoration: underline; }
-  .tag {
-    display: inline-block;
-    font-size: 11.5px;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    padding: 1px 8px;
-    color: var(--muted);
-    background: #fff;
-  }
-  .item { border-top: 1px solid var(--line); padding: 14px 0; }
-  .item:first-of-type { border-top: none; }
-  .item h4 { margin: 0 0 4px; font-size: 14.5px; }
-  .dir { font-weight: 600; }
-  .dir.raised { color: #146c2e; }
-  .dir.lowered { color: #a4262c; }
-  .dir.narrowed, .dir.widened { color: #5a3ea8; }
-  .empty { color: var(--muted); font-size: 13.5px; }
-  footer { border-top: 1px solid var(--line); padding: 16px 24px 40px; color: var(--muted); font-size: 12.5px; }
-  code { font-size: 12.5px; background: #eef0f3; padding: 1px 5px; border-radius: 4px; }
-  .banner {
-    border: 1px solid #f0d8b0;
-    background: #fdf6ea;
-    color: var(--warn);
-    border-radius: 8px;
-    padding: 10px 12px;
-    font-size: 13.5px;
-    margin-bottom: 16px;
-    display: none;
-  }
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Claimwatch — guidance audit</title>
+<meta name="description" content="Claimwatch compares forward guidance in a company's SEC filings and earnings press release against what management said on the earnings call. Every finding carries the sentence it relied on." />
+<meta name="color-scheme" content="light dark" />
+<script>
+  // Theme before first paint so the page never flashes the wrong palette.
+  (function () {
+    try {
+      var stored = localStorage.getItem('cw.theme');
+      var theme = stored === 'light' || stored === 'dark'
+        ? stored
+        : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch (e) {
+      document.documentElement.setAttribute('data-theme', 'light');
+    }
+  })();
+</script>
+<link rel="stylesheet" href="/assets/css/tokens.css" />
+<link rel="stylesheet" href="/assets/css/app.css" />
+<link rel="stylesheet" href="/assets/css/views.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234f46e5'/%3E%3Cpath d='M9 21.5 15 10l4 7 2-3.5 3 8' stroke='white' stroke-width='2.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+<script type="module" src="/assets/js/app.js"></script>
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <h1>Claimwatch</h1>
-    <div class="sub">Forward guidance in SEC filings and press releases, compared with what management said on the earnings call. Every answer carries the sentence it relied on.</div>
-  </div>
-</header>
+<a class="skip-link" href="#main">Skip to the audit</a>
 
-<main class="wrap">
-  <div id="banner" class="banner"></div>
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.25"/><path d="m10.2 10.2 3.3 3.3"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 16 16"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></symbol>
+  <symbol id="i-x" viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.4M8 13.1v1.4M1.5 8h1.4M13.1 8h1.4M3.4 3.4l1 1M11.6 11.6l1 1M12.6 3.4l-1 1M4.4 11.6l-1 1"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 16 16"><path d="M13 9.6A5.6 5.6 0 0 1 6.4 3 5.7 5.7 0 1 0 13 9.6Z"/></symbol>
+  <symbol id="i-external" viewBox="0 0 16 16"><path d="M9.5 3H13v3.5M13 3 7.4 8.6"/><path d="M12 10v2.5a.5.5 0 0 1-.5.5h-8a.5.5 0 0 1-.5-.5v-8a.5.5 0 0 1 .5-.5H6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1.2"/><path d="M10.5 3.5A1.5 1.5 0 0 0 9 2H3.5A1.5 1.5 0 0 0 2 3.5V9a1.5 1.5 0 0 0 1.5 1.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 16 16"><path d="m3 8.5 3.2 3.2L13 5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 16 16"><path d="M8 2.8 14.2 13H1.8L8 2.8Z"/><path d="M8 6.6v2.9M8 11.4v.1"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 16 16"><path d="M3 8h9.5M9.2 4.7 12.5 8l-3.3 3.3"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 16 16"><path d="M13 8a5 5 0 1 1-1.6-3.7"/><path d="M13 2.5V5.4h-2.9"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 16 16"><path d="M6 2.5h4l-.6 3.2 2.1 2.1v1H4.5v-1l2.1-2.1L6 2.5Z"/><path d="M8 8.8v4.7"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 16 16"><path d="M4 2.2h5l3 3v8.6H4V2.2Z"/><path d="M9 2.2v3h3"/></symbol>
+  <symbol id="i-quote" viewBox="0 0 16 16"><path d="M6.2 4.2c-1.7.5-2.7 1.8-2.7 3.6v4h3.6V7.9H5.4c0-1.2.5-2 1.5-2.4l-.7-1.3Zm6 0c-1.7.5-2.7 1.8-2.7 3.6v4h3.6V7.9h-1.7c0-1.2.5-2 1.5-2.4l-.7-1.3Z"/></symbol>
+  <symbol id="i-corner-down" viewBox="0 0 16 16"><path d="M3 3v5.5a2 2 0 0 0 2 2h7.5"/><path d="m10 8 2.5 2.5L10 13"/></symbol>
+</svg>
 
-  <section class="panel">
-    <h2>1. Compare guidance with the call</h2>
-    <div class="row">
-      <select id="company"></select>
-      <button id="compareBtn">Compare</button>
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar" aria-label="Coverage">
+    <div id="sidebar-body" style="display:flex;flex-direction:column;height:100%"></div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main class="main" id="main" tabindex="-1">
+    <div class="topbar">
+      <button class="topbar__menu" type="button" data-action="sidebar-toggle" aria-label="Coverage and views" aria-controls="sidebar">
+        <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+      </button>
+      <span class="topbar__brand">Claimwatch</span>
     </div>
-    <div class="status" id="compareStatus"></div>
-  </section>
+    <div class="col" id="view"></div>
+  </main>
+</div>
 
-  <section class="panel">
-    <h2>2. Ask the documents</h2>
-    <div class="row">
-      <input id="question" placeholder="e.g. What revenue range did the company guide to for next quarter?" />
-      <button id="askBtn">Ask</button>
-    </div>
-    <div class="status" id="askStatus"></div>
-  </section>
+<div class="askbar">
+  <button class="askbar__btn" type="button" data-action="ask-open" aria-haspopup="dialog">
+    <span>Ask the documents…</span>
+    <kbd class="kbd">/</kbd>
+  </button>
+</div>
 
-  <div id="output"></div>
-</main>
-
-<footer>
-  <div class="wrap">
-    Public data only: SEC EDGAR filings and company investor-relations pages. Prototype, not investment advice.
-    Corpus and eval live in this repo; see README.
+<div class="overlay" id="ask-overlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="Ask the documents">
+    <button class="sheet__close" type="button" data-action="ask-close" aria-label="Close">
+      <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+    </button>
+    <form class="sheet__form" id="ask-form" autocomplete="off">
+      <input id="ask-input" type="text" placeholder="Ask about the guidance, the call, or a number you saw…" aria-label="Your question" />
+      <button class="btn" type="submit" id="ask-submit">Ask</button>
+    </form>
+    <div id="ask-panel"></div>
   </div>
-</footer>
+</div>
 
-<script>
-const $ = (id) => document.getElementById(id);
-const state = { companies: [] };
+<div class="palette" id="palette" hidden>
+  <div class="palette__scrim" data-palette-close></div>
+  <div class="palette__panel" role="dialog" aria-modal="true" aria-label="Jump to">
+    <div class="palette__field">
+      <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+      <input id="palette-input" type="text" placeholder="Jump to a company, a view or an action…" autocomplete="off" spellcheck="false" aria-controls="palette-list" aria-expanded="true" role="combobox" />
+      <kbd class="kbd">Esc</kbd>
+    </div>
+    <ul class="palette__list" id="palette-list" role="listbox" aria-label="Results"></ul>
+    <div class="palette__foot">
+      <span><kbd class="kbd">↑</kbd><kbd class="kbd">↓</kbd> move</span>
+      <span><kbd class="kbd">↵</kbd> open</span>
+      <span class="palette__foot-note">Claimwatch · public filings only</span>
+    </div>
+  </div>
+</div>
 
-function esc(s) {
-  return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-}
-
-function citationHtml(c) {
-  const where = c.page ? `p. ${c.page}` : `section “${esc(c.section)}”, para. ${c.paragraphIndex + 1}`;
-  return `<div class="cite">
-    <div class="quote">“${esc(c.quote)}”</div>
-    <div class="where">${esc(c.company)} · ${esc(c.form)} · filed ${esc(c.filingDate)} · ${where} ·
-      <a href="${esc(c.url)}" target="_blank" rel="noopener">open source</a></div>
-  </div>`;
-}
-
-function setStatus(el, message, isError) {
-  const node = $(el);
-  node.textContent = message || '';
-  node.className = 'status' + (isError ? ' error' : '');
-}
-
-function showBanner(message) {
-  const b = $('banner');
-  if (!message) { b.style.display = 'none'; return; }
-  b.textContent = message;
-  b.style.display = 'block';
-}
-
-async function loadCompanies() {
-  const res = await fetch('/api/companies');
-  const data = await res.json();
-  state.companies = data.companies || [];
-  $('company').innerHTML = state.companies
-    .map((c) => `<option value="${esc(c.ticker)}">${esc(c.name)} (${esc(c.ticker)})</option>`)
-    .join('');
-  const stats = data.corpus || {};
-  setStatus('compareStatus', `${stats.companies} companies · ${stats.documents} documents · ${stats.sentences} citable sentences`);
-  const health = await fetch('/api/health').then((r) => r.json());
-  if (!health.geminiConfigured) {
-    showBanner('GEMINI_API_KEY is not set on the server. The corpus loads and retrieval works, but Compare and Ask need the key. See the README.');
-  }
-}
-
-function renderCompare(data) {
-  if (!data.ok) {
-    return `<section class="panel"><h3>No cited finding</h3><p class="empty">${esc(data.message || 'Nothing to report.')}</p></section>`;
-  }
-  const items = data.items.map((it) => {
-    const dir = String(it.direction || '').replace(/_/g, ' ');
-    return `<div class="item">
-      <h4>${esc(it.metric)} — <span class="dir ${esc(it.direction)}">${esc(dir)}</span></h4>
-      <div>${esc(it.guidanceStated)}</div>
-      <div class="meta">${esc(it.detail)}</div>
-      ${it.filing ? citationHtml(it.filing) : '<div class="empty">No matching guidance sentence in the filed documents.</div>'}
-      ${it.call ? citationHtml(it.call) : '<div class="empty">Not addressed on the call.</div>'}
-    </div>`;
-  }).join('');
-  const tone = (data.toneShifts || []).map((t) => `<div class="item">
-      <h4>Tone: ${esc(t.topic)}</h4>
-      <div class="meta">${esc(t.note)}</div>
-      ${t.filing ? citationHtml(t.filing) : ''}
-      ${t.call ? citationHtml(t.call) : ''}
-    </div>`).join('');
-  const sources = (data.sources || []).map((s) =>
-    `<li>${esc(s.roleLabel)}: <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a></li>`).join('');
-  return `<section class="panel">
-      <h3>${esc(data.company)} — ${esc(data.period || 'latest quarter')}</h3>
-      <p class="answer">${esc(data.summary)}</p>
-      <p class="meta">${data.filedGuidanceFound ? 'Quantitative guidance found in the filed documents.' : 'No quantitative forward guidance found in the filed documents; guidance below comes from the call.'}</p>
-      ${items || '<p class="empty">No guidance items.</p>'}
-      ${tone ? `<h3>Tone shifts</h3>${tone}` : ''}
-      ${(data.rejected || []).length ? `<p class="meta">Dropped ${data.rejected.length} unverifiable model reference(s).</p>` : ''}
-      <h3>Documents used</h3>
-      <ul class="meta">${sources}</ul>
-    </section>`;
-}
-
-function renderAsk(data) {
-  if (data.refused) {
-    return `<section class="panel">
-      <h3>Refused</h3>
-      <p class="answer">${esc(data.answer)}</p>
-      <p class="meta">Reason: ${esc(data.refusalReason || 'not in the corpus')}</p>
-    </section>`;
-  }
-  return `<section class="panel">
-    <h3>Answer</h3>
-    <p class="answer">${esc(data.answer)}</p>
-    ${data.citations.map(citationHtml).join('')}
-    <p class="meta">${data.citations.length} verified citation(s) · model ${esc(data.model || '')}</p>
-  </section>`;
-}
-
-async function post(path, body) {
-  const res = await fetch(path, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify(body),
-  });
-  const data = await res.json();
-  if (!res.ok) {
-    showBanner(data.message || 'Request failed.');
-    throw new Error(data.message || 'request failed');
-  }
-  showBanner('');
-  return data;
-}
-
-$('compareBtn').addEventListener('click', async () => {
-  const ticker = $('company').value;
-  $('compareBtn').disabled = true;
-  setStatus('compareStatus', 'Reading the filing, the press release and the call…');
-  try {
-    const data = await post('/api/compare', { ticker });
-    $('output').innerHTML = renderCompare(data);
-    setStatus('compareStatus', `Compared ${data.reviewed ? data.reviewed.filingCandidates + data.reviewed.callCandidates : 0} candidate sentences.`);
-  } catch (e) {
-    setStatus('compareStatus', e.message, true);
-  } finally {
-    $('compareBtn').disabled = false;
-  }
-});
-
-$('askBtn').addEventListener('click', async () => {
-  const question = $('question').value.trim();
-  if (!question) return;
-  $('askBtn').disabled = true;
-  setStatus('askStatus', 'Searching the corpus…');
-  try {
-    const data = await post('/api/ask', { question, ticker: $('company').value });
-    $('output').innerHTML = renderAsk(data);
-    setStatus('askStatus', '');
-  } catch (e) {
-    setStatus('askStatus', e.message, true);
-  } finally {
-    $('askBtn').disabled = false;
-  }
-});
-
-$('question').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('askBtn').click(); });
-
-loadCompanies().catch((e) => {
-  showBanner('Could not load the corpus: ' + e.message);
-});
-</script>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
 </body>
 </html>

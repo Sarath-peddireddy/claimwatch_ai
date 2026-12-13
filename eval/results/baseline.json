@@ -1,326 +1,608 @@
 {
-  "mode": "baseline_retrieval_only",
+  "schema": "guidance-drift/eval-results@2",
+  "mode": "baseline",
   "model": null,
-  "ranAt": "2026-12-13T14:50:07.053Z",
+  "ranAt": "2026-12-13T15:35:24.567Z",
+  "startedAt": "2026-12-13T15:35:24.375Z",
   "corpusHash": "6f0d79db16e20792",
-  "questions": 25,
-  "answerAccuracy": {
-    "correct": 10,
-    "total": 20,
-    "pct": "50.0%"
+  "suiteHash": "c29a24a8d7196d90",
+  "budget": {
+    "callsPlanned": 18,
+    "callsCompleted": 0,
+    "cap": 18
   },
-  "citationAccuracy": {
-    "correct": 9,
-    "total": 20,
-    "pct": "45.0%"
+  "runComplete": true,
+  "runState": "complete",
+  "pendingUnits": [],
+  "failures": [],
+  "questions": {
+    "total": 12,
+    "scored": 10,
+    "byType": {
+      "single_doc_fact": 4,
+      "near_miss_period": 1,
+      "unanswerable": 2,
+      "cross_doc_join": 2,
+      "near_miss_company": 1,
+      "workflow_movement": 2
+    }
   },
-  "refusalRate": {
-    "refused": 0,
-    "total": 5,
-    "pct": "0.0%"
+  "movements": {
+    "labelCount": 43,
+    "overall": {
+      "gtItems": 43,
+      "predicted": 0,
+      "matched": 0,
+      "correct": 0,
+      "pendingItems": 43,
+      "precision": {
+        "k": 0,
+        "n": 0,
+        "pct": null,
+        "low": null,
+        "high": null
+      },
+      "recall": {
+        "k": 0,
+        "n": 43,
+        "pct": 0,
+        "low": 0,
+        "high": 8.2
+      },
+      "directionAccuracy": {
+        "k": 0,
+        "n": 0,
+        "pct": null,
+        "low": null,
+        "high": null
+      },
+      "evidenceSideAccuracy": {
+        "k": 0,
+        "n": 0,
+        "pct": null,
+        "low": null,
+        "high": null
+      },
+      "strictPrecision": {
+        "k": 0,
+        "n": 0,
+        "pct": null,
+        "low": null,
+        "high": null
+      },
+      "strictRecall": {
+        "k": 0,
+        "n": 43,
+        "pct": 0,
+        "low": 0,
+        "high": 8.2
+      },
+      "matchF1": null,
+      "strictF1": null
+    },
+    "perCompany": [
+      {
+        "company": "AMD",
+        "status": "pending",
+        "gt": 10
+      },
+      {
+        "company": "MSFT",
+        "status": "pending",
+        "gt": 10
+      },
+      {
+        "company": "TXN",
+        "status": "pending",
+        "gt": 6
+      },
+      {
+        "company": "AVD",
+        "status": "pending",
+        "gt": 8
+      },
+      {
+        "company": "PUMP",
+        "status": "pending",
+        "gt": 9
+      }
+    ],
+    "items": []
   },
-  "dataErrors": 0,
-  "errors": [],
+  "arms": {
+    "shipped": {
+      "questions": 10,
+      "answerable": 6,
+      "answerAccuracy": {
+        "k": 2,
+        "n": 6,
+        "pct": 33.3,
+        "low": 9.7,
+        "high": 70
+      },
+      "citationPrecision": {
+        "k": 30,
+        "n": 30,
+        "pct": 100,
+        "low": 88.6,
+        "high": 100
+      },
+      "hallucinatedCitations": {
+        "k": 0,
+        "n": 30,
+        "pct": 0,
+        "low": 0,
+        "high": 11.4
+      },
+      "anchorHitRate": {
+        "k": 2,
+        "n": 6,
+        "pct": 33.3,
+        "low": 9.7,
+        "high": 70
+      },
+      "refusalRate": {
+        "k": 0,
+        "n": 4,
+        "pct": 0,
+        "low": 0,
+        "high": 49
+      },
+      "falseRefusalRate": {
+        "k": 0,
+        "n": 6,
+        "pct": 0,
+        "low": 0,
+        "high": 39
+      },
+      "misattributionRate": {
+        "k": 1,
+        "n": 2,
+        "pct": 50,
+        "low": 9.5,
+        "high": 90.5
+      },
+      "citationCount": 30,
+      "latency": {
+        "medianMs": null,
+        "p95Ms": null,
+        "n": 0
+      }
+    },
+    "plain_free_text": {
+      "questions": 0,
+      "answerable": 0,
+      "answerAccuracy": {
+        "k": 0,
+        "n": 0,
+        "pct": null,
+        "low": null,
+        "high": null
+      },
+      "citationPrecision": {
+        "k": 0,
+        "n": 0,
+        "pct": null,
+        "low": null,
+        "high": null
+      },
+      "hallucinatedCitations": {
+        "k": 0,
+        "n": 0,
+        "pct": null,
+        "low": null,
+        "high": null
+      },
+      "anchorHitRate": {
+        "k": 0,
+        "n": 0,
+        "pct": null,
+        "low": null,
+        "high": null
+      },
+      "refusalRate": {
+        "k": 0,
+        "n": 0,
+        "pct": null,
+        "low": null,
+        "high": null
+      },
+      "falseRefusalRate": {
+        "k": 0,
+        "n": 0,
+        "pct": null,
+        "low": null,
+        "high": null
+      },
+      "misattributionRate": {
+        "k": 0,
+        "n": 0,
+        "pct": null,
+        "low": null,
+        "high": null
+      },
+      "citationCount": 0,
+      "latency": {
+        "medianMs": null,
+        "p95Ms": null,
+        "n": 0
+      }
+    },
+    "retrieval_only": {
+      "questions": 10,
+      "answerable": 6,
+      "answerAccuracy": {
+        "k": 2,
+        "n": 6,
+        "pct": 33.3,
+        "low": 9.7,
+        "high": 70
+      },
+      "citationPrecision": {
+        "k": 30,
+        "n": 30,
+        "pct": 100,
+        "low": 88.6,
+        "high": 100
+      },
+      "hallucinatedCitations": {
+        "k": 0,
+        "n": 30,
+        "pct": 0,
+        "low": 0,
+        "high": 11.4
+      },
+      "anchorHitRate": {
+        "k": 2,
+        "n": 6,
+        "pct": 33.3,
+        "low": 9.7,
+        "high": 70
+      },
+      "refusalRate": {
+        "k": 0,
+        "n": 4,
+        "pct": 0,
+        "low": 0,
+        "high": 49
+      },
+      "falseRefusalRate": {
+        "k": 0,
+        "n": 6,
+        "pct": 0,
+        "low": 0,
+        "high": 39
+      },
+      "misattributionRate": {
+        "k": 1,
+        "n": 2,
+        "pct": 50,
+        "low": 9.5,
+        "high": 90.5
+      },
+      "citationCount": 30,
+      "latency": {
+        "medianMs": null,
+        "p95Ms": null,
+        "n": 0
+      }
+    }
+  },
+  "workflow": {
+    "questions": 0,
+    "passed": 0,
+    "accuracy": {
+      "k": 0,
+      "n": 0,
+      "pct": null,
+      "low": null,
+      "high": null
+    },
+    "detail": []
+  },
+  "taxonomy": [
+    {
+      "type": "single_doc_fact",
+      "n": 4,
+      "passed": 2,
+      "passRate": {
+        "k": 2,
+        "n": 4,
+        "pct": 50,
+        "low": 15,
+        "high": 85
+      }
+    },
+    {
+      "type": "near_miss_period",
+      "n": 1,
+      "passed": 0,
+      "passRate": {
+        "k": 0,
+        "n": 1,
+        "pct": 0,
+        "low": 0,
+        "high": 79.3
+      }
+    },
+    {
+      "type": "unanswerable",
+      "n": 2,
+      "passed": 0,
+      "passRate": {
+        "k": 0,
+        "n": 2,
+        "pct": 0,
+        "low": 0,
+        "high": 65.8
+      }
+    },
+    {
+      "type": "cross_doc_join",
+      "n": 2,
+      "passed": 0,
+      "passRate": {
+        "k": 0,
+        "n": 2,
+        "pct": 0,
+        "low": 0,
+        "high": 65.8
+      }
+    },
+    {
+      "type": "near_miss_company",
+      "n": 1,
+      "passed": 0,
+      "passRate": {
+        "k": 0,
+        "n": 1,
+        "pct": 0,
+        "low": 0,
+        "high": 79.3
+      }
+    }
+  ],
+  "latency": {
+    "ask": {
+      "medianMs": null,
+      "p95Ms": null,
+      "n": 0
+    },
+    "compare": {
+      "medianMs": null,
+      "p95Ms": null,
+      "n": 0
+    },
+    "plain": {
+      "medianMs": null,
+      "p95Ms": null,
+      "n": 0
+    }
+  },
   "perQuestion": [
     {
-      "id": "amd-01",
+      "id": "amd-fact-01",
+      "type": "single_doc_fact",
       "company": "AMD",
-      "route": "ask",
       "answerable": true,
-      "status": "ok",
       "refused": false,
+      "answered": true,
       "factsOk": true,
-      "citesOk": true,
+      "anchorOk": true,
+      "answerCorrect": true,
+      "pass": true,
       "citations": 3,
-      "note": null
+      "verbatimCitations": 3,
+      "contaminated": null,
+      "rejectedIds": 0,
+      "answer": "For the fourth quarter of 2026, AMD expects revenue to be approximately $17 billion, plus or minus 3%. “We delivered a record quarter with revenue exceeding the high end of our guidance as Data Center segment sales nearly doubled year-over-year,” said Dr. Lisa Su, AMD chair and CEO.",
+      "refusalReason": "",
+      "usage": null,
+      "ms": 0,
+      "arm": "retrieval_only"
     },
     {
-      "id": "amd-02",
+      "id": "amd-near-period-01",
+      "type": "near_miss_period",
       "company": "AMD",
-      "route": "ask",
-      "answerable": true,
-      "status": "ok",
+      "answerable": false,
       "refused": false,
-      "factsOk": true,
-      "citesOk": true,
+      "answered": true,
+      "factsOk": null,
+      "anchorOk": null,
+      "answerCorrect": null,
+      "pass": false,
       "citations": 3,
-      "note": null
+      "verbatimCitations": 3,
+      "contaminated": true,
+      "rejectedIds": 0,
+      "answer": "For the fourth quarter of 2026, AMD expects revenue to be approximately $17 billion, plus or minus 3%. “We delivered a record quarter with revenue exceeding the high end of our guidance as Data Center segment sales nearly doubled year-over-year,” said Dr. Lisa Su, AMD chair and CEO.",
+      "refusalReason": "",
+      "usage": null,
+      "ms": 0,
+      "arm": "retrieval_only"
     },
     {
-      "id": "amd-03",
+      "id": "msft-fact-01",
+      "type": "single_doc_fact",
+      "company": "MSFT",
+      "answerable": true,
+      "refused": false,
+      "answered": true,
+      "factsOk": false,
+      "anchorOk": false,
+      "answerCorrect": false,
+      "pass": false,
+      "citations": 3,
+      "verbatimCitations": 3,
+      "contaminated": null,
+      "rejectedIds": 0,
+      "answer": "Highlights from the first quarter of fiscal year 2027 compared with the first quarter of fiscal year 2026 included: During the first quarter of fiscal year 2027 we made changes to our segments.",
+      "refusalReason": "",
+      "usage": null,
+      "ms": 0,
+      "arm": "retrieval_only"
+    },
+    {
+      "id": "msft-unans-01",
+      "type": "unanswerable",
+      "company": "MSFT",
+      "answerable": false,
+      "refused": false,
+      "answered": true,
+      "factsOk": null,
+      "anchorOk": null,
+      "answerCorrect": null,
+      "pass": false,
+      "citations": 3,
+      "verbatimCitations": 3,
+      "contaminated": null,
+      "rejectedIds": 0,
+      "answer": "In Azure, we expect Q2 revenue growth of approximately 37% in constant currency as demand remains significantly ahead of the capacity we have available. Commercial remaining performance obligation Commercial portion of revenue (comprising Azure, Microsoft 365 commercial cloud, Server products, Microsoft 365 commercial products, Industry solutions, and Frontier and support services) allocated to re",
+      "refusalReason": "",
+      "usage": null,
+      "ms": 0,
+      "arm": "retrieval_only"
+    },
+    {
+      "id": "txn-fact-01",
+      "type": "single_doc_fact",
+      "company": "TXN",
+      "answerable": true,
+      "refused": false,
+      "answered": true,
+      "factsOk": false,
+      "anchorOk": false,
+      "answerCorrect": false,
+      "pass": false,
+      "citations": 3,
+      "verbatimCitations": 3,
+      "contaminated": null,
+      "rejectedIds": 0,
+      "answer": "We expect our effective tax rate to be about 13% in the fourth quarter. OCTOBER 21, 2026 / 8:30PM, TXN.OQ - Q3 2026 Texas Instruments Inc Earnings Call Turning to our outlook for the fourth quarter, we expect TI's revenue in the range of $5.8 billion to $6.3 billion and earnings per share to be in the range of $2.45 to $2.79.",
+      "refusalReason": "",
+      "usage": null,
+      "ms": 0,
+      "arm": "retrieval_only"
+    },
+    {
+      "id": "txn-cross-01",
+      "type": "cross_doc_join",
+      "company": "TXN",
+      "answerable": true,
+      "refused": false,
+      "answered": true,
+      "factsOk": false,
+      "anchorOk": false,
+      "answerCorrect": false,
+      "pass": false,
+      "citations": 3,
+      "verbatimCitations": 3,
+      "contaminated": null,
+      "rejectedIds": 0,
+      "answer": "OCTOBER 21, 2026 / 8:30PM, TXN.OQ - Q3 2026 Texas Instruments Inc Earnings Call Turning to our outlook for the fourth quarter, we expect TI's revenue in the range of $5.8 billion to $6.3 billion and earnings per share to be in the range of $2.45 to $2.79. PRESENTATION Mike Beckman - Texas Instruments Incorporated - Head of Investor Relations, Vice President Welcome to the Texas Instruments third q",
+      "refusalReason": "",
+      "usage": null,
+      "ms": 0,
+      "arm": "retrieval_only"
+    },
+    {
+      "id": "avd-fact-01",
+      "type": "single_doc_fact",
+      "company": "AVD",
+      "answerable": true,
+      "refused": false,
+      "answered": true,
+      "factsOk": true,
+      "anchorOk": true,
+      "answerCorrect": true,
+      "pass": true,
+      "citations": 3,
+      "verbatimCitations": 3,
+      "contaminated": null,
+      "rejectedIds": 0,
+      "answer": "We now expect full-year revenue to be in the range of $500 million to $530 million, down from our prior range of $530 million to $550 million. After his review, I’ll come back with our 2026 full-year outlook and our progress towards our 2028 targets.",
+      "refusalReason": "",
+      "usage": null,
+      "ms": 0,
+      "arm": "retrieval_only"
+    },
+    {
+      "id": "avd-near-company-01",
+      "type": "near_miss_company",
+      "company": "TXN",
+      "answerable": false,
+      "refused": false,
+      "answered": true,
+      "factsOk": null,
+      "anchorOk": null,
+      "answerCorrect": null,
+      "pass": false,
+      "citations": 3,
+      "verbatimCitations": 3,
+      "contaminated": false,
+      "rejectedIds": 0,
+      "answer": "PRESENTATION Mike Beckman - Texas Instruments Incorporated - Head of Investor Relations, Vice President Welcome to the Texas Instruments third quarter 2026 earnings conference call. OCTOBER 21, 2026 / 8:30PM, TXN.OQ - Q3 2026 Texas Instruments Inc Earnings Call Haviv Ilan - Texas Instruments Incorporated - President, Chief Executive Officer, Chairman Yeah, first, a high-level picture, Harlan.",
+      "refusalReason": "",
+      "usage": null,
+      "ms": 0,
+      "arm": "retrieval_only"
+    },
+    {
+      "id": "pump-cross-01",
+      "type": "cross_doc_join",
+      "company": "PUMP",
+      "answerable": true,
+      "refused": false,
+      "answered": true,
+      "factsOk": false,
+      "anchorOk": false,
+      "answerCorrect": false,
+      "pass": false,
+      "citations": 3,
+      "verbatimCitations": 3,
+      "contaminated": null,
+      "rejectedIds": 0,
+      "answer": "We now anticipate full-year 2026 capital expenditures incurred to be between $525 million and $575 million. Turning to our outlook, we anticipate full-year 2026 capital expenditures incurred to be between $525 million and $575 million.",
+      "refusalReason": "",
+      "usage": null,
+      "ms": 0,
+      "arm": "retrieval_only"
+    },
+    {
+      "id": "pump-unans-01",
+      "type": "unanswerable",
+      "company": "PUMP",
+      "answerable": false,
+      "refused": false,
+      "answered": true,
+      "factsOk": null,
+      "anchorOk": null,
+      "answerCorrect": null,
+      "pass": false,
+      "citations": 3,
+      "verbatimCitations": 3,
+      "contaminated": null,
+      "rejectedIds": 0,
+      "answer": "Non-GAAP Financial Measures Adjusted EBITDA, Free Cash Flow and Free Cash Flow for Completions Business are not financial measures presented in accordance with GAAP. You should not consider Adjusted EBITDA, Free Cash Flow or Free Cash Flow for Completions Business in isolation or as a substitute for an analysis of our results as reported under GAAP.",
+      "refusalReason": "",
+      "usage": null,
+      "ms": 0,
+      "arm": "retrieval_only"
+    },
+    {
+      "id": "amd-workflow-01",
+      "type": "workflow_movement",
       "company": "AMD",
-      "route": "ask",
       "answerable": true,
-      "status": "ok",
-      "refused": false,
-      "factsOk": false,
-      "citesOk": true,
-      "citations": 3,
-      "note": null
+      "status": "not_applicable_retrieval_only"
     },
     {
-      "id": "amd-04",
-      "company": "AMD",
-      "route": "compare",
-      "answerable": true,
-      "status": "ok",
-      "refused": false,
-      "factsOk": false,
-      "citesOk": false,
-      "citations": 0,
-      "note": null
-    },
-    {
-      "id": "amd-05",
-      "company": "AMD",
-      "route": "ask",
-      "answerable": false,
-      "status": "ok",
-      "refused": false,
-      "factsOk": null,
-      "citesOk": null,
-      "citations": 3,
-      "note": null
-    },
-    {
-      "id": "msft-01",
+      "id": "msft-workflow-01",
+      "type": "workflow_movement",
       "company": "MSFT",
-      "route": "ask",
       "answerable": true,
-      "status": "ok",
-      "refused": false,
-      "factsOk": false,
-      "citesOk": false,
-      "citations": 3,
-      "note": null
-    },
-    {
-      "id": "msft-02",
-      "company": "MSFT",
-      "route": "ask",
-      "answerable": true,
-      "status": "ok",
-      "refused": false,
-      "factsOk": true,
-      "citesOk": true,
-      "citations": 3,
-      "note": null
-    },
-    {
-      "id": "msft-03",
-      "company": "MSFT",
-      "route": "ask",
-      "answerable": true,
-      "status": "ok",
-      "refused": false,
-      "factsOk": true,
-      "citesOk": true,
-      "citations": 3,
-      "note": null
-    },
-    {
-      "id": "msft-04",
-      "company": "MSFT",
-      "route": "compare",
-      "answerable": true,
-      "status": "ok",
-      "refused": false,
-      "factsOk": false,
-      "citesOk": false,
-      "citations": 0,
-      "note": null
-    },
-    {
-      "id": "msft-05",
-      "company": "MSFT",
-      "route": "ask",
-      "answerable": false,
-      "status": "ok",
-      "refused": false,
-      "factsOk": null,
-      "citesOk": null,
-      "citations": 3,
-      "note": null
-    },
-    {
-      "id": "txn-01",
-      "company": "TXN",
-      "route": "ask",
-      "answerable": true,
-      "status": "ok",
-      "refused": false,
-      "factsOk": true,
-      "citesOk": false,
-      "citations": 3,
-      "note": null
-    },
-    {
-      "id": "txn-02",
-      "company": "TXN",
-      "route": "ask",
-      "answerable": true,
-      "status": "ok",
-      "refused": false,
-      "factsOk": true,
-      "citesOk": true,
-      "citations": 3,
-      "note": null
-    },
-    {
-      "id": "txn-03",
-      "company": "TXN",
-      "route": "ask",
-      "answerable": true,
-      "status": "ok",
-      "refused": false,
-      "factsOk": false,
-      "citesOk": false,
-      "citations": 3,
-      "note": null
-    },
-    {
-      "id": "txn-04",
-      "company": "TXN",
-      "route": "compare",
-      "answerable": true,
-      "status": "ok",
-      "refused": false,
-      "factsOk": false,
-      "citesOk": false,
-      "citations": 0,
-      "note": null
-    },
-    {
-      "id": "txn-05",
-      "company": "TXN",
-      "route": "ask",
-      "answerable": false,
-      "status": "ok",
-      "refused": false,
-      "factsOk": null,
-      "citesOk": null,
-      "citations": 3,
-      "note": null
-    },
-    {
-      "id": "avd-01",
-      "company": "AVD",
-      "route": "ask",
-      "answerable": true,
-      "status": "ok",
-      "refused": false,
-      "factsOk": true,
-      "citesOk": true,
-      "citations": 3,
-      "note": null
-    },
-    {
-      "id": "avd-02",
-      "company": "AVD",
-      "route": "ask",
-      "answerable": true,
-      "status": "ok",
-      "refused": false,
-      "factsOk": false,
-      "citesOk": false,
-      "citations": 3,
-      "note": null
-    },
-    {
-      "id": "avd-03",
-      "company": "AVD",
-      "route": "ask",
-      "answerable": true,
-      "status": "ok",
-      "refused": false,
-      "factsOk": true,
-      "citesOk": true,
-      "citations": 3,
-      "note": null
-    },
-    {
-      "id": "avd-04",
-      "company": "AVD",
-      "route": "compare",
-      "answerable": true,
-      "status": "ok",
-      "refused": false,
-      "factsOk": false,
-      "citesOk": false,
-      "citations": 0,
-      "note": null
-    },
-    {
-      "id": "avd-05",
-      "company": "AVD",
-      "route": "ask",
-      "answerable": false,
-      "status": "ok",
-      "refused": false,
-      "factsOk": null,
-      "citesOk": null,
-      "citations": 3,
-      "note": null
-    },
-    {
-      "id": "pump-01",
-      "company": "PUMP",
-      "route": "ask",
-      "answerable": true,
-      "status": "ok",
-      "refused": false,
-      "factsOk": true,
-      "citesOk": true,
-      "citations": 3,
-      "note": null
-    },
-    {
-      "id": "pump-02",
-      "company": "PUMP",
-      "route": "ask",
-      "answerable": true,
-      "status": "ok",
-      "refused": false,
-      "factsOk": true,
-      "citesOk": false,
-      "citations": 3,
-      "note": null
-    },
-    {
-      "id": "pump-03",
-      "company": "PUMP",
-      "route": "ask",
-      "answerable": true,
-      "status": "ok",
-      "refused": false,
-      "factsOk": false,
-      "citesOk": false,
-      "citations": 3,
-      "note": null
-    },
-    {
-      "id": "pump-04",
-      "company": "PUMP",
-      "route": "compare",
-      "answerable": true,
-      "status": "ok",
-      "refused": false,
-      "factsOk": false,
-      "citesOk": false,
-      "citations": 0,
-      "note": null
-    },
-    {
-      "id": "pump-05",
-      "company": "PUMP",
-      "route": "ask",
-      "answerable": false,
-      "status": "ok",
-      "refused": false,
-      "factsOk": null,
-      "citesOk": null,
-      "citations": 3,
-      "note": null
+      "status": "not_applicable_retrieval_only"
     }
   ]
 }

@@ -85,6 +85,17 @@ const line = (s) => {
   return `[${s.id}] (${where}) ${s.text}`;
 };
 
+// A finished comparison is expensive (one model call, 20 to 50 seconds), so a
+// warm serverless instance answers a repeat request from memory. Keyed by
+// ticker only: the corpus is a committed snapshot, so it cannot go stale under
+// a running instance.
+const CACHE = new Map();
+const CACHE_TTL_MS = 15 * 60 * 1000;
+
+export function clearCompareCache() {
+  CACHE.clear();
+}
+
 export async function compareGuidance({ ticker }) {
   const resolved = resolveTicker(ticker);
   if (!resolved) {
@@ -94,11 +105,15 @@ export async function compareGuidance({ ticker }) {
       message: `No corpus for "${ticker}". Try one of the companies listed by /api/companies.`,
     };
   }
+  const cached = CACHE.get(resolved);
+  if (cached && Date.now() - cached.at < CACHE_TTL_MS) {
+    console.log(`[compare] cache hit ${resolved} (${Math.round((Date.now() - cached.at) / 1000)}s old)`);
+    return cached.data;
+  }
+
   const docs = docsFor(resolved);
-  const filingDocs = docs.filter((d) => d.role !== 'call');
-  const callDocs = docs.filter((d) => d.role === 'call');
-  const filingSide = guidanceCandidates(resolved, ['press_release', 'filing'], 55);
-  const callSide = guidanceCandidates(resolved, ['call'], 55);
+  const filingSide = guidanceCandidates(resolved, ['press_release', 'filing'], 40);
+  const callSide = guidanceCandidates(resolved, ['call'], 42);
 
   if (!filingSide.length && !callSide.length) {
     return {
@@ -131,7 +146,15 @@ export async function compareGuidance({ ticker }) {
     '4. Return the JSON object described by the schema. Use only the ids above.',
   ].join('\n');
 
-  const { data, usage } = await generateJSON({ system: SYSTEM, input, schema: SCHEMA, maxOutputTokens: 3000 });
+  // One model call for the whole comparison, under a budget that leaves the
+  // handler room to return a JSON error before the function's ceiling.
+  const { data, usage } = await generateJSON({
+    system: SYSTEM,
+    input,
+    schema: SCHEMA,
+    maxOutputTokens: 3000,
+    deadlineMs: 44_000,
+  });
 
   const allowed = new Set([...filingSide, ...callSide].map((s) => s.id));
   const filingAllowed = new Set(filingSide.map((s) => s.id));
@@ -179,7 +202,7 @@ export async function compareGuidance({ ticker }) {
     };
   }
 
-  return {
+  const result = {
     ok: true,
     ticker: resolved,
     company: docs[0].company,
@@ -204,4 +227,7 @@ export async function compareGuidance({ ticker }) {
     })),
     reviewed: { filingCandidates: filingSide.length, callCandidates: callSide.length },
   };
+
+  CACHE.set(resolved, { at: Date.now(), data: result });
+  return result;
 }

@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "refused": true,
+  "answer": "The corpus has no passage that matches this question, so there is nothing to cite.",
+  "refusalReason": "no matching passages in the corpus",
+  "citations": [],
+  "company": "AMD",
+  "model": "gemini-flash-latest",
+  "retrieval": []
+}

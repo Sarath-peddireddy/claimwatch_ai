@@ -41,16 +41,29 @@ const line = (s) => {
   return `[${s.id}] (${s.role}, ${where}) ${s.text}`;
 };
 
+// Words that appear in a legal name but carry no company signal.
+const NAME_STOPWORDS = new Set(['corporation', 'incorporated', 'company', 'holding', 'corp', 'limited', 'group']);
+
 export function detectTicker(question) {
   const q = String(question || '').toLowerCase();
+
+  // A ticker as a standalone token is the strongest signal.
   for (const c of companies()) {
     if (new RegExp(`\\b${c.ticker.toLowerCase()}\\b`).test(q)) return c.ticker;
   }
+
+  // Otherwise the longest company-name word that appears as a whole word wins.
+  // Whole words matter: "micro" must not match inside "Microsoft", which used
+  // to route a Microsoft question to AMD and produce a refusal about the wrong
+  // company.
   let best = null;
   for (const c of companies()) {
-    const words = c.name.toLowerCase().replace(/[^a-z0-9 ]/g, '').split(' ').filter((w) => w.length > 3);
-    const hit = words.some((w) => q.includes(w));
-    if (hit && (!best || c.name.length > best.name.length)) best = { ticker: c.ticker, name: c.name };
+    const words = c.name.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/)
+      .filter((w) => w.length > 3 && !NAME_STOPWORDS.has(w));
+    for (const w of words) {
+      if (!new RegExp(`\\b${w}\\b`).test(q)) continue;
+      if (!best || w.length > best.length) best = { ticker: c.ticker, length: w.length };
+    }
   }
   return best ? best.ticker : null;
 }
@@ -86,7 +99,13 @@ export async function askQuestion({ question, ticker }) {
     'Answer from these excerpts only, citing ids. Return JSON.',
   ].filter(Boolean).join('\n');
 
-  const { data, usage } = await generateJSON({ system: SYSTEM, input, schema: SCHEMA, maxOutputTokens: 1200 });
+  const { data, usage } = await generateJSON({
+    system: SYSTEM,
+    input,
+    schema: SCHEMA,
+    maxOutputTokens: 1200,
+    deadlineMs: 40_000,
+  });
 
   const allowed = new Set(hits.map((h) => h.id));
   const rejected = [];

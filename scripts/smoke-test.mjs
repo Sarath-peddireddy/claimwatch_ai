@@ -10,6 +10,7 @@ process.env.GEMINI_MODEL = 'stub-model';
 
 const realFetch = globalThis.fetch;
 let mode = 'valid';
+let modelCalls = 0;
 
 const ids = (text, role) => [...text.matchAll(/\[([a-z]+-[a-z_]+#p\d+s\d+)\]/g)]
   .map((m) => m[1])
@@ -69,6 +70,7 @@ function stubPayload(body) {
 
 globalThis.fetch = async (url, init) => {
   if (String(url).includes('generativelanguage.googleapis.com')) {
+    modelCalls += 1;
     const body = JSON.parse(init.body);
     const payload = stubPayload(body);
     return new Response(JSON.stringify({
@@ -81,6 +83,8 @@ globalThis.fetch = async (url, init) => {
 };
 
 const { handle } = await import('../src/core/api.js');
+const { clearCompareCache } = await import('../src/core/compare.js');
+const { detectTicker } = await import('../src/core/ask.js');
 
 let failures = 0;
 function check(name, condition, detail) {
@@ -125,6 +129,18 @@ console.log('\nask: citation resolution');
   check('link deep-links the passage', /#page=\d+|#:~:text=/.test(c.url), c.url);
 }
 
+console.log('\nask: company detection');
+{
+  check('a ticker in the question wins', detectTicker('What revenue range did AMD guide to?') === 'AMD');
+  check('a company name resolves to that company', detectTicker('What did Texas Instruments say about capex?') === 'TXN');
+  check(
+    'Microsoft is not matched as AMD through "micro"',
+    detectTicker('What free cash flow guidance did Microsoft give for fiscal 2028?') === 'MSFT',
+    String(detectTicker('What free cash flow guidance did Microsoft give for fiscal 2028?')),
+  );
+  check('a generic question detects no company', detectTicker('How did the company describe demand?') === null);
+}
+
 console.log('\nask: refusal paths');
 {
   mode = 'refuse';
@@ -145,6 +161,13 @@ console.log('\ncompare: side validation');
   check('item keeps its filing citation', Boolean(b.items[0].filing));
   check('call id from the wrong side is rejected', b.items[0].call === null && b.rejected.some((r) => /wrong side/.test(r.reason)));
   check('sources are listed with urls', b.sources.every((s) => s.url.startsWith('https://')));
+
+  // A finished comparison is cached per ticker for the life of the instance, so
+  // a repeat costs no model call.
+  const before = modelCalls;
+  const resCached = await call('/api/compare', { ticker: 'AMD' });
+  check('a repeat compare is served from cache', modelCalls === before && resCached.body.ok === true);
+  clearCompareCache();
 
   mode = 'compare-all-invalid';
   const res2 = await call('/api/compare', { ticker: 'AMD' });

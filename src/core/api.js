@@ -1,9 +1,33 @@
 // Transport-neutral request handling, shared by the local Node server and the
 // Vercel serverless functions.
+//
+// Every model-backed route runs under a hard deadline shorter than the
+// function's maxDuration, so a slow model call returns a JSON error the UI can
+// render instead of a connection that dies with no body.
 import { companies, corpusStats } from './corpus.js';
 import { askQuestion } from './ask.js';
 import { compareGuidance } from './compare.js';
-import { ConfigError, isConfigured, modelName } from './gemini.js';
+import { ConfigError, ModelError, isConfigured, modelName } from './gemini.js';
+
+const COMPARE_DEADLINE_MS = 50_000;
+const ASK_DEADLINE_MS = 45_000;
+
+class DeadlineError extends Error {
+  constructor(ms, what) {
+    super(`${what} did not finish within ${Math.round(ms / 1000)} seconds. The model was still working when the request was cut off.`);
+    this.name = 'DeadlineError';
+    this.code = 'timeout';
+    this.status = 504;
+  }
+}
+
+function withDeadline(promise, ms, what) {
+  let timer;
+  const timeout = new Promise((_, reject) => {
+    timer = setTimeout(() => reject(new DeadlineError(ms, what)), ms);
+  });
+  return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
+}
 
 function json(status, payload) {
   return { status, body: payload };
@@ -19,6 +43,25 @@ function errorPayload(err) {
       hint: 'Set GEMINI_API_KEY as an environment variable (locally in .env, on Vercel in Project Settings > Environment Variables).',
     });
   }
+
+  if (err?.code === 'rate_limited' || err?.status === 429) {
+    return json(429, {
+      ok: false,
+      status: 'rate_limited',
+      message: err?.message || 'The model is rate limited right now.',
+      hint: 'The free tier allows a small number of requests per day. Wait for the limit to reset, or set GEMINI_MODEL to a model with quota left.',
+    });
+  }
+
+  if (err?.code === 'timeout' || err?.status === 504) {
+    return json(504, {
+      ok: false,
+      status: 'timeout',
+      message: err?.message || 'The model did not finish in time.',
+      hint: 'Retry once; if it keeps timing out the model is congested.',
+    });
+  }
+
   return json(502, {
     ok: false,
     status: 'upstream_error',
@@ -47,7 +90,7 @@ export async function handle({ method, path, body }) {
     if (method !== 'POST') return json(405, { ok: false, status: 'method_not_allowed' });
     if (!body?.ticker) return json(400, { ok: false, status: 'bad_request', message: 'Send {"ticker": "AMD"}.' });
     try {
-      return json(200, await compareGuidance({ ticker: body.ticker }));
+      return json(200, await withDeadline(compareGuidance({ ticker: body.ticker }), COMPARE_DEADLINE_MS, 'The comparison'));
     } catch (err) {
       return errorPayload(err);
     }
@@ -57,7 +100,10 @@ export async function handle({ method, path, body }) {
     if (method !== 'POST') return json(405, { ok: false, status: 'method_not_allowed' });
     if (!body?.question) return json(400, { ok: false, status: 'bad_request', message: 'Send {"question": "..."}.' });
     try {
-      return json(200, await askQuestion({ question: body.question, ticker: body.ticker }));
+      return json(
+        200,
+        await withDeadline(askQuestion({ question: body.question, ticker: body.ticker }), ASK_DEADLINE_MS, 'The answer'),
+      );
     } catch (err) {
       return errorPayload(err);
     }
