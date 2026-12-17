@@ -1,0 +1,306 @@
+{
+  "schema": "claimwatch/recorded-compare@1",
+  "ticker": "TXN",
+  "stub": false,
+  "capturedAt": "2026-12-17T13:27:21.799Z",
+  "capturedBy": "scripts/record-compares.mjs --from-live https://claimwatchai.vercel.app",
+  "capturedVia": "https://claimwatchai.vercel.app/api/compare",
+  "model": "gemini-3.5-flash-lite",
+  "thinking": "low",
+  "elapsedMs": 37983,
+  "usage": {
+    "total_tokens": 2579,
+    "total_input_tokens": 1901,
+    "input_tokens_by_modality": [
+      {
+        "modality": "text",
+        "tokens": 1901
+      }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 678,
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 1901
+  },
+  "result": {
+    "ok": true,
+    "ticker": "TXN",
+    "company": "Texas Instruments Incorporated",
+    "period": "Q4 2026",
+    "summary": "Texas Instruments provided consistent quantitative forward guidance between its press release/SEC filings and the earnings call for Q4 2026 revenue, EPS, and full-year capital expenditures. Management introduced a Q4 effective tax rate guidance item on the call.",
+    "filedGuidanceFound": true,
+    "items": [
+      {
+        "metric": "Q4 revenue",
+        "guidanceStated": "$5.80 billion to $6.30 billion",
+        "direction": "reaffirmed",
+        "detail": "Q4 revenue outlook was maintained consistently across documents and call at $5.80 billion to $6.30 billion.",
+        "filing": {
+          "sentenceId": "txn-press_release#p5s0",
+          "docId": "txn-press_release",
+          "company": "Texas Instruments Incorporated",
+          "ticker": "TXN",
+          "role": "press_release",
+          "roleLabel": "Earnings press release",
+          "form": "8-K (Exhibit 99.1)",
+          "title": "Texas Instruments Incorporated earnings press release, filed 2026-10-21",
+          "filingDate": "2026-10-21",
+          "locator": "Earnings press release",
+          "section": "Earnings press release",
+          "page": null,
+          "paragraphIndex": 5,
+          "quote": "•\"TI's fourth quarter outlook is for revenue in the range of $5.80 billion to $6.30 billion and earnings per share between $2.45 and $2.79.\"",
+          "documentUrl": "https://www.sec.gov/Archives/edgar/data/97476/000009747626000165/q32026txnex99-eredgar.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/97476/000009747626000165/q32026txnex99-eredgar.htm#:~:text=%E2%80%A2TIs%20fourth%20quarter%20outlook%20is%20for%20revenue%20in%20the%20range"
+        },
+        "call": {
+          "sentenceId": "txn-call#p31s0",
+          "docId": "txn-call",
+          "company": "Texas Instruments Incorporated",
+          "ticker": "TXN",
+          "role": "call",
+          "roleLabel": "Earnings call",
+          "form": "Earnings call transcript",
+          "title": "Texas Instruments Q3 2026 earnings call transcript (investor.ti.com)",
+          "filingDate": "2026-10-21",
+          "locator": "p. 4",
+          "section": "LSEG STREETEVENTS",
+          "page": 4,
+          "paragraphIndex": 31,
+          "quote": "OCTOBER 21, 2026 / 8:30PM, TXN.OQ - Q3 2026 Texas Instruments Inc Earnings Call Turning to our outlook for the fourth quarter, we expect TI's revenue in the range of $5.8 billion to $6.3 billion and earnings per share to be in the range of $2.45 to $2.79.",
+          "documentUrl": "https://investor.ti.com/static-files/b012c095-ee25-4280-970f-728ceed4af7b",
+          "url": "https://investor.ti.com/static-files/b012c095-ee25-4280-970f-728ceed4af7b#page=4"
+        }
+      },
+      {
+        "metric": "Q4 earnings per share",
+        "guidanceStated": "$2.45 to $2.79",
+        "direction": "reaffirmed",
+        "detail": "EPS range for the fourth quarter was unchanged between filings and the earnings call.",
+        "filing": {
+          "sentenceId": "txn-press_release#p5s0",
+          "docId": "txn-press_release",
+          "company": "Texas Instruments Incorporated",
+          "ticker": "TXN",
+          "role": "press_release",
+          "roleLabel": "Earnings press release",
+          "form": "8-K (Exhibit 99.1)",
+          "title": "Texas Instruments Incorporated earnings press release, filed 2026-10-21",
+          "filingDate": "2026-10-21",
+          "locator": "Earnings press release",
+          "section": "Earnings press release",
+          "page": null,
+          "paragraphIndex": 5,
+          "quote": "•\"TI's fourth quarter outlook is for revenue in the range of $5.80 billion to $6.30 billion and earnings per share between $2.45 and $2.79.\"",
+          "documentUrl": "https://www.sec.gov/Archives/edgar/data/97476/000009747626000165/q32026txnex99-eredgar.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/97476/000009747626000165/q32026txnex99-eredgar.htm#:~:text=%E2%80%A2TIs%20fourth%20quarter%20outlook%20is%20for%20revenue%20in%20the%20range"
+        },
+        "call": {
+          "sentenceId": "txn-call#p31s0",
+          "docId": "txn-call",
+          "company": "Texas Instruments Incorporated",
+          "ticker": "TXN",
+          "role": "call",
+          "roleLabel": "Earnings call",
+          "form": "Earnings call transcript",
+          "title": "Texas Instruments Q3 2026 earnings call transcript (investor.ti.com)",
+          "filingDate": "2026-10-21",
+          "locator": "p. 4",
+          "section": "LSEG STREETEVENTS",
+          "page": 4,
+          "paragraphIndex": 31,
+          "quote": "OCTOBER 21, 2026 / 8:30PM, TXN.OQ - Q3 2026 Texas Instruments Inc Earnings Call Turning to our outlook for the fourth quarter, we expect TI's revenue in the range of $5.8 billion to $6.3 billion and earnings per share to be in the range of $2.45 to $2.79.",
+          "documentUrl": "https://investor.ti.com/static-files/b012c095-ee25-4280-970f-728ceed4af7b",
+          "url": "https://investor.ti.com/static-files/b012c095-ee25-4280-970f-728ceed4af7b#page=4"
+        }
+      },
+      {
+        "metric": "2026 capital expenditures",
+        "guidanceStated": "$2 billion to $3 billion",
+        "direction": "reaffirmed",
+        "detail": "CapEx expectations for the full year remain between $2 billion and $3 billion, with management noting on the call it could trend toward the higher end.",
+        "filing": {
+          "sentenceId": "txn-filing#p206s0",
+          "docId": "txn-filing",
+          "company": "Texas Instruments Incorporated",
+          "ticker": "TXN",
+          "role": "filing",
+          "roleLabel": "SEC filing",
+          "form": "10-Q",
+          "title": "Texas Instruments Incorporated 10-Q, filed 2026-10-23",
+          "filingDate": "2026-10-23",
+          "locator": "PART I - FINANCIAL INFORMATION",
+          "section": "PART I - FINANCIAL INFORMATION",
+          "page": null,
+          "paragraphIndex": 206,
+          "quote": "Consistent with our capital management strategy, we expect between $2 billion to $3 billion of capital expenditures in 2026.",
+          "documentUrl": "https://www.sec.gov/Archives/edgar/data/97476/000009747626000169/txn-20260930.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/97476/000009747626000169/txn-20260930.htm#:~:text=Consistent%20with%20our%20capital%20management%20strategy%2C%20we%20expect%20between%20%242"
+        },
+        "call": {
+          "sentenceId": "txn-call#p70s0",
+          "docId": "txn-call",
+          "company": "Texas Instruments Incorporated",
+          "ticker": "TXN",
+          "role": "call",
+          "roleLabel": "Earnings call",
+          "form": "Earnings call transcript",
+          "title": "Texas Instruments Q3 2026 earnings call transcript (investor.ti.com)",
+          "filingDate": "2026-10-21",
+          "locator": "p. 7",
+          "section": "LSEG STREETEVENTS",
+          "page": 7,
+          "paragraphIndex": 70,
+          "quote": "And again, now when you talk about CapEx, it's when tools are coming in, delivered by our suppliers, and that's what influences more or less the result, but you should expect somewhere between $2 to $3 billion this year, and maybe on the higher end if we get that execution as planned.",
+          "documentUrl": "https://investor.ti.com/static-files/b012c095-ee25-4280-970f-728ceed4af7b",
+          "url": "https://investor.ti.com/static-files/b012c095-ee25-4280-970f-728ceed4af7b#page=7"
+        }
+      },
+      {
+        "metric": "Q4 effective tax rate",
+        "guidanceStated": "about 13%",
+        "direction": "only_in_call",
+        "detail": "Effective tax rate for the fourth quarter was provided during the earnings call only.",
+        "filing": null,
+        "call": {
+          "sentenceId": "txn-call#p31s1",
+          "docId": "txn-call",
+          "company": "Texas Instruments Incorporated",
+          "ticker": "TXN",
+          "role": "call",
+          "roleLabel": "Earnings call",
+          "form": "Earnings call transcript",
+          "title": "Texas Instruments Q3 2026 earnings call transcript (investor.ti.com)",
+          "filingDate": "2026-10-21",
+          "locator": "p. 4",
+          "section": "LSEG STREETEVENTS",
+          "page": 4,
+          "paragraphIndex": 31,
+          "quote": "We expect our effective tax rate to be about 13% in the fourth quarter.",
+          "documentUrl": "https://investor.ti.com/static-files/b012c095-ee25-4280-970f-728ceed4af7b",
+          "url": "https://investor.ti.com/static-files/b012c095-ee25-4280-970f-728ceed4af7b#page=4"
+        }
+      }
+    ],
+    "toneShifts": [
+      {
+        "topic": "Fourth quarter demand and seasonality",
+        "note": "Management expressed confidence on the call regarding an above-seasonal forecast driven by ongoing demand and capacity ramps.",
+        "filing": {
+          "sentenceId": "txn-press_release#p5s0",
+          "docId": "txn-press_release",
+          "company": "Texas Instruments Incorporated",
+          "ticker": "TXN",
+          "role": "press_release",
+          "roleLabel": "Earnings press release",
+          "form": "8-K (Exhibit 99.1)",
+          "title": "Texas Instruments Incorporated earnings press release, filed 2026-10-21",
+          "filingDate": "2026-10-21",
+          "locator": "Earnings press release",
+          "section": "Earnings press release",
+          "page": null,
+          "paragraphIndex": 5,
+          "quote": "•\"TI's fourth quarter outlook is for revenue in the range of $5.80 billion to $6.30 billion and earnings per share between $2.45 and $2.79.\"",
+          "documentUrl": "https://www.sec.gov/Archives/edgar/data/97476/000009747626000165/q32026txnex99-eredgar.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/97476/000009747626000165/q32026txnex99-eredgar.htm#:~:text=%E2%80%A2TIs%20fourth%20quarter%20outlook%20is%20for%20revenue%20in%20the%20range"
+        },
+        "call": {
+          "sentenceId": "txn-call#p61s3",
+          "docId": "txn-call",
+          "company": "Texas Instruments Incorporated",
+          "ticker": "TXN",
+          "role": "call",
+          "roleLabel": "Earnings call",
+          "form": "Earnings call transcript",
+          "title": "Texas Instruments Q3 2026 earnings call transcript (investor.ti.com)",
+          "filingDate": "2026-10-21",
+          "locator": "p. 6",
+          "section": "LSEG STREETEVENTS",
+          "page": 6,
+          "paragraphIndex": 61,
+          "quote": "So this is why we are seeing an above-seasonal forecast from TI.",
+          "documentUrl": "https://investor.ti.com/static-files/b012c095-ee25-4280-970f-728ceed4af7b",
+          "url": "https://investor.ti.com/static-files/b012c095-ee25-4280-970f-728ceed4af7b#page=6"
+        }
+      }
+    ],
+    "droppedItems": 0,
+    "notFound": [
+      "long-term gross margin numerical target"
+    ],
+    "rejected": [],
+    "model": "gemini-3.5-flash-lite",
+    "thinking": "low",
+    "modelsTried": [
+      {
+        "model": "gemini-3.8-flash",
+        "outcome": "upstream_unavailable",
+        "status": 503,
+        "ms": 1553,
+        "message": "Gemini returned 503 on gemini-3.8-flash: gemini-3.8-flash is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+      },
+      {
+        "model": "gemini-3.6-flash",
+        "outcome": "timeout",
+        "status": 504,
+        "ms": 27021,
+        "message": "The model did not answer within 25 seconds."
+      },
+      {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "ok",
+        "ms": 37982
+      }
+    ],
+    "elapsedMs": 37983,
+    "usage": {
+      "total_tokens": 2579,
+      "total_input_tokens": 1901,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 1901
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_output_tokens": 678,
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 0,
+      "initial_input_tokens": 1901
+    },
+    "sources": [
+      {
+        "id": "txn-press_release",
+        "role": "press_release",
+        "roleLabel": "Earnings press release",
+        "title": "Texas Instruments Incorporated earnings press release, filed 2026-10-21",
+        "form": "8-K (Exhibit 99.1)",
+        "filingDate": "2026-10-21",
+        "url": "https://www.sec.gov/Archives/edgar/data/97476/000009747626000165/q32026txnex99-eredgar.htm"
+      },
+      {
+        "id": "txn-filing",
+        "role": "filing",
+        "roleLabel": "SEC filing",
+        "title": "Texas Instruments Incorporated 10-Q, filed 2026-10-23",
+        "form": "10-Q",
+        "filingDate": "2026-10-23",
+        "url": "https://www.sec.gov/Archives/edgar/data/97476/000009747626000169/txn-20260930.htm"
+      },
+      {
+        "id": "txn-call",
+        "role": "call",
+        "roleLabel": "Earnings call",
+        "title": "Texas Instruments Q3 2026 earnings call transcript (investor.ti.com)",
+        "form": "Earnings call transcript",
+        "filingDate": "2026-10-21",
+        "url": "https://investor.ti.com/static-files/b012c095-ee25-4280-970f-728ceed4af7b"
+      }
+    ],
+    "reviewed": {
+      "filingCandidates": 13,
+      "callCandidates": 6
+    }
+  }
+}

@@ -85,6 +85,10 @@
   --red-tint: rgba(163, 53, 43, 0.085);
   --blue: #1a5da8;
   --blue-tint: rgba(26, 93, 168, 0.09);
+  --amber: #7b4d00;
+  --amber-tint: rgba(123, 77, 0, 0.12);
+  --violet: #59328b;
+  --violet-tint: rgba(89, 50, 139, 0.12);
   --slate: #5d6470;
   --slate-tint: rgba(93, 100, 112, 0.085);
   --grey: #8a8579;
@@ -135,6 +139,10 @@
   --red-tint: rgba(242, 147, 139, 0.16);
   --blue: #8ab4f8;
   --blue-tint: rgba(138, 180, 248, 0.16);
+  --amber: #f2c66d;
+  --amber-tint: rgba(242, 198, 109, 0.18);
+  --violet: #c3a6f7;
+  --violet-tint: rgba(195, 166, 247, 0.18);
   --slate: #a6acb8;
   --slate-tint: rgba(166, 172, 184, 0.14);
   --grey: #8b877f;

@@ -71,6 +71,11 @@ function stubPayload(body) {
 globalThis.fetch = async (url, init) => {
   if (String(url).includes('generativelanguage.googleapis.com')) {
     modelCalls += 1;
+    if (mode === 'timeout') {
+      const err = new Error('simulated timeout');
+      err.name = 'AbortError';
+      throw err;
+    }
     const body = JSON.parse(init.body);
     const payload = stubPayload(body);
     return new Response(JSON.stringify({
@@ -172,7 +177,18 @@ console.log('\ncompare: side validation');
   mode = 'compare-all-invalid';
   const res2 = await call('/api/compare', { ticker: 'AMD' });
   check('all-invalid result refuses to report', res2.body.ok === false && res2.body.status === 'no_cited_findings');
+  mode = 'timeout';
+  clearCompareCache();
+  const timedOut = await call('/api/compare', { ticker: 'AMD' });
+  check(
+    'timeout hint does not claim a cached comparison is shown',
+    timedOut.body.status === 'timeout'
+      && /No partial comparison is shown/.test(timedOut.body.hint)
+      && !/recorded comparison is unchanged/.test(timedOut.body.hint),
+    timedOut.body.hint,
+  );
   mode = 'valid';
+  clearCompareCache();
 
   const res3 = await call('/api/compare', { ticker: 'NOPE' });
   check('unknown company is handled', res3.body.status === 'unknown_company');

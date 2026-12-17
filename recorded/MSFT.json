@@ -1,0 +1,265 @@
+{
+  "schema": "claimwatch/recorded-compare@1",
+  "ticker": "MSFT",
+  "stub": false,
+  "capturedAt": "2026-12-17T13:24:41.887Z",
+  "capturedBy": "scripts/record-compares.mjs --from-live https://claimwatchai.vercel.app",
+  "capturedVia": "https://claimwatchai.vercel.app/api/compare",
+  "model": "gemini-3.5-flash-lite",
+  "thinking": "low",
+  "elapsedMs": 3193,
+  "usage": {
+    "total_tokens": 3449,
+    "total_input_tokens": 2589,
+    "input_tokens_by_modality": [
+      {
+        "modality": "text",
+        "tokens": 2589
+      }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 860,
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 2589
+  },
+  "result": {
+    "ok": true,
+    "ticker": "MSFT",
+    "company": "Microsoft Corporation",
+    "period": "Q2 fiscal 2027",
+    "summary": "The filed documents do not contain quantitative forward guidance, while the earnings call provides detailed quantitative outlooks for Q2 revenue, segment performance, COGS, and tax rate. Therefore, all quantitative guidance items are classified as only_in_call.",
+    "filedGuidanceFound": false,
+    "items": [
+      {
+        "metric": "Q2 revenue",
+        "guidanceStated": "$79.5 to $80.6 billion or growth of 14% to 16%",
+        "direction": "only_in_call",
+        "detail": "Management introduced Q2 revenue guidance on the call.",
+        "filing": null,
+        "call": {
+          "sentenceId": "msft-call#p149s1",
+          "docId": "msft-call",
+          "company": "Microsoft Corporation",
+          "ticker": "MSFT",
+          "role": "call",
+          "roleLabel": "Earnings call",
+          "form": "Earnings call transcript",
+          "title": "Microsoft FY26 Q1 earnings call transcript (microsoft.com/investor)",
+          "filingDate": "2026-10-28",
+          "locator": "Earnings call",
+          "section": "Earnings call",
+          "page": null,
+          "paragraphIndex": 149,
+          "quote": "We expect revenue of $79.5 to $80.6 billion or growth of 14% to 16%.",
+          "documentUrl": "https://www.microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q1",
+          "url": "https://www.microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q1#:~:text=We%20expect%20revenue%20of%20%2479.5%20to%20%2480.6%20billion%20or%20growth"
+        }
+      },
+      {
+        "metric": "Q2 COGS",
+        "guidanceStated": "$26.35 to $26.55 billion, or growth of 21% to 22%",
+        "direction": "only_in_call",
+        "detail": "Management introduced Q2 COGS guidance on the call.",
+        "filing": null,
+        "call": {
+          "sentenceId": "msft-call#p149s2",
+          "docId": "msft-call",
+          "company": "Microsoft Corporation",
+          "ticker": "MSFT",
+          "role": "call",
+          "roleLabel": "Earnings call",
+          "form": "Earnings call transcript",
+          "title": "Microsoft FY26 Q1 earnings call transcript (microsoft.com/investor)",
+          "filingDate": "2026-10-28",
+          "locator": "Earnings call",
+          "section": "Earnings call",
+          "page": null,
+          "paragraphIndex": 149,
+          "quote": "We expect COGS of $26.35 to $26.55 billion, or growth of 21% to 22%.",
+          "documentUrl": "https://www.microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q1",
+          "url": "https://www.microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q1#:~:text=We%20expect%20COGS%20of%20%2426.35%20to%20%2426.55%20billion%2C%20or%20growth"
+        }
+      },
+      {
+        "metric": "Q2 effective tax rate",
+        "guidanceStated": "approximately 19%",
+        "direction": "only_in_call",
+        "detail": "Management introduced Q2 effective tax rate guidance on the call.",
+        "filing": null,
+        "call": {
+          "sentenceId": "msft-call#p151s0",
+          "docId": "msft-call",
+          "company": "Microsoft Corporation",
+          "ticker": "MSFT",
+          "role": "call",
+          "roleLabel": "Earnings call",
+          "form": "Earnings call transcript",
+          "title": "Microsoft FY26 Q1 earnings call transcript (microsoft.com/investor)",
+          "filingDate": "2026-10-28",
+          "locator": "Earnings call",
+          "section": "Earnings call",
+          "page": null,
+          "paragraphIndex": 151,
+          "quote": "And we expect our Q2 effective tax rate to be approximately 19%.",
+          "documentUrl": "https://www.microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q1",
+          "url": "https://www.microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q1#:~:text=And%20we%20expect%20our%20Q2%20effective%20tax%20rate%20to%20be"
+        }
+      },
+      {
+        "metric": "Q2 Productivity and Business Processes revenue",
+        "guidanceStated": "$33.3 to $33.6 billion, or growth of 13% to 14%",
+        "direction": "only_in_call",
+        "detail": "Management introduced Q2 segment revenue guidance for Productivity and Business Processes.",
+        "filing": null,
+        "call": {
+          "sentenceId": "msft-call#p157s0",
+          "docId": "msft-call",
+          "company": "Microsoft Corporation",
+          "ticker": "MSFT",
+          "role": "call",
+          "roleLabel": "Earnings call",
+          "form": "Earnings call transcript",
+          "title": "Microsoft FY26 Q1 earnings call transcript (microsoft.com/investor)",
+          "filingDate": "2026-10-28",
+          "locator": "Earnings call",
+          "section": "Earnings call",
+          "page": null,
+          "paragraphIndex": 157,
+          "quote": "In Productivity and Business Processes we expect revenue of $33.3 to $33.6 billion, or growth of 13% to 14%.",
+          "documentUrl": "https://www.microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q1",
+          "url": "https://www.microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q1#:~:text=In%20Productivity%20and%20Business%20Processes%20we%20expect%20revenue%20of%20%2433.3"
+        }
+      },
+      {
+        "metric": "Q2 Intelligent Cloud revenue",
+        "guidanceStated": "$32.25 to $32.55 billion, or growth of 26% to 27%",
+        "direction": "only_in_call",
+        "detail": "Management introduced Q2 segment revenue guidance for Intelligent Cloud.",
+        "filing": null,
+        "call": {
+          "sentenceId": "msft-call#p163s0",
+          "docId": "msft-call",
+          "company": "Microsoft Corporation",
+          "ticker": "MSFT",
+          "role": "call",
+          "roleLabel": "Earnings call",
+          "form": "Earnings call transcript",
+          "title": "Microsoft FY26 Q1 earnings call transcript (microsoft.com/investor)",
+          "filingDate": "2026-10-28",
+          "locator": "Earnings call",
+          "section": "Earnings call",
+          "page": null,
+          "paragraphIndex": 163,
+          "quote": "For Intelligent Cloud, we expect revenue of $32.25 to $32.55 billion, or growth of 26% to 27%.",
+          "documentUrl": "https://www.microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q1",
+          "url": "https://www.microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q1#:~:text=For%20Intelligent%20Cloud%2C%20we%20expect%20revenue%20of%20%2432.25%20to%20%2432.55"
+        }
+      },
+      {
+        "metric": "Q2 More Personal Computing revenue",
+        "guidanceStated": "$13.95 to $14.45 billion",
+        "direction": "only_in_call",
+        "detail": "Management introduced Q2 segment revenue guidance for More Personal Computing.",
+        "filing": null,
+        "call": {
+          "sentenceId": "msft-call#p166s0",
+          "docId": "msft-call",
+          "company": "Microsoft Corporation",
+          "ticker": "MSFT",
+          "role": "call",
+          "roleLabel": "Earnings call",
+          "form": "Earnings call transcript",
+          "title": "Microsoft FY26 Q1 earnings call transcript (microsoft.com/investor)",
+          "filingDate": "2026-10-28",
+          "locator": "Earnings call",
+          "section": "Earnings call",
+          "page": null,
+          "paragraphIndex": 166,
+          "quote": "In More Personal Computing, we expect revenue to be in the $13.95 to $14.45 billion.",
+          "documentUrl": "https://www.microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q1",
+          "url": "https://www.microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q1#:~:text=In%20More%20Personal%20Computing%2C%20we%20expect%20revenue%20to%20be%20in"
+        }
+      }
+    ],
+    "toneShifts": [],
+    "droppedItems": 0,
+    "notFound": [
+      "Full-year revenue guidance",
+      "Full-year operating margin targets"
+    ],
+    "rejected": [],
+    "model": "gemini-3.5-flash-lite",
+    "thinking": "low",
+    "modelsTried": [
+      {
+        "model": "gemini-3.8-flash",
+        "outcome": "upstream_unavailable",
+        "status": 503,
+        "ms": 281,
+        "message": "Gemini returned 503 on gemini-3.8-flash: gemini-3.8-flash is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+      },
+      {
+        "model": "gemini-3.6-flash",
+        "outcome": "upstream_unavailable",
+        "status": 503,
+        "ms": 493,
+        "message": "Gemini returned 503 on gemini-3.6-flash: gemini-3.6-flash is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+      },
+      {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "ok",
+        "ms": 3192
+      }
+    ],
+    "elapsedMs": 3193,
+    "usage": {
+      "total_tokens": 3449,
+      "total_input_tokens": 2589,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 2589
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_output_tokens": 860,
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 0,
+      "initial_input_tokens": 2589
+    },
+    "sources": [
+      {
+        "id": "msft-press_release",
+        "role": "press_release",
+        "roleLabel": "Earnings press release",
+        "title": "Microsoft Corporation earnings press release, filed 2026-10-28",
+        "form": "8-K (Exhibit 99.1)",
+        "filingDate": "2026-10-28",
+        "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436122/msft-ex99_1.htm"
+      },
+      {
+        "id": "msft-filing",
+        "role": "filing",
+        "roleLabel": "SEC filing",
+        "title": "Microsoft Corporation 10-Q, filed 2026-10-28",
+        "form": "10-Q",
+        "filingDate": "2026-10-28",
+        "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm"
+      },
+      {
+        "id": "msft-call",
+        "role": "call",
+        "roleLabel": "Earnings call",
+        "title": "Microsoft FY26 Q1 earnings call transcript (microsoft.com/investor)",
+        "form": "Earnings call transcript",
+        "filingDate": "2026-10-28",
+        "url": "https://www.microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q1"
+      }
+    ],
+    "reviewed": {
+      "filingCandidates": 11,
+      "callCandidates": 27
+    }
+  }
+}

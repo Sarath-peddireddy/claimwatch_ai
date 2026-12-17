@@ -2,16 +2,45 @@
 // Colour marks the movement; the word always sits next to it.
 
 import { state, runCompare, setFilter } from '../store.js';
-import { esc, icon, fmtInt, fmtMs, fmtDate, fmtDateTime, DIRECTION_ORDER, directionLabel, mvClass, movement, shortName, firstSentence, timeAgo } from '../util.js';
+import { esc, icon, fmtInt, fmtMs, fmtDate, fmtDateTime, DIRECTION_ORDER, directionLabel, mvClass, movement, shortName, firstSentence, timeAgo, recordingFreshness } from '../util.js';
 import { quoteBlock, documentsLine, emptyState, errorCard, skeletonFindings } from '../ui.js';
 
 let timer = null;
+let freshnessTimer = null;
 
 function stopTimer() {
   if (timer) {
     clearInterval(timer);
     timer = null;
   }
+}
+
+function stopFreshnessTimer() {
+  if (freshnessTimer) {
+    clearTimeout(freshnessTimer);
+    freshnessTimer = null;
+  }
+}
+
+function scheduleFreshnessRefresh(entry, ticker) {
+  stopFreshnessTimer();
+  if (!entry?.data?.ok || !entry.capturedAt) return;
+  const freshness = recordingFreshness(entry.capturedAt);
+  if (freshness.stale || !freshness.msUntilStale) return;
+  const capturedAt = entry.capturedAt;
+  freshnessTimer = setTimeout(() => {
+    const current = state.compare[ticker];
+    if (state.route.name === 'compare' && state.ticker === ticker && current?.capturedAt === capturedAt) renderCompare();
+  }, freshness.msUntilStale + 25);
+  if (typeof freshnessTimer.unref === 'function') freshnessTimer.unref();
+}
+
+function staleRecordingNotice(entry) {
+  if (!entry?.data?.ok) return '';
+  const freshness = recordingFreshness(entry.capturedAt);
+  if (!freshness.stale) return '';
+  const recordedAt = freshness.timestamp ? fmtDateTime(entry.capturedAt) : 'an unknown time';
+  return `<div class="notice notice--stale" role="status">${icon('alert', 'icon--sm')}<div><b>This comparison is outside its three-day freshness window.</b> It was recorded on ${esc(recordedAt)}${freshness.timestamp ? '' : ' because its capture time is missing or invalid'}. It remains available as a saved result; use Re-run live to refresh it.</div></div>`;
 }
 
 function startTimer(startedAt) {
@@ -51,6 +80,8 @@ function header(company, ticker, entry) {
     lede = `Opening the recorded comparison for ${esc(shortName(company?.name || ticker))}.`;
   } else if (entry?.status === 'error') {
     lede = 'The live comparison did not complete. The reason the server gave is below.';
+  } else if (entry?.status === 'missing_recording') {
+    lede = 'No saved comparison is available yet. Opening a company never calls the model.';
   } else if (entry?.status === 'blocked') {
     lede = 'The server has no API key, so the model cannot run. The corpus and the documents still work.';
   } else if (data?.ok) {
@@ -61,7 +92,7 @@ function header(company, ticker, entry) {
 
   const stats = [];
   if (loading && live) {
-    stats.push(`<span>elapsed <span id="compare-timer">0s</span></span>`, '<span class="sep">·</span>', '<span>one live model call, capped at 44 seconds</span>');
+    stats.push(`<span>elapsed <span id="compare-timer">0s</span></span>`, '<span class="sep">·</span>', '<span>one live compare, capped at 44 seconds</span>');
   } else if (loading) {
     stats.push('<span>reading the stored comparison</span>');
   } else if (data?.ok) {
@@ -81,6 +112,9 @@ function header(company, ticker, entry) {
 
   const running = loading && live;
   const label = running ? '<span class="btn__spin"></span>Running…' : data?.ok ? 'Re-run live' : 'Run live';
+  const runTitle = data?.ok
+    ? 'Run a live comparison now; the saved result stays visible if it fails.'
+    : 'Run a live comparison explicitly. Opening a company only reads its saved result.';
 
   return `<div class="kicker">
       <div class="kicker__meta">
@@ -89,7 +123,7 @@ function header(company, ticker, entry) {
       </div>
       <div class="kicker__actions">
         <a class="btn btn--secondary" href="#/c/${esc(ticker)}/documents">Documents</a>
-        <button class="btn" type="button" data-action="compare-run" ${running ? 'disabled' : ''} title="Calls the model now; the stored comparison stays if it fails">${label}</button>
+        <button class="btn" type="button" data-action="compare-run" ${running ? 'disabled' : ''} title="${esc(runTitle)}">${label}</button>
       </div>
     </div>
     <h1 class="view-title">${esc(shortName(company?.name || ticker))}</h1>
@@ -123,7 +157,7 @@ function filters(items) {
   for (const item of items) counts.set(item.direction, (counts.get(item.direction) || 0) + 1);
   const present = DIRECTION_ORDER.filter((d) => counts.has(d));
 
-  const segment = (value, label, count) => `<button class="seg__item${state.filters.direction === value ? ' is-on' : ''}" type="button" data-action="filter-direction" data-direction="${esc(value)}" aria-pressed="${state.filters.direction === value}">${esc(label)}<span class="seg__n">${count}</span></button>`;
+  const segment = (value, label, count) => `<button class="seg__item${value === 'all' ? '' : ` ${mvClass(value)}`}${state.filters.direction === value ? ' is-on' : ''}" type="button" data-action="filter-direction" data-direction="${esc(value)}" aria-pressed="${state.filters.direction === value}">${esc(label)}<span class="seg__n">${count}</span></button>`;
 
   return `<div class="filters">
     <div class="seg" role="group" aria-label="Filter by movement">
@@ -185,6 +219,7 @@ function renderFindings() {
 
 export function renderCompare() {
   stopTimer();
+  stopFreshnessTimer();
   const host = document.getElementById('view');
   if (!host) return;
 
@@ -196,6 +231,11 @@ export function renderCompare() {
 
   if (entry.status === 'loading' || entry.status === 'idle') {
     body = skeletonFindings(3);
+  } else if (entry.status === 'missing_recording') {
+    body = emptyState({
+      title: 'No saved comparison yet',
+      text: 'This company is not cached yet. Opening it will not make a model call. Use Run live only when you want to create a comparison now.',
+    });
   } else if (entry.status === 'blocked') {
     body = `<div class="notice">${icon('alert', 'icon--sm')}<div><b>No API key on the server.</b> Add <span class="mono">GEMINI_API_KEY</span> to the project's environment variables and redeploy. The corpus, the documents and every citation work without it.</div></div>
       ${emptyState({ title: 'This step needs the model', text: 'The comparison asks the model to pair the filed guidance with the call.', action: `<a class="btn btn--secondary" href="#/c/${esc(ticker)}/documents">See the documents</a>` })}`;
@@ -213,7 +253,7 @@ export function renderCompare() {
     const toneShifts = data.toneShifts || [];
     const tokens = data.usage?.total_tokens ? `${fmtInt(data.usage.total_tokens)} tokens` : '';
 
-    body = `${liveFailure(entry)}${quietLine(data)}
+    body = `${staleRecordingNotice(entry)}${liveFailure(entry)}${quietLine(data)}
       ${filters(items)}
       <div id="findings">${findingsHtml(items)}</div>
       ${toneShifts.length ? `<div class="tone"><div class="tone__label">Tone shifts</div>${toneShifts.map(toneRow).join('')}</div>` : ''}
@@ -221,7 +261,7 @@ export function renderCompare() {
         ${documentsLine(data.sources)}
         <div class="run">${
           entry.source === 'recorded'
-            ? `recorded ${esc(fmtDateTime(entry.capturedAt))}${entry.model ? ` · ${esc(entry.model)}` : ''}${tokens ? ` · ${esc(tokens)}` : ''} · not a live call`
+            ? `${esc(entry.model || 'recorded')}${tokens ? ` · ${esc(tokens)}` : ''} · not a live call`
             : `${esc(data.model || 'model')}${entry.ms ? ` · ${esc(fmtMs(entry.ms))}` : ''}${tokens ? ` · ${esc(tokens)}` : ''}${entry.at ? ` · run ${esc(timeAgo(entry.at))}` : ''}`
         }</div>
         <div>Public filings only. Every quotation is resolved from the stored sentence; nothing is paraphrased.</div>
@@ -229,6 +269,7 @@ export function renderCompare() {
   }
 
   host.innerHTML = `<article>${header(company, ticker, entry)}${body}</article>`;
+  scheduleFreshnessRefresh(entry, ticker);
 
   if (entry.status === 'loading' && entry.source === 'live') startTimer(entry.startedAt || Date.now());
 

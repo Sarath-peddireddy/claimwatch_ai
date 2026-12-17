@@ -3,11 +3,11 @@
 // `recorded/` as static JSON, so the app can render a comparison from disk with
 // no model call at all.
 //
-//   node scripts/record-compares.mjs                record every company (5 calls)
+//   node scripts/record-compares.mjs                record every company (5 compare requests)
 //   node scripts/record-compares.mjs --only AMD     record one company
 //   node scripts/record-compares.mjs --force        re-record even if a file exists
-//   node scripts/record-compares.mjs --validate     check existing recordings, 0 calls
-//   node scripts/record-compares.mjs --budget 5     hard cap on model calls
+//   node scripts/record-compares.mjs --validate     check existing recordings, 0 model requests
+//   node scripts/record-compares.mjs --budget 5     hard cap on compare requests
 //   RECORD_STUB=1 node scripts/record-compares.mjs  offline stub (harness check, never shipped)
 //   node scripts/record-compares.mjs --from-live https://claimwatchai.vercel.app
 //                                                   capture through a running deployment,
@@ -237,13 +237,13 @@ async function main() {
     return process.exitCode = 1;
   }
   if (targets.length > BUDGET) {
-    console.error(`This run needs ${targets.length} model calls and the budget is ${BUDGET}.`);
+    console.error(`This run needs ${targets.length} compare requests and the budget is ${BUDGET}.`);
     return process.exitCode = 1;
   }
 
   await fs.mkdir(OUT, { recursive: true });
   const captured = [];
-  let calls = 0;
+  let requests = 0;
 
   for (const ticker of targets) {
     const file = path.join(OUT, `${ticker}.json`);
@@ -282,7 +282,7 @@ async function main() {
       }
       elapsedMs = Date.now() - started;
     }
-    calls += 1;
+    requests += 1;
 
     if (!result.ok) {
       console.log(`FAIL  ${ticker.padEnd(5)} ${elapsedMs}ms  status=${result.status} ${result.message || ''}`);
@@ -299,7 +299,7 @@ async function main() {
       schema: 'claimwatch/recorded-compare@1',
       ticker,
       stub: STUB,
-      capturedAt: new Date(started).toISOString(),
+      capturedAt: new Date().toISOString(),
       capturedBy: FROM_LIVE
         ? `scripts/record-compares.mjs --from-live ${FROM_LIVE}`
         : 'scripts/record-compares.mjs',
@@ -323,7 +323,7 @@ async function main() {
   }
 
   const rows = await writeIndex();
-  console.log(`\n${rows.length} recording(s) in ${path.relative(ROOT, OUT)}; ${calls} model call(s) spent.`);
+  console.log(`\n${rows.length} recording(s) in ${path.relative(ROOT, OUT)}; ${requests} live compare request(s) sent.`);
   if (STUB) console.log('STUB MODE: these files are canned harness output and must not be shipped.');
   return process.exitCode = 0;
 }

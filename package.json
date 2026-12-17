@@ -10,7 +10,7 @@
   "scripts": {
     "start": "node src/node/server.js",
     "dev": "node --watch src/node/server.js",
-    "test": "node scripts/smoke-test.mjs",
+    "test": "node scripts/smoke-test.mjs && node scripts/recorded-cache-test.mjs",
     "preview:stub": "node scripts/preview-with-stub.mjs",
     "build:corpus": "node scripts/build-corpus.mjs",
     "inspect": "node scripts/inspect.mjs",

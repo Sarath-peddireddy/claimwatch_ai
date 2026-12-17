@@ -183,6 +183,9 @@ function bindEvents() {
   });
 
   window.addEventListener('resize', syncChrome);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && state.route.name === 'compare' && state.ticker) renderWorkspace();
+  });
 }
 
 function boot() {

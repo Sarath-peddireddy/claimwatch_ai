@@ -1,0 +1,245 @@
+{
+  "schema": "claimwatch/recorded-compare@1",
+  "ticker": "AMD",
+  "stub": false,
+  "capturedAt": "2026-12-17T13:23:43.126Z",
+  "capturedBy": "scripts/record-compares.mjs --from-live https://claimwatchai.vercel.app",
+  "capturedVia": "https://claimwatchai.vercel.app/api/compare",
+  "model": "gemini-3.5-flash-lite",
+  "thinking": "low",
+  "elapsedMs": 43532,
+  "usage": {
+    "total_tokens": 5583,
+    "total_input_tokens": 5009,
+    "input_tokens_by_modality": [
+      {
+        "modality": "text",
+        "tokens": 5009
+      }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 574,
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 5009
+  },
+  "result": {
+    "ok": true,
+    "ticker": "AMD",
+    "company": "Advanced Micro Devices, Inc.",
+    "period": "Q4 2026",
+    "summary": "AMD's filed documents and earnings call both provide consistent quantitative guidance for Q4 2026 revenue of approximately $17 billion, plus or minus 3%. On the call, management also introduced broader 2027 outlook metrics, including total company revenue growth of over 80%.",
+    "filedGuidanceFound": true,
+    "items": [
+      {
+        "metric": "Q4 revenue",
+        "guidanceStated": "Approximately $17 billion, plus or minus 3%",
+        "direction": "reaffirmed",
+        "detail": "Both the press release and earnings call set Q4 revenue at approximately $17 billion, plus or minus 3%.",
+        "filing": {
+          "sentenceId": "amd-press_release#p27s0",
+          "docId": "amd-press_release",
+          "company": "Advanced Micro Devices, Inc.",
+          "ticker": "AMD",
+          "role": "press_release",
+          "roleLabel": "Earnings press release",
+          "form": "8-K (Exhibit 99.1)",
+          "title": "Advanced Micro Devices, Inc. earnings press release, filed 2026-11-03",
+          "filingDate": "2026-11-03",
+          "locator": "Earnings press release",
+          "section": "Earnings press release",
+          "page": null,
+          "paragraphIndex": 27,
+          "quote": "For the fourth quarter of 2026, AMD expects revenue to be approximately $17 billion, plus or minus 3%.",
+          "documentUrl": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000188/q32026991.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000188/q32026991.htm#:~:text=For%20the%20fourth%20quarter%20of%202026%2C%20AMD%20expects%20revenue%20to"
+        },
+        "call": {
+          "sentenceId": "amd-call#p56s1",
+          "docId": "amd-call",
+          "company": "Advanced Micro Devices, Inc.",
+          "ticker": "AMD",
+          "role": "call",
+          "roleLabel": "Earnings call",
+          "form": "Earnings call transcript",
+          "title": "AMD Q3 2026 earnings call transcript (ir.amd.com)",
+          "filingDate": "2026-11-03",
+          "locator": "p. 6",
+          "section": "Earnings call",
+          "page": 6,
+          "paragraphIndex": 56,
+          "quote": "We expect revenue to be approximately $17 billion, plus or minus 3%.",
+          "documentUrl": "https://d1io3yog0oux5.cloudfront.net/_a1f509c1e220d5c28f1d2dcf24bab29b/amd/db/841/9247/webcast_transcript/AMD_Q3_2026_Earnings_Call.pdf",
+          "url": "https://d1io3yog0oux5.cloudfront.net/_a1f509c1e220d5c28f1d2dcf24bab29b/amd/db/841/9247/webcast_transcript/AMD_Q3_2026_Earnings_Call.pdf#page=6"
+        }
+      },
+      {
+        "metric": "Q4 non-GAAP gross margin",
+        "guidanceStated": "Approximately 55%",
+        "direction": "only_in_call",
+        "detail": "Management stated on the earnings call that Q4 non-GAAP gross margin is expected to be approximately 55%.",
+        "filing": null,
+        "call": {
+          "sentenceId": "amd-call#p58s0",
+          "docId": "amd-call",
+          "company": "Advanced Micro Devices, Inc.",
+          "ticker": "AMD",
+          "role": "call",
+          "roleLabel": "Earnings call",
+          "form": "Earnings call transcript",
+          "title": "AMD Q3 2026 earnings call transcript (ir.amd.com)",
+          "filingDate": "2026-11-03",
+          "locator": "p. 7",
+          "section": "Earnings call",
+          "page": 7,
+          "paragraphIndex": 58,
+          "quote": "In addition, we expect the fourth quarter non-GAAP gross margin to be approximately 55%, and we expect non- GAAP operating expenses to be approximately $3.75 billion.",
+          "documentUrl": "https://d1io3yog0oux5.cloudfront.net/_a1f509c1e220d5c28f1d2dcf24bab29b/amd/db/841/9247/webcast_transcript/AMD_Q3_2026_Earnings_Call.pdf",
+          "url": "https://d1io3yog0oux5.cloudfront.net/_a1f509c1e220d5c28f1d2dcf24bab29b/amd/db/841/9247/webcast_transcript/AMD_Q3_2026_Earnings_Call.pdf#page=7"
+        }
+      },
+      {
+        "metric": "Full-year 2027 revenue growth",
+        "guidanceStated": "Grow more than 80%",
+        "direction": "only_in_call",
+        "detail": "Management introduced expectations for 2027 revenue to grow by more than 80% on the earnings call.",
+        "filing": null,
+        "call": {
+          "sentenceId": "amd-call#p39s0",
+          "docId": "amd-call",
+          "company": "Advanced Micro Devices, Inc.",
+          "ticker": "AMD",
+          "role": "call",
+          "roleLabel": "Earnings call",
+          "form": "Earnings call transcript",
+          "title": "AMD Q3 2026 earnings call transcript (ir.amd.com)",
+          "filingDate": "2026-11-03",
+          "locator": "p. 5",
+          "section": "Earnings call",
+          "page": 5,
+          "paragraphIndex": 39,
+          "quote": "Based on our current visibility, we now expect revenue to grow more than 80% in 2027, which is more than twice the long-term financial model we outlined at our Financial Analyst Day last November.",
+          "documentUrl": "https://d1io3yog0oux5.cloudfront.net/_a1f509c1e220d5c28f1d2dcf24bab29b/amd/db/841/9247/webcast_transcript/AMD_Q3_2026_Earnings_Call.pdf",
+          "url": "https://d1io3yog0oux5.cloudfront.net/_a1f509c1e220d5c28f1d2dcf24bab29b/amd/db/841/9247/webcast_transcript/AMD_Q3_2026_Earnings_Call.pdf#page=5"
+        }
+      }
+    ],
+    "toneShifts": [
+      {
+        "topic": "Data Center demand and AI accelerators",
+        "note": "Management on the call expressed heightened confidence regarding accelerated adoption and scaling of Instinct and Venice products compared to the prepared remarks in the press release.",
+        "filing": {
+          "sentenceId": "amd-press_release#p2s1",
+          "docId": "amd-press_release",
+          "company": "Advanced Micro Devices, Inc.",
+          "ticker": "AMD",
+          "role": "press_release",
+          "roleLabel": "Earnings press release",
+          "form": "8-K (Exhibit 99.1)",
+          "title": "Advanced Micro Devices, Inc. earnings press release, filed 2026-11-03",
+          "filingDate": "2026-11-03",
+          "locator": "Earnings press release",
+          "section": "Earnings press release",
+          "page": null,
+          "paragraphIndex": 2,
+          "quote": "“Demand for our Instinct and EPYC products continued to strengthen, and we expect growth to accelerate further in the fourth quarter as we scale Helios and ‘Venice’ production.",
+          "documentUrl": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000188/q32026991.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000188/q32026991.htm#:~:text=Demand%20for%20our%20Instinct%20and%20EPYC%20products%20continued%20to%20strengthen%2C"
+        },
+        "call": {
+          "sentenceId": "amd-call#p7s1",
+          "docId": "amd-call",
+          "company": "Advanced Micro Devices, Inc.",
+          "ticker": "AMD",
+          "role": "call",
+          "roleLabel": "Earnings call",
+          "form": "Earnings call transcript",
+          "title": "AMD Q3 2026 earnings call transcript (ir.amd.com)",
+          "filingDate": "2026-11-03",
+          "locator": "p. 1",
+          "section": "Earnings call",
+          "page": 1,
+          "paragraphIndex": 7,
+          "quote": "We expect that acceleration to continue in the fourth quarter, driven by increased demand for inference and agentic workloads and the ramp of our newest products.",
+          "documentUrl": "https://d1io3yog0oux5.cloudfront.net/_a1f509c1e220d5c28f1d2dcf24bab29b/amd/db/841/9247/webcast_transcript/AMD_Q3_2026_Earnings_Call.pdf",
+          "url": "https://d1io3yog0oux5.cloudfront.net/_a1f509c1e220d5c28f1d2dcf24bab29b/amd/db/841/9247/webcast_transcript/AMD_Q3_2026_Earnings_Call.pdf#page=1"
+        }
+      }
+    ],
+    "droppedItems": 0,
+    "notFound": [],
+    "rejected": [],
+    "model": "gemini-3.5-flash-lite",
+    "thinking": "low",
+    "modelsTried": [
+      {
+        "model": "gemini-3.8-flash",
+        "outcome": "timeout",
+        "status": 504,
+        "ms": 26404,
+        "message": "The model did not answer within 26 seconds."
+      },
+      {
+        "model": "gemini-3.6-flash",
+        "outcome": "timeout",
+        "status": 504,
+        "ms": 36964,
+        "message": "The model did not answer within 11 seconds."
+      },
+      {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "ok",
+        "ms": 43531
+      }
+    ],
+    "elapsedMs": 43532,
+    "usage": {
+      "total_tokens": 5583,
+      "total_input_tokens": 5009,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 5009
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_output_tokens": 574,
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 0,
+      "initial_input_tokens": 5009
+    },
+    "sources": [
+      {
+        "id": "amd-press_release",
+        "role": "press_release",
+        "roleLabel": "Earnings press release",
+        "title": "Advanced Micro Devices, Inc. earnings press release, filed 2026-11-03",
+        "form": "8-K (Exhibit 99.1)",
+        "filingDate": "2026-11-03",
+        "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000188/q32026991.htm"
+      },
+      {
+        "id": "amd-filing",
+        "role": "filing",
+        "roleLabel": "SEC filing",
+        "title": "Advanced Micro Devices, Inc. 10-Q, filed 2026-11-04",
+        "form": "10-Q",
+        "filingDate": "2026-11-04",
+        "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000191/amd-20260926.htm"
+      },
+      {
+        "id": "amd-call",
+        "role": "call",
+        "roleLabel": "Earnings call",
+        "title": "AMD Q3 2026 earnings call transcript (ir.amd.com)",
+        "form": "Earnings call transcript",
+        "filingDate": "2026-11-03",
+        "url": "https://d1io3yog0oux5.cloudfront.net/_a1f509c1e220d5c28f1d2dcf24bab29b/amd/db/841/9247/webcast_transcript/AMD_Q3_2026_Earnings_Call.pdf"
+      }
+    ],
+    "reviewed": {
+      "filingCandidates": 30,
+      "callCandidates": 42
+    }
+  }
+}

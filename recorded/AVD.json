@@ -1,0 +1,289 @@
+{
+  "schema": "claimwatch/recorded-compare@1",
+  "ticker": "AVD",
+  "stub": false,
+  "capturedAt": "2026-12-17T13:24:34.995Z",
+  "capturedBy": "scripts/record-compares.mjs --from-live https://claimwatchai.vercel.app",
+  "capturedVia": "https://claimwatchai.vercel.app/api/compare",
+  "model": "gemini-3.5-flash-lite",
+  "thinking": "low",
+  "elapsedMs": 41119,
+  "usage": {
+    "total_tokens": 4948,
+    "total_input_tokens": 4238,
+    "input_tokens_by_modality": [
+      {
+        "modality": "text",
+        "tokens": 4238
+      }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 710,
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 4238
+  },
+  "result": {
+    "ok": true,
+    "ticker": "AVD",
+    "company": "American Vanguard Corporation",
+    "period": "Q3 2026",
+    "summary": "Management lowered its full-year guidance in both the press release and the earnings call due to a challenging macro environment and weak third-quarter results. Specifically, full-year revenue and adjusted EBITDA expectations were reduced compared to prior forecasts, while fourth-quarter specific projections were provided on the call.",
+    "filedGuidanceFound": true,
+    "items": [
+      {
+        "metric": "Full-year revenue",
+        "guidanceStated": "$500 million to $530 million",
+        "direction": "lowered",
+        "detail": "Revenue guidance was reduced to a range of $500 million to $530 million from the prior expectation of $530 million to $550 million.",
+        "filing": {
+          "sentenceId": "avd-press_release#p3s0",
+          "docId": "avd-press_release",
+          "company": "American Vanguard Corporation",
+          "ticker": "AVD",
+          "role": "press_release",
+          "roleLabel": "Earnings press release",
+          "form": "8-K (Exhibit 99.1)",
+          "title": "American Vanguard Corporation earnings press release, filed 2026-11-10",
+          "filingDate": "2026-11-10",
+          "locator": "Earnings press release",
+          "section": "Earnings press release",
+          "page": null,
+          "paragraphIndex": 3,
+          "quote": "Revise Full-Year Outlook; Adjusted EBITDA $36 million to $40 million on Sales of $500 million to $530 million Dak Kaye, CEO of American Vanguard, stated, “Our actions are taking hold, and the progress we are making across American Vanguard continues to build, even as market conditions remain difficult, particularly outside the U.S., where El Ni&ntilde;o is materially impacting our business this year.",
+          "documentUrl": "https://www.sec.gov/Archives/edgar/data/5981/000119312526455384/d166645dex991.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/5981/000119312526455384/d166645dex991.htm#:~:text=Revise%20Full-Year%20Outlook%3B%20Adjusted%20EBITDA%20%2436%20million%20to%20%2440%20million"
+        },
+        "call": {
+          "sentenceId": "avd-call#p39s2",
+          "docId": "avd-call",
+          "company": "American Vanguard Corporation",
+          "ticker": "AVD",
+          "role": "call",
+          "roleLabel": "Earnings call",
+          "form": "Earnings call transcript",
+          "title": "American Vanguard earnings call prepared remarks (8-K Exhibit 99.2)",
+          "filingDate": "2026-11-10",
+          "locator": "Earnings call",
+          "section": "Earnings call",
+          "page": null,
+          "paragraphIndex": 39,
+          "quote": "We now expect full-year revenue to be in the range of $500 million to $530 million, down from our prior range of $530 million to $550 million.",
+          "documentUrl": "https://www.sec.gov/Archives/edgar/data/5981/000119312526455384/d166645dex992.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/5981/000119312526455384/d166645dex992.htm#:~:text=We%20now%20expect%20full-year%20revenue%20to%20be%20in%20the%20range"
+        }
+      },
+      {
+        "metric": "Full-year adjusted EBITDA",
+        "guidanceStated": "$36 million to $40 million",
+        "direction": "lowered",
+        "detail": "Adjusted EBITDA guidance was reduced to $36 million to $40 million from the previous range of $44 million to $48 million.",
+        "filing": {
+          "sentenceId": "avd-press_release#p3s0",
+          "docId": "avd-press_release",
+          "company": "American Vanguard Corporation",
+          "ticker": "AVD",
+          "role": "press_release",
+          "roleLabel": "Earnings press release",
+          "form": "8-K (Exhibit 99.1)",
+          "title": "American Vanguard Corporation earnings press release, filed 2026-11-10",
+          "filingDate": "2026-11-10",
+          "locator": "Earnings press release",
+          "section": "Earnings press release",
+          "page": null,
+          "paragraphIndex": 3,
+          "quote": "Revise Full-Year Outlook; Adjusted EBITDA $36 million to $40 million on Sales of $500 million to $530 million Dak Kaye, CEO of American Vanguard, stated, “Our actions are taking hold, and the progress we are making across American Vanguard continues to build, even as market conditions remain difficult, particularly outside the U.S., where El Ni&ntilde;o is materially impacting our business this year.",
+          "documentUrl": "https://www.sec.gov/Archives/edgar/data/5981/000119312526455384/d166645dex991.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/5981/000119312526455384/d166645dex991.htm#:~:text=Revise%20Full-Year%20Outlook%3B%20Adjusted%20EBITDA%20%2436%20million%20to%20%2440%20million"
+        },
+        "call": {
+          "sentenceId": "avd-call#p40s0",
+          "docId": "avd-call",
+          "company": "American Vanguard Corporation",
+          "ticker": "AVD",
+          "role": "call",
+          "roleLabel": "Earnings call",
+          "form": "Earnings call transcript",
+          "title": "American Vanguard earnings call prepared remarks (8-K Exhibit 99.2)",
+          "filingDate": "2026-11-10",
+          "locator": "Earnings call",
+          "section": "Earnings call",
+          "page": null,
+          "paragraphIndex": 40,
+          "quote": "For adjusted EBITDA, we now expect this to come in the $36 million to $40 million range, down from our prior forecast of $44 million to $48 million.",
+          "documentUrl": "https://www.sec.gov/Archives/edgar/data/5981/000119312526455384/d166645dex992.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/5981/000119312526455384/d166645dex992.htm#:~:text=For%20adjusted%20EBITDA%2C%20we%20now%20expect%20this%20to%20come%20in"
+        }
+      },
+      {
+        "metric": "Q4 revenue",
+        "guidanceStated": "approximately $166 million",
+        "direction": "only_in_call",
+        "detail": "Management provided specific Q4 top-line guidance of roughly $166 million on the earnings call.",
+        "filing": null,
+        "call": {
+          "sentenceId": "avd-call#p41s1",
+          "docId": "avd-call",
+          "company": "American Vanguard Corporation",
+          "ticker": "AVD",
+          "role": "call",
+          "roleLabel": "Earnings call",
+          "form": "Earnings call transcript",
+          "title": "American Vanguard earnings call prepared remarks (8-K Exhibit 99.2)",
+          "filingDate": "2026-11-10",
+          "locator": "Earnings call",
+          "section": "Earnings call",
+          "page": null,
+          "paragraphIndex": 41,
+          "quote": "Nonetheless, we expect to exceed last year’s fourth quarter adjusted EBITDA performance, as well as top-line performance, with projected net sales of approximately $166 million, up 10% versus the year-ago period, and projected adjusted EBITDA of $21 million, up roughly 25% versus last year’s fourth quarter.",
+          "documentUrl": "https://www.sec.gov/Archives/edgar/data/5981/000119312526455384/d166645dex992.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/5981/000119312526455384/d166645dex992.htm#:~:text=Nonetheless%2C%20we%20expect%20to%20exceed%20last%20years%20fourth%20quarter%20adjusted"
+        }
+      },
+      {
+        "metric": "Q4 adjusted EBITDA",
+        "guidanceStated": "$21 million",
+        "direction": "only_in_call",
+        "detail": "Management provided specific Q4 adjusted EBITDA guidance of $21 million on the earnings call.",
+        "filing": null,
+        "call": {
+          "sentenceId": "avd-call#p41s1",
+          "docId": "avd-call",
+          "company": "American Vanguard Corporation",
+          "ticker": "AVD",
+          "role": "call",
+          "roleLabel": "Earnings call",
+          "form": "Earnings call transcript",
+          "title": "American Vanguard earnings call prepared remarks (8-K Exhibit 99.2)",
+          "filingDate": "2026-11-10",
+          "locator": "Earnings call",
+          "section": "Earnings call",
+          "page": null,
+          "paragraphIndex": 41,
+          "quote": "Nonetheless, we expect to exceed last year’s fourth quarter adjusted EBITDA performance, as well as top-line performance, with projected net sales of approximately $166 million, up 10% versus the year-ago period, and projected adjusted EBITDA of $21 million, up roughly 25% versus last year’s fourth quarter.",
+          "documentUrl": "https://www.sec.gov/Archives/edgar/data/5981/000119312526455384/d166645dex992.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/5981/000119312526455384/d166645dex992.htm#:~:text=Nonetheless%2C%20we%20expect%20to%20exceed%20last%20years%20fourth%20quarter%20adjusted"
+        }
+      }
+    ],
+    "toneShifts": [
+      {
+        "topic": "Market conditions and macro challenges",
+        "note": "Both filed documents and the call acknowledge difficult external factors such as weather impacts and rising diesel costs, but the call provides more granular details regarding the operational steps being taken to offset these pressures.",
+        "filing": {
+          "sentenceId": "avd-press_release#p3s0",
+          "docId": "avd-press_release",
+          "company": "American Vanguard Corporation",
+          "ticker": "AVD",
+          "role": "press_release",
+          "roleLabel": "Earnings press release",
+          "form": "8-K (Exhibit 99.1)",
+          "title": "American Vanguard Corporation earnings press release, filed 2026-11-10",
+          "filingDate": "2026-11-10",
+          "locator": "Earnings press release",
+          "section": "Earnings press release",
+          "page": null,
+          "paragraphIndex": 3,
+          "quote": "Revise Full-Year Outlook; Adjusted EBITDA $36 million to $40 million on Sales of $500 million to $530 million Dak Kaye, CEO of American Vanguard, stated, “Our actions are taking hold, and the progress we are making across American Vanguard continues to build, even as market conditions remain difficult, particularly outside the U.S., where El Ni&ntilde;o is materially impacting our business this year.",
+          "documentUrl": "https://www.sec.gov/Archives/edgar/data/5981/000119312526455384/d166645dex991.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/5981/000119312526455384/d166645dex991.htm#:~:text=Revise%20Full-Year%20Outlook%3B%20Adjusted%20EBITDA%20%2436%20million%20to%20%2440%20million"
+        },
+        "call": {
+          "sentenceId": "avd-call#p39s1",
+          "docId": "avd-call",
+          "company": "American Vanguard Corporation",
+          "ticker": "AVD",
+          "role": "call",
+          "roleLabel": "Earnings call",
+          "form": "Earnings call transcript",
+          "title": "American Vanguard earnings call prepared remarks (8-K Exhibit 99.2)",
+          "filingDate": "2026-11-10",
+          "locator": "Earnings call",
+          "section": "Earnings call",
+          "page": null,
+          "paragraphIndex": 39,
+          "quote": "Because of the more challenging environment in the U.S. and international markets, and the weaker-than-expected results we saw in the third quarter, we are lowering our guidance for revenue and adjusted EBITDA for the full year.",
+          "documentUrl": "https://www.sec.gov/Archives/edgar/data/5981/000119312526455384/d166645dex992.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/5981/000119312526455384/d166645dex992.htm#:~:text=Because%20of%20the%20more%20challenging%20environment%20in%20the%20U.S.%20and"
+        }
+      }
+    ],
+    "droppedItems": 0,
+    "notFound": [
+      "Full-year EPS guidance"
+    ],
+    "rejected": [],
+    "model": "gemini-3.5-flash-lite",
+    "thinking": "low",
+    "modelsTried": [
+      {
+        "model": "gemini-3.8-flash",
+        "outcome": "timeout",
+        "status": 504,
+        "ms": 26401,
+        "message": "The model did not answer within 26 seconds."
+      },
+      {
+        "model": "gemini-3.6-flash",
+        "outcome": "timeout",
+        "status": 504,
+        "ms": 36961,
+        "message": "The model did not answer within 11 seconds."
+      },
+      {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "ok",
+        "ms": 41115
+      }
+    ],
+    "elapsedMs": 41119,
+    "usage": {
+      "total_tokens": 4948,
+      "total_input_tokens": 4238,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 4238
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_output_tokens": 710,
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 0,
+      "initial_input_tokens": 4238
+    },
+    "sources": [
+      {
+        "id": "avd-press_release",
+        "role": "press_release",
+        "roleLabel": "Earnings press release",
+        "title": "American Vanguard Corporation earnings press release, filed 2026-11-10",
+        "form": "8-K (Exhibit 99.1)",
+        "filingDate": "2026-11-10",
+        "url": "https://www.sec.gov/Archives/edgar/data/5981/000119312526455384/d166645dex991.htm"
+      },
+      {
+        "id": "avd-filing",
+        "role": "filing",
+        "roleLabel": "SEC filing",
+        "title": "American Vanguard Corporation 10-Q, filed 2026-11-09",
+        "form": "10-Q",
+        "filingDate": "2026-11-09",
+        "url": "https://www.sec.gov/Archives/edgar/data/5981/000119312526453724/avd-20260930.htm"
+      },
+      {
+        "id": "avd-call",
+        "role": "call",
+        "roleLabel": "Earnings call",
+        "title": "American Vanguard earnings call prepared remarks (8-K Exhibit 99.2)",
+        "form": "Earnings call transcript",
+        "filingDate": "2026-11-10",
+        "url": "https://www.sec.gov/Archives/edgar/data/5981/000119312526455384/d166645dex992.htm"
+      }
+    ],
+    "reviewed": {
+      "filingCandidates": 13,
+      "callCandidates": 40
+    }
+  }
+}

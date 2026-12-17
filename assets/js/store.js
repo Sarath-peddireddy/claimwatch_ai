@@ -134,9 +134,8 @@ export async function load() {
 }
 
 /* --------------------------------------------------------------- compare */
-// A comparison the reader opens is served from the recorded file. The model is
-// only called when someone presses "Re-run live", so a demo never waits on it
-// and a page load never spends a call.
+// A company click only reads the committed recording. Live comparisons run only
+// when the reader explicitly presses Re-run live.
 const up = (ticker) => String(ticker || '').toUpperCase();
 
 export function recordedRow(ticker) {
@@ -149,14 +148,12 @@ export function ensureCompare(ticker) {
   const key = up(ticker);
   if (!key) return;
   const entry = state.compare[key];
-  if (entry && ['loading', 'recorded', 'ready'].includes(entry.status)) return;
+  if (entry && ['loading', 'recorded', 'ready', 'missing_recording'].includes(entry.status)) return;
   openCompare(key);
 }
 
-// Opening a company always tries the recorded file first and, when there is
-// none, runs the comparison live in the same gesture. There is no "nothing
-// recorded" state to land in: either a stored result renders from disk, or the
-// live path runs under its own budget and degrades readably.
+// Opening a company reads the checked-in recording only. A missing or invalid
+// recording is shown clearly; it never silently falls through to the model.
 export async function openCompare(ticker) {
   const key = up(ticker);
   const started = performance.now();
@@ -185,11 +182,20 @@ export async function openCompare(ticker) {
       ms: Math.round(performance.now() - started),
       at: 0,
     };
-    notify('workspace');
-    return;
+  } else {
+    state.compare[key] = {
+      status: 'missing_recording',
+      source: 'recorded',
+      data: null,
+      error: null,
+      liveError: null,
+      capturedAt: null,
+      model: null,
+      ms: Math.round(performance.now() - started),
+      at: 0,
+    };
   }
-
-  await runCompare(key);
+  notify('workspace');
 }
 
 // The explicit path: one live model call, and a failure never throws away the
@@ -218,7 +224,7 @@ export async function runCompare(ticker) {
       data,
       error: null,
       liveError: null,
-      capturedAt: null,
+      capturedAt: new Date().toISOString(),
       model: data.model || null,
       ms: Math.round(performance.now() - started),
       at: Date.now(),

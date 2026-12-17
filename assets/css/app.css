@@ -258,6 +258,8 @@ kbd, .kbd {
 .notice { display: flex; gap: var(--sp-2); font-size: var(--fs-sm); line-height: 1.55; color: var(--ink-2); padding: var(--sp-3) 0; }
 .notice .icon { margin-top: 3px; color: var(--ink-3); }
 .notice b { font-weight: 600; color: var(--ink); }
+.notice--stale { margin-top: var(--sp-4); padding: 10px 12px; border-left: 3px solid var(--amber); border-radius: var(--r-sm); background: var(--amber-tint); }
+.notice--stale .icon, .notice--stale b { color: var(--amber); }
 
 .errorbox { padding: var(--sp-4); border-radius: var(--r-md); background: var(--red-tint); }
 .errorbox__head { display: flex; align-items: center; gap: 6px; font-size: var(--fs-sm); font-weight: 600; color: var(--red); margin-bottom: 6px; }

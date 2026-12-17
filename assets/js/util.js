@@ -42,6 +42,21 @@ export function fmtMs(ms) {
   return ms < 1000 ? `${Math.round(ms)}ms` : `${(ms / 1000).toFixed(1)}s`;
 }
 
+export const RECORDING_TTL_MS = 3 * 24 * 60 * 60 * 1000;
+
+export function recordingFreshness(capturedAt, now = Date.now()) {
+  const timestamp = Date.parse(capturedAt || '');
+  if (!Number.isFinite(timestamp) || timestamp > now + 5 * 60 * 1000) {
+    return { stale: true, msUntilStale: 0, timestamp: null };
+  }
+  const ageMs = Math.max(0, now - timestamp);
+  return {
+    stale: ageMs >= RECORDING_TTL_MS,
+    msUntilStale: Math.max(0, RECORDING_TTL_MS - ageMs),
+    timestamp,
+  };
+}
+
 // Direction is the API's vocabulary; this is the only place it becomes words
 // and colour. The word always travels with the colour, so colour is never the
 // only carrier of meaning.
@@ -49,12 +64,12 @@ const DIRECTIONS = {
   reaffirmed: { label: 'reaffirmed', tone: 'slate' },
   raised: { label: 'raised', tone: 'green' },
   lowered: { label: 'lowered', tone: 'red' },
-  narrowed: { label: 'narrowed', tone: 'red' },
-  widened: { label: 'widened', tone: 'green' },
-  introduced: { label: 'introduced', tone: 'blue' },
-  dropped: { label: 'dropped', tone: 'grey' },
-  only_in_call: { label: 'on the call only', tone: 'blue' },
-  only_in_filing: { label: 'in the filing only', tone: 'blue' },
+  narrowed: { label: 'narrowed', tone: 'amber' },
+  widened: { label: 'widened', tone: 'amber' },
+  introduced: { label: 'introduced', tone: 'violet' },
+  dropped: { label: 'dropped', tone: 'red' },
+  only_in_call: { label: 'on the call only', tone: 'violet' },
+  only_in_filing: { label: 'in the filing only', tone: 'violet' },
   unclear: { label: 'unclear', tone: 'slate' },
 };
 

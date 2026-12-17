@@ -1,0 +1,59 @@
+{
+  "schema": "claimwatch/recorded-index@1",
+  "generatedAt": "2026-12-17T13:29:11.594Z",
+  "note": "Static comparisons captured from the live model. Each file carries its own capture time. Nothing here is a live call.",
+  "model": "gemini-3.5-flash-lite",
+  "stub": false,
+  "companies": [
+    {
+      "ticker": "AMD",
+      "stub": false,
+      "file": "recorded/AMD.json",
+      "capturedAt": "2026-12-17T13:23:43.126Z",
+      "model": "gemini-3.5-flash-lite",
+      "movements": 3,
+      "toneShifts": 1,
+      "period": "Q4 2026"
+    },
+    {
+      "ticker": "AVD",
+      "stub": false,
+      "file": "recorded/AVD.json",
+      "capturedAt": "2026-12-17T13:24:34.995Z",
+      "model": "gemini-3.5-flash-lite",
+      "movements": 4,
+      "toneShifts": 1,
+      "period": "Q3 2026"
+    },
+    {
+      "ticker": "MSFT",
+      "stub": false,
+      "file": "recorded/MSFT.json",
+      "capturedAt": "2026-12-17T13:24:41.887Z",
+      "model": "gemini-3.5-flash-lite",
+      "movements": 6,
+      "toneShifts": 0,
+      "period": "Q2 fiscal 2027"
+    },
+    {
+      "ticker": "PUMP",
+      "stub": false,
+      "file": "recorded/PUMP.json",
+      "capturedAt": "2026-12-17T13:25:22.886Z",
+      "model": "gemini-3.5-flash-lite",
+      "movements": 5,
+      "toneShifts": 1,
+      "period": "Q3 2026"
+    },
+    {
+      "ticker": "TXN",
+      "stub": false,
+      "file": "recorded/TXN.json",
+      "capturedAt": "2026-12-17T13:27:21.799Z",
+      "model": "gemini-3.5-flash-lite",
+      "movements": 4,
+      "toneShifts": 1,
+      "period": "Q4 2026"
+    }
+  ]
+}

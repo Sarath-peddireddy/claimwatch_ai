@@ -2,17 +2,24 @@
    No boxes. Hairlines and air do the separating, colour does the meaning. */
 
 /* -------------------------------------------------------------- movement */
-.mv { font-size: var(--fs-sm); white-space: nowrap; }
-.mv--raised,
-.mv--widened { color: var(--green); }
-.mv--lowered,
-.mv--narrowed { color: var(--red); }
-.mv--introduced,
-.mv--only_in_call,
-.mv--only_in_filing { color: var(--blue); }
-.mv--reaffirmed,
-.mv--unclear { color: var(--slate); }
-.mv--dropped { color: var(--grey); }
+.mv {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: var(--r-full);
+  font-size: var(--fs-xs);
+  font-weight: 650;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--mv-ink, var(--slate));
+  background: var(--mv-tint, var(--slate-tint));
+}
+.mv--raised, .seg__item.mv--raised { --mv-ink: var(--green); --mv-tint: var(--green-tint); }
+.mv--lowered, .mv--dropped, .seg__item.mv--lowered, .seg__item.mv--dropped { --mv-ink: var(--red); --mv-tint: var(--red-tint); }
+.mv--narrowed, .mv--widened, .seg__item.mv--narrowed, .seg__item.mv--widened { --mv-ink: var(--amber); --mv-tint: var(--amber-tint); }
+.mv--introduced, .mv--only_in_call, .mv--only_in_filing,
+.seg__item.mv--introduced, .seg__item.mv--only_in_call, .seg__item.mv--only_in_filing { --mv-ink: var(--violet); --mv-tint: var(--violet-tint); }
+.mv--reaffirmed, .mv--unclear, .seg__item.mv--reaffirmed, .seg__item.mv--unclear { --mv-ink: var(--slate); --mv-tint: var(--slate-tint); }
 
 /* ---------------------------------------------------------------- header */
 .kicker {
@@ -71,6 +78,13 @@ h1.view-title { font-size: var(--fs-3xl); margin-bottom: var(--sp-4); }
 .seg__item.is-on:hover { background: var(--ink); }
 .seg__n { font-size: var(--fs-xs); opacity: 0.55; font-variant-numeric: tabular-nums; }
 .seg__item.is-on .seg__n { opacity: 0.75; }
+
+/* Movement filters use the same meaning and tint as their finding pills. */
+.seg__item[class*="mv--"] { color: var(--mv-ink); font-weight: 600; }
+.seg__item[class*="mv--"]:hover,
+.seg__item[class*="mv--"].is-on,
+.seg__item[class*="mv--"].is-on:hover { background: var(--mv-tint); color: var(--mv-ink); }
+.seg__item[class*="mv--"].is-on .seg__n { opacity: 0.85; }
 
 .filterbar__spacer { flex: 1 1 auto; }
 .filter-text {

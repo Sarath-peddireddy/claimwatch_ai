@@ -66,7 +66,7 @@ function errorPayload(err, route = '') {
       message: err?.message || 'The model did not finish in time.',
       models: err?.trail || undefined,
       hint: compare
-        ? 'Nothing was invented: the recorded comparison is unchanged. Run it again to retry the live model.'
+        ? 'The model did not finish. No partial comparison is shown. Retry the live comparison when ready.'
         : 'Ask a narrower question, or try again in a moment.',
     });
   }

@@ -1,0 +1,363 @@
+{
+  "schema": "claimwatch/recorded-compare@1",
+  "ticker": "PUMP",
+  "stub": false,
+  "capturedAt": "2026-12-17T13:25:22.886Z",
+  "capturedBy": "scripts/record-compares.mjs --from-live https://claimwatchai.vercel.app",
+  "capturedVia": "https://claimwatchai.vercel.app/api/compare",
+  "model": "gemini-3.5-flash-lite",
+  "thinking": "low",
+  "elapsedMs": 36184,
+  "usage": {
+    "total_tokens": 5971,
+    "total_input_tokens": 5076,
+    "input_tokens_by_modality": [
+      {
+        "modality": "text",
+        "tokens": 5076
+      }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 895,
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 5076
+  },
+  "result": {
+    "ok": true,
+    "ticker": "PUMP",
+    "company": "ProPetro Holding Corp.",
+    "period": "Q3 2026",
+    "summary": "ProPetro Holding Corp. maintained consistent quantitative guidance across its filed documents and earnings call for full-year 2026 capital expenditures, PROPWR business capex, cost per megawatt, and active frac fleets. Management reaffirmed existing targets and reiterated long-term deployment goals for 2027 and 2028 with a confident tone.",
+    "filedGuidanceFound": true,
+    "items": [
+      {
+        "metric": "full-year 2026 capital expenditures",
+        "guidanceStated": "between $525 million and $575 million",
+        "direction": "reaffirmed",
+        "detail": "Full-year 2026 capital expenditures guidance was consistently stated between $525 million and $575 million in both filings and the earnings call.",
+        "filing": {
+          "sentenceId": "pump-filing#p552s1",
+          "docId": "pump-filing",
+          "company": "ProPetro Holding Corp.",
+          "ticker": "PUMP",
+          "role": "filing",
+          "roleLabel": "SEC filing",
+          "form": "10-Q",
+          "title": "ProPetro Holding Corp. 10-Q, filed 2026-10-29",
+          "filingDate": "2026-10-29",
+          "locator": "ITEM 1. FINANCIAL STATEMENTS PROPETRO HOLDING CORP.",
+          "section": "ITEM 1. FINANCIAL STATEMENTS PROPETRO HOLDING CORP.",
+          "page": null,
+          "paragraphIndex": 552,
+          "quote": "We now anticipate full-year 2026 capital expenditures incurred to be between $525 million and $575 million.",
+          "documentUrl": "https://www.sec.gov/Archives/edgar/data/1680247/000168024726000126/pump-20260930.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/1680247/000168024726000126/pump-20260930.htm#:~:text=We%20now%20anticipate%20full-year%202026%20capital%20expenditures%20incurred%20to%20be"
+        },
+        "call": {
+          "sentenceId": "pump-call#p29s0",
+          "docId": "pump-call",
+          "company": "ProPetro Holding Corp.",
+          "ticker": "PUMP",
+          "role": "call",
+          "roleLabel": "Earnings call",
+          "form": "Earnings call transcript",
+          "title": "ProPetro Q3 2026 earnings call script (8-K Exhibit 99.3)",
+          "filingDate": "2026-10-28",
+          "locator": "Earnings call",
+          "section": "Earnings call",
+          "page": null,
+          "paragraphIndex": 29,
+          "quote": "Turning to our outlook, we anticipate full-year 2026 capital expenditures incurred to be between $525 million and $575 million.",
+          "documentUrl": "https://www.sec.gov/Archives/edgar/data/1680247/000168024726000122/exhibit993-3q26earningsc.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/1680247/000168024726000122/exhibit993-3q26earningsc.htm#:~:text=Turning%20to%20our%20outlook%2C%20we%20anticipate%20full-year%202026%20capital%20expenditures"
+        }
+      },
+      {
+        "metric": "PROPWR capital expenditures for 2026",
+        "guidanceStated": "approximately $400 million to $430 million",
+        "direction": "reaffirmed",
+        "detail": "PROPWR 2026 capex was reported as narrowed to approximately $400 million to $430 million in both the press release and the call.",
+        "filing": {
+          "sentenceId": "pump-press_release#p25s1",
+          "docId": "pump-press_release",
+          "company": "ProPetro Holding Corp.",
+          "ticker": "PUMP",
+          "role": "press_release",
+          "roleLabel": "Earnings press release",
+          "form": "8-K (Exhibit 99.1)",
+          "title": "ProPetro Holding Corp. earnings press release, filed 2026-10-28",
+          "filingDate": "2026-10-28",
+          "locator": "Earnings press release",
+          "section": "Earnings press release",
+          "page": null,
+          "paragraphIndex": 25,
+          "quote": "In addition, the Company anticipates incurring capital expenditures of approximately $400 million to $430 million for its PROPWR business in 2026, narrowed from prior guidance due to greater year-end visibility into the timing of additional equipment deliveries.",
+          "documentUrl": "https://www.sec.gov/Archives/edgar/data/1680247/000168024726000122/exhibit991-earningsrelea.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/1680247/000168024726000122/exhibit991-earningsrelea.htm#:~:text=In%20addition%2C%20the%20Company%20anticipates%20incurring%20capital%20expenditures%20of%20approximately"
+        },
+        "call": {
+          "sentenceId": "pump-call#p30s0",
+          "docId": "pump-call",
+          "company": "ProPetro Holding Corp.",
+          "ticker": "PUMP",
+          "role": "call",
+          "roleLabel": "Earnings call",
+          "form": "Earnings call transcript",
+          "title": "ProPetro Q3 2026 earnings call script (8-K Exhibit 99.3)",
+          "filingDate": "2026-10-28",
+          "locator": "Earnings call",
+          "section": "Earnings call",
+          "page": null,
+          "paragraphIndex": 30,
+          "quote": "In addition, we anticipate incurring capital expenditures of approximately $400 million to $430 million for our PROPWR business in 2026, narrowed from prior guidance due to greater year- end visibility into the timing of additional equipment deliveries.",
+          "documentUrl": "https://www.sec.gov/Archives/edgar/data/1680247/000168024726000122/exhibit993-3q26earningsc.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/1680247/000168024726000122/exhibit993-3q26earningsc.htm#:~:text=In%20addition%2C%20we%20anticipate%20incurring%20capital%20expenditures%20of%20approximately%20%24400"
+        }
+      },
+      {
+        "metric": "capital cost per megawatt",
+        "guidanceStated": "$1.4 million to $1.5 million per megawatt",
+        "direction": "reaffirmed",
+        "detail": "The capital cost guidance of approximately $1.4 million to $1.5 million per megawatt inclusive of balance of plant remained unchanged across all sources.",
+        "filing": {
+          "sentenceId": "pump-press_release#p25s2",
+          "docId": "pump-press_release",
+          "company": "ProPetro Holding Corp.",
+          "ticker": "PUMP",
+          "role": "press_release",
+          "roleLabel": "Earnings press release",
+          "form": "8-K (Exhibit 99.1)",
+          "title": "ProPetro Holding Corp. earnings press release, filed 2026-10-28",
+          "filingDate": "2026-10-28",
+          "locator": "Earnings press release",
+          "section": "Earnings press release",
+          "page": null,
+          "paragraphIndex": 25,
+          "quote": "Notably, the Company's previous guidance of approximately $1.4 million to $1.5 million per megawatt inclusive of balance of plant remains unchanged.",
+          "documentUrl": "https://www.sec.gov/Archives/edgar/data/1680247/000168024726000122/exhibit991-earningsrelea.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/1680247/000168024726000122/exhibit991-earningsrelea.htm#:~:text=Notably%2C%20the%20Companys%20previous%20guidance%20of%20approximately%20%241.4%20million%20to"
+        },
+        "call": {
+          "sentenceId": "pump-call#p14s1",
+          "docId": "pump-call",
+          "company": "ProPetro Holding Corp.",
+          "ticker": "PUMP",
+          "role": "call",
+          "roleLabel": "Earnings call",
+          "form": "Earnings call transcript",
+          "title": "ProPetro Q3 2026 earnings call script (8-K Exhibit 99.3)",
+          "filingDate": "2026-10-28",
+          "locator": "Earnings call",
+          "section": "Earnings call",
+          "page": null,
+          "paragraphIndex": 14,
+          "quote": "We continue to expect capital costs of approximately $1.4 million to $1.5 million per megawatt.",
+          "documentUrl": "https://www.sec.gov/Archives/edgar/data/1680247/000168024726000122/exhibit993-3q26earningsc.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/1680247/000168024726000122/exhibit993-3q26earningsc.htm#:~:text=We%20continue%20to%20expect%20capital%20costs%20of%20approximately%20%241.4%20million"
+        }
+      },
+      {
+        "metric": "FORCE electric fleet buyout costs",
+        "guidanceStated": "$15 million and $20 million",
+        "direction": "reaffirmed",
+        "detail": "Expected buyout costs for the first FORCE electric fleet remained between $15 million and $20 million with at least three additional buyouts in 2027.",
+        "filing": {
+          "sentenceId": "pump-press_release#p25s0",
+          "docId": "pump-press_release",
+          "company": "ProPetro Holding Corp.",
+          "ticker": "PUMP",
+          "role": "press_release",
+          "roleLabel": "Earnings press release",
+          "form": "8-K (Exhibit 99.1)",
+          "title": "ProPetro Holding Corp. earnings press release, filed 2026-10-28",
+          "filingDate": "2026-10-28",
+          "locator": "Earnings press release",
+          "section": "Earnings press release",
+          "page": null,
+          "paragraphIndex": 25,
+          "quote": "The Company continues to expect buyout costs for its first FORCE® electric fleet to be between $15 million and $20 million, with at least three additional buyouts occurring in 2027.",
+          "documentUrl": "https://www.sec.gov/Archives/edgar/data/1680247/000168024726000122/exhibit991-earningsrelea.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/1680247/000168024726000122/exhibit991-earningsrelea.htm#:~:text=The%20Company%20continues%20to%20expect%20buyout%20costs%20for%20its%20first"
+        },
+        "call": {
+          "sentenceId": "pump-call#p29s2",
+          "docId": "pump-call",
+          "company": "ProPetro Holding Corp.",
+          "ticker": "PUMP",
+          "role": "call",
+          "roleLabel": "Earnings call",
+          "form": "Earnings call transcript",
+          "title": "ProPetro Q3 2026 earnings call script (8-K Exhibit 99.3)",
+          "filingDate": "2026-10-28",
+          "locator": "Earnings call",
+          "section": "Earnings call",
+          "page": null,
+          "paragraphIndex": 29,
+          "quote": "We continue to expect buyout costs for our first FORCE® electric fleet to be between $15 million and $20 million, with at least three additional buyouts expected to occur in 2027.",
+          "documentUrl": "https://www.sec.gov/Archives/edgar/data/1680247/000168024726000122/exhibit993-3q26earningsc.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/1680247/000168024726000122/exhibit993-3q26earningsc.htm#:~:text=We%20continue%20to%20expect%20buyout%20costs%20for%20our%20first%20FORCE%C2%AE"
+        }
+      },
+      {
+        "metric": "active frac fleets",
+        "guidanceStated": "approximately 13 active frac fleets",
+        "direction": "reaffirmed",
+        "detail": "The company maintained steady activity expectations of approximately 13 active frac fleets through the fourth quarter.",
+        "filing": {
+          "sentenceId": "pump-press_release#p28s1",
+          "docId": "pump-press_release",
+          "company": "ProPetro Holding Corp.",
+          "ticker": "PUMP",
+          "role": "press_release",
+          "roleLabel": "Earnings press release",
+          "form": "8-K (Exhibit 99.1)",
+          "title": "ProPetro Holding Corp. earnings press release, filed 2026-10-28",
+          "filingDate": "2026-10-28",
+          "locator": "Earnings press release",
+          "section": "Earnings press release",
+          "page": null,
+          "paragraphIndex": 28,
+          "quote": "The Company currently expects to maintain steady activity of approximately 13 active frac fleets through the fourth quarter.",
+          "documentUrl": "https://www.sec.gov/Archives/edgar/data/1680247/000168024726000122/exhibit991-earningsrelea.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/1680247/000168024726000122/exhibit991-earningsrelea.htm#:~:text=The%20Company%20currently%20expects%20to%20maintain%20steady%20activity%20of%20approximately"
+        },
+        "call": {
+          "sentenceId": "pump-call#p17s1",
+          "docId": "pump-call",
+          "company": "ProPetro Holding Corp.",
+          "ticker": "PUMP",
+          "role": "call",
+          "roleLabel": "Earnings call",
+          "form": "Earnings call transcript",
+          "title": "ProPetro Q3 2026 earnings call script (8-K Exhibit 99.3)",
+          "filingDate": "2026-10-28",
+          "locator": "Earnings call",
+          "section": "Earnings call",
+          "page": null,
+          "paragraphIndex": 17,
+          "quote": "We expect to maintain approximately 13 active fleets through the fourth quarter.",
+          "documentUrl": "https://www.sec.gov/Archives/edgar/data/1680247/000168024726000122/exhibit993-3q26earningsc.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/1680247/000168024726000122/exhibit993-3q26earningsc.htm#:~:text=We%20expect%20to%20maintain%20approximately%2013%20active%20fleets%20through%20the"
+        }
+      }
+    ],
+    "toneShifts": [
+      {
+        "topic": "PROPWR and data center execution",
+        "note": "Management maintained a confident and optimistic tone across both the press release and earnings call regarding the execution of data center projects and scaling deployments toward 2028.",
+        "filing": {
+          "sentenceId": "pump-press_release#p24s0",
+          "docId": "pump-press_release",
+          "company": "ProPetro Holding Corp.",
+          "ticker": "PUMP",
+          "role": "press_release",
+          "roleLabel": "Earnings press release",
+          "form": "8-K (Exhibit 99.1)",
+          "title": "ProPetro Holding Corp. earnings press release, filed 2026-10-28",
+          "filingDate": "2026-10-28",
+          "locator": "Earnings press release",
+          "section": "Earnings press release",
+          "page": null,
+          "paragraphIndex": 24,
+          "quote": "We are one of the very few behind-the-meter power providers live on a data center site today, and we believe this operating track record validates our strategy and has helped accelerate our broader commercial efforts.\" Guidance The Company anticipates full-year 2026 capital expenditures incurred to be between $525 million and $575 million.",
+          "documentUrl": "https://www.sec.gov/Archives/edgar/data/1680247/000168024726000122/exhibit991-earningsrelea.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/1680247/000168024726000122/exhibit991-earningsrelea.htm#:~:text=We%20are%20one%20of%20the%20very%20few%20behind-the-meter%20power%20providers"
+        },
+        "call": {
+          "sentenceId": "pump-call#p6s1",
+          "docId": "pump-call",
+          "company": "ProPetro Holding Corp.",
+          "ticker": "PUMP",
+          "role": "call",
+          "roleLabel": "Earnings call",
+          "form": "Earnings call transcript",
+          "title": "ProPetro Q3 2026 earnings call script (8-K Exhibit 99.3)",
+          "filingDate": "2026-10-28",
+          "locator": "Earnings call",
+          "section": "Earnings call",
+          "page": null,
+          "paragraphIndex": 6,
+          "quote": "By emphasizing disciplined execution and actively de-risking these larger deployments, we are building on the strong operational foundation we established in 2026, and we remain confident in our PROPWR guidance and the long-term earnings and return profile of the business.",
+          "documentUrl": "https://www.sec.gov/Archives/edgar/data/1680247/000168024726000122/exhibit993-3q26earningsc.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/1680247/000168024726000122/exhibit993-3q26earningsc.htm#:~:text=By%20emphasizing%20disciplined%20execution%20and%20actively%20de-risking%20these%20larger%20deployments%2C"
+        }
+      }
+    ],
+    "droppedItems": 0,
+    "notFound": [],
+    "rejected": [],
+    "model": "gemini-3.5-flash-lite",
+    "thinking": "low",
+    "modelsTried": [
+      {
+        "model": "gemini-3.8-flash",
+        "outcome": "upstream_unavailable",
+        "status": 503,
+        "ms": 341,
+        "message": "Gemini returned 503 on gemini-3.8-flash: gemini-3.8-flash is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+      },
+      {
+        "model": "gemini-3.6-flash",
+        "outcome": "timeout",
+        "status": 504,
+        "ms": 26537,
+        "message": "The model did not answer within 26 seconds."
+      },
+      {
+        "model": "gemini-3.5-flash-lite",
+        "outcome": "ok",
+        "ms": 36182
+      }
+    ],
+    "elapsedMs": 36184,
+    "usage": {
+      "total_tokens": 5971,
+      "total_input_tokens": 5076,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 5076
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_output_tokens": 895,
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 0,
+      "initial_input_tokens": 5076
+    },
+    "sources": [
+      {
+        "id": "pump-press_release",
+        "role": "press_release",
+        "roleLabel": "Earnings press release",
+        "title": "ProPetro Holding Corp. earnings press release, filed 2026-10-28",
+        "form": "8-K (Exhibit 99.1)",
+        "filingDate": "2026-10-28",
+        "url": "https://www.sec.gov/Archives/edgar/data/1680247/000168024726000122/exhibit991-earningsrelea.htm"
+      },
+      {
+        "id": "pump-filing",
+        "role": "filing",
+        "roleLabel": "SEC filing",
+        "title": "ProPetro Holding Corp. 10-Q, filed 2026-10-29",
+        "form": "10-Q",
+        "filingDate": "2026-10-29",
+        "url": "https://www.sec.gov/Archives/edgar/data/1680247/000168024726000126/pump-20260930.htm"
+      },
+      {
+        "id": "pump-call",
+        "role": "call",
+        "roleLabel": "Earnings call",
+        "title": "ProPetro Q3 2026 earnings call script (8-K Exhibit 99.3)",
+        "form": "Earnings call transcript",
+        "filingDate": "2026-10-28",
+        "url": "https://www.sec.gov/Archives/edgar/data/1680247/000168024726000122/exhibit993-3q26earningsc.htm"
+      }
+    ],
+    "reviewed": {
+      "filingCandidates": 40,
+      "callCandidates": 33
+    }
+  }
+}

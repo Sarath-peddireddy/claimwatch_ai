@@ -100,10 +100,10 @@ const line = (s) => {
   return `[${s.id}] (${where}) ${clip(s.text)}`;
 };
 
-// A finished comparison is expensive (one model call, 20 to 50 seconds), so a
-// warm serverless instance answers a repeat request from memory. Keyed by
-// ticker only: the corpus is a committed snapshot, so it cannot go stale under
-// a running instance.
+// A finished comparison is expensive (one live compare request can try several
+// models and take 20 to 50 seconds), so a warm serverless instance answers a
+// repeat request from memory. Keyed by ticker only: the corpus is a committed
+// snapshot, so it cannot go stale under a running instance.
 const CACHE = new Map();
 const CACHE_TTL_MS = 15 * 60 * 1000;
 
