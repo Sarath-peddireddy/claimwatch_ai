@@ -3,7 +3,7 @@ import { companies, docsFor, resolveTicker } from './corpus.js';
 import { search } from './retrieve.js';
 import { citationFor } from './cite.js';
 import { sentenceById } from './corpus.js';
-import { generateJSON, modelName } from './gemini.js';
+import { generateJSON, MODEL_BUDGET_MS, modelName } from './gemini.js';
 
 const SYSTEM = `You answer questions about companies' own financial disclosures, using only the excerpts supplied.
 
@@ -99,14 +99,14 @@ export async function askQuestion({ question, ticker }) {
     'Answer from these excerpts only, citing ids. Return JSON.',
   ].filter(Boolean).join('\n');
 
-  const { data, usage } = await generateJSON({
+  const { data, usage, model, trail } = await generateJSON({
     system: SYSTEM,
     input,
     schema: SCHEMA,
     maxOutputTokens: 1200,
-    // Under the route's own deadline (32s), so the model client returns its own
+    // Under the route's own deadline (50s), so the model client returns its own
     // clean timeout instead of the transport cutting a live socket.
-    deadlineMs: 26_000,
+    deadlineMs: MODEL_BUDGET_MS,
   });
 
   const allowed = new Set(hits.map((h) => h.id));
@@ -130,7 +130,8 @@ export async function askQuestion({ question, ticker }) {
     citations: refused ? [] : cited,
     company: detected,
     rejected,
-    model: modelName(),
+    model,
+    modelsTried: trail,
     usage,
     retrieval: hits.map((h) => ({ id: h.id, score: h.score, role: h.role })),
   };

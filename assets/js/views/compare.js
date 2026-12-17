@@ -61,7 +61,7 @@ function header(company, ticker, entry) {
 
   const stats = [];
   if (loading && live) {
-    stats.push(`<span>elapsed <span id="compare-timer">0s</span></span>`, '<span class="sep">·</span>', '<span>one live model call, capped at 26 seconds</span>');
+    stats.push(`<span>elapsed <span id="compare-timer">0s</span></span>`, '<span class="sep">·</span>', '<span>one live model call, capped at 44 seconds</span>');
   } else if (loading) {
     stats.push('<span>reading the stored comparison</span>');
   } else if (data?.ok) {

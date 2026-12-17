@@ -7,14 +7,14 @@
 import { companies, corpusStats } from './corpus.js';
 import { askQuestion } from './ask.js';
 import { compareGuidance } from './compare.js';
-import { ConfigError, ModelError, isConfigured, modelName, thinkingLevel } from './gemini.js';
+import { ConfigError, ModelError, MODEL_BUDGET_MS, isConfigured, modelName, modelChain, thinkingLevel } from './gemini.js';
 
-// Both ceilings sit well under the 60 second function limit, so a slow model
-// returns a JSON error the UI can render instead of a connection that dies with
-// no body. The compare budget is shorter than the ask budget because a compare
-// has a recorded answer to fall back on and a question does not.
-const COMPARE_DEADLINE_MS = 30_000;
-const ASK_DEADLINE_MS = 32_000;
+// Both ceilings sit under the 60 second function limit, so a slow model returns
+// a JSON error the UI can render instead of a connection that dies with no
+// body. The model itself gets MODEL_BUDGET_MS inside that, and the rest covers
+// serialising the answer and the response.
+const COMPARE_DEADLINE_MS = 50_000;
+const ASK_DEADLINE_MS = 50_000;
 
 class DeadlineError extends Error {
   constructor(ms, what) {
@@ -64,6 +64,7 @@ function errorPayload(err, route = '') {
       status: 'timeout',
       degraded: true,
       message: err?.message || 'The model did not finish in time.',
+      models: err?.trail || undefined,
       hint: compare
         ? 'Nothing was invented: the recorded comparison is unchanged. Run it again to retry the live model.'
         : 'Ask a narrower question, or try again in a moment.',
@@ -75,6 +76,7 @@ function errorPayload(err, route = '') {
       ok: false,
       status: 'output_truncated',
       message: err?.message || 'The model stopped before it finished the JSON.',
+      models: err?.trail || undefined,
       hint: 'Retry; a partial answer is never reported.',
     });
   }
@@ -83,6 +85,7 @@ function errorPayload(err, route = '') {
     ok: false,
     status: 'upstream_error',
     message: err?.message || 'Unexpected error',
+    models: err?.trail || undefined,
   });
 }
 
@@ -94,7 +97,9 @@ export async function handle({ method, path, body }) {
       ok: true,
       geminiConfigured: isConfigured(),
       model: modelName(),
+      models: modelChain(),
       thinking: thinkingLevel(),
+      modelBudgetMs: MODEL_BUDGET_MS,
       corpus: corpusStats(),
     });
   }

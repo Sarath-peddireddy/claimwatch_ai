@@ -7,7 +7,7 @@ import { docsFor, resolveTicker, roleLabel } from './corpus.js';
 import { guidanceCandidates } from './retrieve.js';
 import { citationFor } from './cite.js';
 import { sentenceById } from './corpus.js';
-import { generateJSON, modelName, thinkingLevel } from './gemini.js';
+import { generateJSON, MODEL_BUDGET_MS } from './gemini.js';
 
 const SYSTEM = `You are an equity research analyst building a guidance audit for one US-listed company.
 
@@ -107,7 +107,7 @@ const line = (s) => {
 const CACHE = new Map();
 const CACHE_TTL_MS = 15 * 60 * 1000;
 
-export const COMPARE_MODEL_BUDGET_MS = 26_000;
+
 
 export function clearCompareCache() {
   CACHE.clear();
@@ -163,19 +163,18 @@ export async function compareGuidance({ ticker }) {
     '4. Return the JSON object described by the schema. Use only the ids above.',
   ].join('\n');
 
-  // One model call for the whole comparison. The budget is short on purpose:
-  // the function ceiling is 60 seconds, and a compare that has not answered in
-  // 26 is not going to make the reader's time back. On a miss this throws a
-  // typed timeout, which the transport turns into a readable error; the client
-  // keeps showing the recorded comparison instead of an empty panel.
+  // One model call for the whole comparison, from the model chain: if the first
+  // model is congested or out of quota the client moves to the next one inside
+  // the same budget. On a total miss this throws a typed error, which the
+  // transport turns into a readable response; the client keeps showing the
+  // recorded comparison instead of an empty panel.
   const started = Date.now();
-  const { data, usage } = await generateJSON({
+  const { data, usage, model, trail, thinking } = await generateJSON({
     system: SYSTEM,
     input,
     schema: SCHEMA,
     maxOutputTokens: 4096,
-    deadlineMs: COMPARE_MODEL_BUDGET_MS,
-    maxAttempts: 1,
+    deadlineMs: MODEL_BUDGET_MS,
   });
 
   const allowed = new Set([...filingSide, ...callSide].map((s) => s.id));
@@ -237,8 +236,9 @@ export async function compareGuidance({ ticker }) {
     droppedItems: items.length - withEvidence.length,
     notFound: data.not_found || [],
     rejected,
-    model: modelName(),
-    thinking: thinkingLevel(),
+    model,
+    thinking,
+    modelsTried: trail,
     elapsedMs: Date.now() - started,
     usage,
     sources: docs.map((d) => ({

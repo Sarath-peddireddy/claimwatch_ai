@@ -12,6 +12,10 @@
 //   node scripts/record-compares.mjs --from-live https://claimwatchai.vercel.app
 //                                                   capture through a running deployment,
 //                                                   when the key lives only in its env vars
+//   node scripts/record-compares.mjs --from-json saved.json
+//                                                   write a recording straight from a saved
+//                                                   successful compare response (a file, or a
+//                                                   directory of them)
 //
 // A recording is only written when every finding resolves to a sentence that is
 // still in the corpus, so a recorded file cannot outlive the text it cites. The
@@ -38,6 +42,8 @@ const VALIDATE = has('--validate');
 const BUDGET = Number(argOf('--budget') || 5);
 const STUB = process.env.RECORD_STUB === '1';
 const FROM_LIVE = argOf('--from-live');
+const FROM_JSON = argOf('--from-json');
+const CAPTURED_AT = argOf('--captured-at');
 
 // Capturing through a deployment means the bytes came from that deployment's
 // code, not from this checkout. The file records which, so nobody has to guess.
@@ -122,7 +128,104 @@ async function validateAll() {
   return bad ? 1 : 0;
 }
 
+// One index, built from whatever is actually on disk, so a capture that arrives
+// through --from-json and a capture that arrives through a live run describe
+// themselves the same way.
+async function writeIndex() {
+  const rows = [];
+  let files = [];
+  try {
+    files = (await fs.readdir(OUT)).filter((f) => f.endsWith('.json') && f !== 'index.json');
+  } catch {
+    return [];
+  }
+  for (const f of files.sort()) {
+    try {
+      const payload = JSON.parse(await fs.readFile(path.join(OUT, f), 'utf8'));
+      if (!payload.result) continue;
+      rows.push(indexRow(payload));
+    } catch {
+      /* a file that will not parse is not part of the index */
+    }
+  }
+  const index = {
+    schema: 'claimwatch/recorded-index@1',
+    generatedAt: new Date().toISOString(),
+    note: 'Static comparisons captured from the live model. Each file carries its own capture time. Nothing here is a live call.',
+    model: rows.length ? rows[0].model : null,
+    stub: rows.some((r) => r.stub),
+    companies: rows.sort((a, b) => a.ticker.localeCompare(b.ticker)),
+  };
+  await fs.writeFile(path.join(OUT, 'index.json'), `${JSON.stringify(index, null, 2)}\n`);
+  return rows;
+}
+
+// A successful compare response, saved to a file, becomes a recording. The
+// capture time is the file's own timestamp: that is the only evidence there is
+// of when the response arrived, and the file says so rather than inventing a
+// tidier answer.
+async function ingestJson(file) {
+  const raw = JSON.parse(await fs.readFile(file, 'utf8'));
+  const result = raw.result && typeof raw.result === 'object' ? raw.result : raw;
+  const ticker = String(result.ticker || raw.ticker || '').toUpperCase();
+  if (!ticker) throw new Error('no ticker in the payload');
+  if (result.ok === false) throw new Error(`not a successful compare (${result.status || 'error'})`);
+  if (!Array.isArray(result.items) || !result.items.length) throw new Error('no findings in the payload');
+  // Offline stub output is harness data. It is never a recording.
+  if (result.usage?.stub || raw.stub) throw new Error('payload came from the offline stub, not a model');
+  const problems = checkCitations(result);
+  if (problems.length) throw new Error(`citations did not validate: ${problems[0]}`);
+
+  const stat = await fs.stat(file);
+  // The file's own timestamp is the only evidence of when the response arrived.
+  // An explicit --captured-at wins, for a response saved somewhere that lost it.
+  const capturedAt = CAPTURED_AT ? new Date(CAPTURED_AT).toISOString() : stat.mtime.toISOString();
+  const ageMinutes = Math.round((Date.now() - new Date(capturedAt).getTime()) / 60000);
+  if (!CAPTURED_AT && ageMinutes > 10) {
+    console.log(`note  ${path.basename(file)} was saved ${ageMinutes} minutes ago; that is the capture time being recorded`);
+  }
+  const payload = {
+    schema: 'claimwatch/recorded-compare@1',
+    ticker,
+    stub: false,
+    capturedAt,
+    capturedAtSource: CAPTURED_AT ? 'given with --captured-at' : 'timestamp of the saved response file',
+    capturedBy: `scripts/record-compares.mjs --from-json ${path.relative(ROOT, file)}`,
+    capturedVia: 'a saved live compare response',
+    model: result.model || raw.model || null,
+    thinking: result.thinking ?? raw.thinking ?? null,
+    elapsedMs: result.elapsedMs ?? raw.elapsedMs ?? null,
+    usage: result.usage || null,
+    result,
+  };
+  await fs.mkdir(OUT, { recursive: true });
+  await fs.writeFile(path.join(OUT, `${ticker}.json`), `${JSON.stringify(payload, null, 2)}\n`);
+  return payload;
+}
+
+async function ingestPath(target) {
+  const stat = await fs.stat(target);
+  const files = stat.isDirectory()
+    ? (await fs.readdir(target)).filter((f) => f.endsWith('.json')).map((f) => path.join(target, f))
+    : [target];
+  let ok = 0;
+  for (const file of files.sort()) {
+    try {
+      const payload = await ingestJson(file);
+      console.log(`ok    ${payload.ticker.padEnd(5)} ${payload.result.items.length} movements  <- ${path.basename(file)}`);
+      ok += 1;
+    } catch (err) {
+      console.log(`skip  ${path.basename(file)}: ${err.message}`);
+    }
+  }
+  const rows = await writeIndex();
+  console.log(`\n${ok} recording(s) written from saved responses; ${rows.length} in ${path.relative(ROOT, OUT)}.`);
+  return ok ? 0 : 1;
+}
+
 async function main() {
+  if (FROM_JSON) return process.exitCode = await ingestPath(FROM_JSON);
+
   if (VALIDATE) return process.exitCode = await validateAll();
 
   const targets = companies()
@@ -219,16 +322,8 @@ async function main() {
     return process.exitCode = 1;
   }
 
-  const index = {
-    schema: 'claimwatch/recorded-index@1',
-    generatedAt: new Date().toISOString(),
-    note: 'Static comparisons captured from the live model. Each file carries its own capture time. Nothing here is a live call.',
-    model: STUB ? 'stub' : modelName(),
-    stub: STUB,
-    companies: captured.sort((a, b) => a.ticker.localeCompare(b.ticker)),
-  };
-  await fs.writeFile(path.join(OUT, 'index.json'), `${JSON.stringify(index, null, 2)}\n`);
-  console.log(`\n${captured.length} recording(s) written to ${path.relative(ROOT, OUT)}; ${calls} model call(s) spent.`);
+  const rows = await writeIndex();
+  console.log(`\n${rows.length} recording(s) in ${path.relative(ROOT, OUT)}; ${calls} model call(s) spent.`);
   if (STUB) console.log('STUB MODE: these files are canned harness output and must not be shipped.');
   return process.exitCode = 0;
 }
@@ -236,6 +331,7 @@ async function main() {
 function indexRow(payload) {
   return {
     ticker: payload.ticker,
+    stub: Boolean(payload.stub),
     file: `${path.basename(OUT)}/${payload.ticker}.json`,
     capturedAt: payload.capturedAt,
     model: payload.model,
