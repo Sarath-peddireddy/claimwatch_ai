@@ -136,12 +136,20 @@ Errors are JSON with `{ ok:false, status, message, hint? }` and a real HTTP
 status: `503 missing_api_key`, `429 rate_limited`, `504 timeout`,
 `502 upstream_error`, `400 bad_request`.
 
-A compare is one model call under a 44 second budget, wrapped by a 50 second
-handler deadline, so a slow model returns `504` with a message instead of
-letting the platform kill the request. A finished compare is cached in memory
-per ticker for 15 minutes, so a repeat in the same function instance costs no
-model call. A `429` fails immediately: retrying a quota error only spends the
-request budget on the same refusal.
+A compare is one request that tries up to three models in turn
+(gemini-3.8-flash, gemini-3.6-flash, gemini-3.5-flash-lite) inside a 44 second
+model budget, wrapped by a 50 second handler deadline, so a slow model returns
+`504` with a message instead of letting the platform kill the request. Each model
+but the last gets 60% of the time left (the first gets about 26 seconds). A `429`,
+a `503` or a timeout on one model moves on to the next; nothing is retried on the
+same model, and the `429` is returned only when every model in the chain has
+failed. A finished compare is cached in memory per ticker for 15 minutes, so a
+repeat in the same function instance costs no model call.
+
+Some outcomes are not HTTP errors: an unknown ticker (`unknown_company`), no
+candidate sentences (`no_candidates`), no finding that survives citation checks
+(`no_cited_findings`) and a too-short question (`bad_request` from `/api/ask`)
+come back as `200` with `ok:false` and a `status`.
 
 ## Reviewing the UI without a key
 

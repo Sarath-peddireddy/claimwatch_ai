@@ -3,7 +3,8 @@
 // reader is left with: the recorded comparison must still be on screen, with a
 // plain notice saying the live re-run did not finish. Saves a screenshot.
 //
-//   STUB_DELAY_MS=40000 PORT=3113 node scripts/preview-with-stub.mjs &
+//   STUB_DELAY_MS=50000 PORT=3113 node scripts/preview-with-stub.mjs &
+//   (the delay has to exceed the 44 second model budget, or the live re-run succeeds)
 //   node scripts/check-slow-ui.mjs --base http://127.0.0.1:3113 --out /downloads/slow.png
 import { spawn } from 'node:child_process';
 import os from 'node:os';
