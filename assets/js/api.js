@@ -59,7 +59,20 @@ export const getRecordedIndex = () => request('/recorded/index.json').catch(() =
 export const getRecordedCompare = (ticker) =>
   request(`/recorded/${encodeURIComponent(String(ticker || '').toUpperCase())}.json`).catch(() => null);
 
+// Recorded answers to a fixed set of questions (scripts/record-asks.mjs).
+export const getRecordedAsks = () => request('/recorded/asks.json').catch(() => null);
+
 export const compareGuidance = (ticker) => request('/api/compare', { method: 'POST', body: { ticker } });
 
 export const askQuestion = (question, ticker) =>
   request('/api/ask', { method: 'POST', body: ticker ? { question, ticker } : { question } });
+
+// The eval view renders committed results only. EVALS.md is fetched as text so
+// the "not supported" list on screen is the document's own wording.
+export const getEvalLatest = () => request('/eval/results/latest.json');
+export const getEvalRecorded = () => request('/eval/results/recorded-score.json');
+export async function getEvalsDoc() {
+  const res = await fetch('/EVALS.md');
+  if (!res.ok) throw new ApiError(`EVALS.md returned HTTP ${res.status}.`, { status: res.status });
+  return res.text();
+}

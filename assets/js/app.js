@@ -1,29 +1,37 @@
-// Entry point: wire the shell, the router and the events, then load the corpus.
+// Entry point: wire the three panels, the router and the events, then load
+// the corpus. Opening a company reads its recording; nothing here calls the
+// model unless the reader presses Re-run live or asks a question.
 
 import {
   state, load, subscribe, applyRoute, runCompare, setFilter, toggleTheme,
-  setSidebar, saveCurrentAsk, showAskFromHistory, resetAsk, loadSaved, runAsk,
+  setSidebar, resetAsk, loadSaved, runAsk, setSelection, ensureEvals,
 } from './store.js';
 import { renderSidebar } from './sidebar.js';
 import { renderWorkspace } from './views/workspace.js';
 import { rerenderFindings } from './views/compare.js';
-import { renderAsk, openAsk, closeAsk, submitAsk } from './views/ask.js';
+import { renderAsk, openAsk, submitAsk } from './views/ask.js';
+import { renderEvidence } from './views/evidence.js';
 import { initPalette, openPalette, close as closePalette, isPaletteOpen } from './palette.js';
 import { copyText } from './util.js';
 import { toast, syncAskBar } from './ui.js';
 
-function syncChrome() {
-  const app = document.getElementById('app');
-  if (!app) return;
-  app.dataset.sidebar = state.sidebarOpen ? 'open' : 'closed';
+// Re-rendering the sidebar replaces its links; put keyboard focus back on the
+// same link so a keyboard reader does not lose their place.
+function renderSidebarKeepingFocus() {
+  const active = document.activeElement;
+  const sidebar = document.getElementById('sidebar');
+  const href = active && sidebar?.contains(active) ? active.getAttribute('href') : null;
+  const action = active && sidebar?.contains(active) ? active.dataset?.action : null;
+  renderSidebar();
+  if (href) sidebar.querySelector(`a[href="${CSS.escape(href)}"]`)?.focus();
+  else if (action) sidebar.querySelector(`[data-action="${CSS.escape(action)}"]`)?.focus();
 }
 
 function renderAll() {
-  renderSidebar();
+  renderSidebarKeepingFocus();
   renderWorkspace();
   renderAsk();
-  syncChrome();
-  syncAskBar();
+  renderEvidence();
 }
 
 function handleScope(scope) {
@@ -32,28 +40,62 @@ function handleScope(scope) {
       renderAll();
       break;
     case 'chrome':
-      renderSidebar();
-      syncChrome();
+      renderSidebarKeepingFocus();
       break;
     case 'workspace':
       renderWorkspace();
+      renderSidebarKeepingFocus();
+      renderEvidence();
       break;
     case 'findings':
       rerenderFindings();
       break;
     case 'ask':
       renderAsk();
+      renderEvidence();
+      break;
+    case 'evidence':
+      renderEvidence();
       break;
     default:
       break;
   }
 }
 
+const rowButtons = () => [...document.querySelectorAll('#view .mt .rowbtn')];
+
+// Closing the evidence returns focus to the row or chip that opened it.
+function closeEvidence() {
+  const sel = state.selection;
+  setSelection(null);
+  if (!sel) return;
+  const selector = sel.kind === 'cite'
+    ? `.cite-chip[data-index="${sel.index}"]`
+    : `#view .rowbtn[data-kind="${sel.kind}"][data-index="${sel.index}"]`;
+  document.querySelector(selector)?.focus();
+}
+
+function openEvidence(kind, index) {
+  if (!['item', 'tone', 'cite'].includes(kind) || !Number.isInteger(index)) return;
+  setSelection({ kind, index });
+}
+
 function onAction(event) {
   const node = event.target.closest('[data-action]');
-  if (!node) return;
+  if (!node) {
+    // A click anywhere on a movement row opens its evidence, not only the name.
+    const row = event.target.closest('#view .mt tbody tr[data-kind]');
+    if (row && !event.target.closest('a')) openEvidence(row.dataset.kind, Number(row.dataset.index));
+    return;
+  }
 
   switch (node.dataset.action) {
+    case 'evidence-open':
+      openEvidence(node.dataset.kind, Number(node.dataset.index));
+      break;
+    case 'evidence-close':
+      closeEvidence();
+      break;
     case 'compare-run':
       runCompare(state.ticker);
       break;
@@ -68,6 +110,12 @@ function onAction(event) {
     case 'filter-reset':
       setFilter({ direction: 'all', text: '' });
       renderWorkspace();
+      break;
+    case 'open-report':
+      // The link opens normally; for a PDF the figure is also copied for Ctrl+F.
+      if (node.dataset.copy) {
+        copyText(node.dataset.copy).then((ok) => { if (ok) toast(`Copied ${node.dataset.copy}. Press Ctrl+F and paste`, 'check'); });
+      }
       break;
     case 'copy-cite':
     case 'copy-answer':
@@ -88,9 +136,6 @@ function onAction(event) {
     case 'ask-open':
       openAsk();
       break;
-    case 'ask-close':
-      closeAsk();
-      break;
     case 'ask-example': {
       const input = document.getElementById('ask-input');
       if (input) input.value = node.dataset.q || '';
@@ -98,19 +143,15 @@ function onAction(event) {
       break;
     }
     case 'ask-retry':
-      submitAsk();
+      if (state.ask.question) runAsk(state.ask.question, { ticker: state.ask.ticker });
       break;
     case 'ask-reset':
       resetAsk();
       document.getElementById('ask-input')?.focus();
       break;
-    case 'ask-save': {
-      const result = saveCurrentAsk();
-      toast(result.ok ? (result.duplicate ? 'Already pinned' : 'Pinned') : 'Nothing to pin', result.ok ? 'pin' : 'alert');
-      break;
-    }
-    case 'history-open':
-      showAskFromHistory(Number(node.dataset.index));
+    case 'evals-retry':
+      state.evals = { ...state.evals, status: 'idle' };
+      ensureEvals();
       break;
     case 'boot-retry':
       window.location.reload();
@@ -120,41 +161,45 @@ function onAction(event) {
   }
 }
 
-function bindEvents() {
-  document.addEventListener('click', (event) => {
-    if (event.target.closest('[data-mobile-tab]')) return;
-    if (event.target.id === 'ask-overlay') {
-      closeAsk();
-      return;
-    }
-    onAction(event);
-  });
+// Up and down move between rows only while the reader is in the centre panel
+// (or nowhere in particular), so arrows still work normally elsewhere.
+function moveRow(step) {
+  const buttons = rowButtons();
+  if (!buttons.length) return false;
+  const active = document.activeElement;
+  let index = buttons.indexOf(active);
+  if (index < 0) {
+    const sel = state.selection;
+    const current = sel ? buttons.findIndex((b) => b.dataset.kind === sel.kind && Number(b.dataset.index) === sel.index) : -1;
+    index = current >= 0 ? current + step : step > 0 ? 0 : buttons.length - 1;
+  } else {
+    index += step;
+  }
+  index = Math.max(0, Math.min(buttons.length - 1, index));
+  buttons[index].focus();
+  buttons[index].closest('tr')?.scrollIntoView({ block: 'nearest' });
+  return true;
+}
 
-  document.getElementById('scrim')?.addEventListener('click', () => setSidebar(false));
+function bindEvents() {
+  document.addEventListener('click', onAction);
 
   document.addEventListener('submit', (event) => {
     if (event.target.id === 'ask-form') {
       event.preventDefault();
       submitAsk();
-      return;
-    }
-    if (event.target.id === 'askbar-form') {
-      event.preventDefault();
-      const input = document.getElementById('askbar-input');
-      const question = input ? input.value.trim() : '';
-      if (!question) return;
-      input.value = '';
-      syncAskBar();
-      runAsk(question);
     }
   });
 
   document.addEventListener('input', (event) => {
-    if (event.target.id === 'askbar-input' || event.target.id === 'ask-input') syncAskBar();
+    if (event.target.id === 'ask-input') syncAskBar();
   });
 
   document.addEventListener('keydown', (event) => {
-    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName) || event.target.isContentEditable;
+    // The palette handles its own keys and marks them handled.
+    if (event.defaultPrevented) return;
+    const target = event.target;
+    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName) || target.isContentEditable;
 
     if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
       event.preventDefault();
@@ -163,28 +208,48 @@ function bindEvents() {
       return;
     }
 
+    if (isPaletteOpen()) {
+      if (event.key === 'Escape') closePalette();
+      return;
+    }
+
     if (event.key === 'Escape') {
-      if (isPaletteOpen()) { closePalette(); return; }
-      if (state.askOpen) { closeAsk(); return; }
+      if (state.selection) {
+        closeEvidence();
+        return;
+      }
+      if (target.id === 'ask-input') target.blur();
       if (state.sidebarOpen) setSidebar(false);
       return;
     }
 
-    if (!typing && event.key === '/') {
+    if (typing || event.altKey || event.metaKey || event.ctrlKey) return;
+
+    if (event.key === '/') {
       event.preventDefault();
       openAsk();
+      return;
+    }
+
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      const inCentre = target === document.body || document.getElementById('view')?.contains(target) || target.id === 'main';
+      if (inCentre && state.route.name === 'compare' && moveRow(event.key === 'ArrowDown' ? 1 : -1)) event.preventDefault();
     }
   });
 
   window.addEventListener('hashchange', () => {
     applyRoute();
     renderWorkspace();
-    setSidebar(false);
+    renderAsk();
+    renderEvidence();
+    document.getElementById('view')?.scrollTo?.({ top: 0 });
   });
 
-  window.addEventListener('resize', syncChrome);
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && state.route.name === 'compare' && state.ticker) renderWorkspace();
+    if (!document.hidden && state.route.name === 'compare' && state.ticker) {
+      renderWorkspace();
+      renderEvidence();
+    }
   });
 }
 

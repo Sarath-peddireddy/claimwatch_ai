@@ -2,6 +2,7 @@
 // re-render on notify(); nothing else mutates it.
 
 import * as api from './api.js';
+import { normalizeQuestion } from './util.js';
 
 const LS = { theme: 'cw.theme', saved: 'cw.saved', last: 'cw.lastTicker' };
 
@@ -38,12 +39,17 @@ export const state = {
   lastRun: readLS('cw.lastRun', {}), // ticker -> timestamp, survives a reload
   filters: { direction: 'all', text: '' },
   recorded: null, // the recorded index: which companies ship with a stored comparison
+  recordedAsks: [], // recorded answers: { ticker, question, capturedAt, model, result }
   ask: { status: 'idle', question: '', ticker: null, data: null, error: null, ms: 0, at: 0 },
   askHistory: [],
   askOpen: false,
   saved: [],
   theme: document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light',
   sidebarOpen: false,
+  // What the evidence panel shows: { kind: 'item' | 'tone' | 'cite', index } or null.
+  selection: null,
+  // The eval view reads committed results files only; nothing is computed here.
+  evals: { status: 'idle', latest: null, recorded: null, limits: null, error: null },
 };
 
 const listeners = new Set();
@@ -67,11 +73,14 @@ export function notify(scope = 'all') {
 export function parseRoute(hash) {
   const match = String(hash || '').match(/^#\/c\/([A-Za-z0-9.\-]{1,12})\/(compare|documents)\/?$/);
   if (match) return { name: match[2], ticker: match[1].toUpperCase() };
+  if (/^#\/evals\/?$/.test(String(hash || ''))) return { name: 'evals', ticker: null };
   return { name: 'welcome', ticker: null };
 }
 
-export const routeHash = (route) =>
-  route.name === 'welcome' || !route.ticker ? '#/' : `#/c/${route.ticker}/${route.name}`;
+export const routeHash = (route) => {
+  if (route.name === 'evals') return '#/evals';
+  return route.name === 'welcome' || !route.ticker ? '#/' : `#/c/${route.ticker}/${route.name}`;
+};
 
 export function go(route) {
   const next = routeHash(route);
@@ -85,32 +94,40 @@ export function go(route) {
 export function applyRoute() {
   const route = parseRoute(window.location.hash);
   const ticker = route.ticker || null;
+  const previousRoute = state.route?.name;
   state.route = route;
   if (ticker && ticker !== state.ticker) {
     state.ticker = ticker;
     writeLS(LS.last, ticker);
     state.filters = { direction: 'all', text: '' };
+    state.selection = null;
   }
+  if (route.name !== previousRoute && state.selection?.kind !== 'cite') state.selection = null;
   document.title = route.name === 'welcome'
     ? 'Claimwatch — guidance audit'
-    : `${ticker} · ${route.name === 'documents' ? 'Documents' : 'Guidance audit'} — Claimwatch`;
+    : route.name === 'evals'
+      ? 'Evals — Claimwatch'
+      : `${ticker} · ${route.name === 'documents' ? 'Documents' : 'Guidance movements'} — Claimwatch`;
   notify('chrome');
 
   if (route.name === 'compare' && ticker) ensureCompare(ticker);
+  if (route.name === 'evals') ensureEvals();
 }
 
 /* ------------------------------------------------------------------ boot */
 export async function load() {
   try {
-    const [companiesPayload, healthPayload, recordedIndex] = await Promise.all([
+    const [companiesPayload, healthPayload, recordedIndex, recordedAsks] = await Promise.all([
       api.getCompanies(),
       api.getHealth().catch((err) => {
         state.healthError = err;
         return null;
       }),
       api.getRecordedIndex(),
+      api.getRecordedAsks(),
     ]);
     state.recorded = recordedIndex;
+    state.recordedAsks = Array.isArray(recordedAsks?.entries) ? recordedAsks.entries.filter((e) => e?.result && e.question) : [];
     state.companies = companiesPayload.companies || [];
     state.corpus = companiesPayload.corpus || null;
     state.health = healthPayload;
@@ -218,6 +235,7 @@ export async function runCompare(ticker) {
 
   try {
     const data = await api.compareGuidance(key);
+    if (state.ticker === key && state.selection?.kind !== 'cite') state.selection = null;
     state.compare[key] = {
       status: 'ready',
       source: 'live',
@@ -254,19 +272,41 @@ export function setAskOpen(open) {
   notify('ask');
 }
 
+export function recordedAnswer(question, ticker) {
+  const key = normalizeQuestion(question);
+  if (!key) return null;
+  if (!ticker) return null;
+  return state.recordedAsks.find((e) => e.ticker === ticker && normalizeQuestion(e.question) === key) || null;
+}
+
 export async function runAsk(question, { ticker = state.ticker } = {}) {
   const text = String(question || '').trim();
   if (!text || state.ask.status === 'loading') return;
 
+  // A recorded answer to this exact question is shown as recorded: no model
+  // call, and it says when it was captured.
+  const recorded = recordedAnswer(text, ticker);
+  if (recorded) {
+    state.ask = {
+      status: 'ready', source: 'recorded', question: recorded.question, ticker: recorded.ticker,
+      data: recorded.result, error: null, ms: 0, at: Date.now(),
+      capturedAt: recorded.capturedAt, model: recorded.model || recorded.result.model || null,
+    };
+    if (state.selection?.kind === 'cite') state.selection = null;
+    notify('ask');
+    return;
+  }
+
   state.ask = { status: 'loading', question: text, ticker, data: null, error: null, ms: 0, at: Date.now() };
   state.askOpen = true;
+  if (state.selection?.kind === 'cite') state.selection = null;
   notify('ask');
 
   const started = performance.now();
   try {
     const data = await api.askQuestion(text, ticker || undefined);
     const ms = Math.round(performance.now() - started);
-    state.ask = { status: 'ready', question: text, ticker, data, error: null, ms, at: Date.now() };
+    state.ask = { status: 'ready', source: 'live', question: text, ticker, data, error: null, ms, at: Date.now() };
     state.askHistory = [
       { question: text, ticker, ms, at: Date.now(), refused: Boolean(data.refused), data },
       ...state.askHistory,
@@ -289,7 +329,33 @@ export function showAskFromHistory(index) {
 
 export function resetAsk() {
   state.ask = { status: 'idle', question: '', ticker: state.ticker, data: null, error: null, ms: 0, at: 0 };
+  if (state.selection?.kind === 'cite') state.selection = null;
   notify('ask');
+}
+
+/* -------------------------------------------------------------- evidence */
+export function setSelection(selection) {
+  state.selection = selection && Number.isInteger(selection.index) ? { kind: selection.kind, index: selection.index } : null;
+  notify('evidence');
+}
+
+/* ----------------------------------------------------------------- evals */
+// Read-only: the committed results files and the limits section of EVALS.md.
+export async function ensureEvals() {
+  if (state.evals.status === 'loading' || state.evals.status === 'ready') return;
+  state.evals = { ...state.evals, status: 'loading', error: null };
+  notify('workspace');
+  try {
+    const [latest, recorded, limits] = await Promise.all([
+      api.getEvalLatest(),
+      api.getEvalRecorded(),
+      api.getEvalsDoc().catch(() => null),
+    ]);
+    state.evals = { status: 'ready', latest, recorded, limits, error: null };
+  } catch (err) {
+    state.evals = { status: 'error', latest: null, recorded: null, limits: null, error: err };
+  }
+  notify('workspace');
 }
 
 /* ------------------------------------------------------------------ saved */

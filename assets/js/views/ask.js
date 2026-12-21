@@ -1,127 +1,98 @@
-// The ask overlay: one input, the answer, and the sentences behind it.
-// Closed by default. Nothing about asking lives on the page.
+// The ask box, pinned at the bottom of the centre panel. An answer says plainly
+// whether it was answered or refused; its citations are chips that open the
+// cited sentence in the evidence panel.
 
 import { state, runAsk, saveCurrentAsk, showAskFromHistory, resetAsk } from '../store.js';
-import { esc, icon, fmtMs, fmtDate, EXAMPLE_QUESTIONS, shortName } from '../util.js';
-import { errorCard, syncAskBar } from '../ui.js';
+import { esc, icon, fmtMs, fmtDate, fmtDateTime, shortName, locatorText, sideOfCitation } from '../util.js';
+import { errorHeadline, errorDetail, syncAskBar } from '../ui.js';
 
-function citeHtml(citation) {
-  const side = citation.role === 'call' ? 'call' : 'filed';
-  const where = citation.page ? `p. ${citation.page}` : `¶ ${Number(citation.paragraphIndex || 0) + 1}`;
-  return `<div class="cite">
-    <div class="cite__side cite__side--${side}">${esc(side === 'call' ? 'call' : 'filed')}</div>
-    <blockquote class="cite__qt">${esc(citation.quote)}</blockquote>
-    ${citation.supports ? `<p class="cite__sp">${esc(citation.supports)}</p>` : ''}
-    <div class="cite__src">
-      <span>${esc(citation.form)}</span><span class="sep">·</span>
-      <span>${esc(fmtDate(citation.filingDate))}</span><span class="sep">·</span>
-      <span>${esc(where)}</span><span class="sep">·</span>
-      <a href="${esc(citation.url)}" target="_blank" rel="noopener">source${icon('external', 'icon--sm')}</a>
-    </div>
-  </div>`;
+function chip(citation, index) {
+  const side = sideOfCitation(citation);
+  const selected = state.selection?.kind === 'cite' && state.selection.index === index;
+  const form = side === 'call' ? 'call' : String(citation.form || '').replace(/\s*\(.*\)$/, '');
+  return `<button class="cite-chip${selected ? ' is-selected' : ''}" type="button" data-action="evidence-open" data-kind="cite" data-index="${index}" aria-pressed="${selected}" title="${esc(citation.sentenceId || '')}" aria-label="${esc(`Citation ${index + 1}, ${side}, ${citation.form}, ${locatorText(citation)}. Show the sentence`)}">
+    <span class="cite-chip__side">${esc(side)}</span>${esc(form)} · ${esc(locatorText(citation).replace(/^Earnings (press release|call), /, ''))}
+  </button>`;
 }
+
+// Where the answer came from: a recording (with its capture date) or a live call.
+function origin(ask) {
+  if (ask.source === 'recorded') {
+    return `<span title="${esc(fmtDateTime(ask.capturedAt))}">recorded ${esc(fmtDate(ask.capturedAt))} · not a live call</span>`;
+  }
+  return ask.ms ? `live · ${esc(fmtMs(ask.ms))}` : 'live';
+}
+
+const clearBtn = '<button class="iconbtn" type="button" data-action="ask-reset" aria-label="Clear the answer" title="Clear">' + icon('x', 'icon--sm') + '</button>';
 
 function panel() {
   const { ask } = state;
-
-  if (ask.status === 'idle') {
-    return `<div class="ask__idle">
-      <p class="ask__hint">Answers come only from the corpus, cite the sentence they used, and refuse when the documents do not cover the question.</p>
-      <div class="ask__examples">
-        ${EXAMPLE_QUESTIONS.map((q) => `<button class="ask__example" type="button" data-action="ask-example" data-q="${esc(q)}"><span>${esc(q)}</span>${icon('chevron', 'icon--sm')}</button>`).join('')}
-      </div>
-    </div>`;
-  }
+  if (ask.status === 'idle') return '';
 
   if (ask.status === 'loading') {
-    return `<div>
-      <p class="ask__q">${esc(ask.question)}</p>
-      <div class="skeleton sk-line" style="width:96%;height:13px"></div>
-      <div class="skeleton sk-line" style="width:88%;height:13px"></div>
-      <div class="skeleton sk-line" style="width:54%;height:13px;margin-bottom:22px"></div>
-      <div class="skeleton" style="height:64px;border-radius:5px;margin-bottom:10px"></div>
-      <div class="skeleton" style="height:64px;border-radius:5px"></div>
-    </div>`;
+    return `<div class="answer__head"><span class="verdict verdict--pending"><span class="btn__spin" aria-hidden="true"></span>asking</span><span class="answer__q">${esc(ask.question)}</span></div>
+      <div class="skeleton sk-line" style="width:92%"></div><div class="skeleton sk-line" style="width:64%"></div>`;
   }
 
   if (ask.status === 'error') {
-    return `<div>
-      <p class="ask__q">${esc(ask.question)}</p>
-      ${errorCard(ask.error, { retryAction: 'ask-retry', retryLabel: 'Ask again' })}
-    </div>`;
+    const { line } = errorDetail(ask.error);
+    return `<div class="answer__head"><span class="verdict verdict--error">error</span><span class="answer__q">${esc(ask.question)}</span>
+        <button class="btn btn--ghost" type="button" data-action="ask-retry">Ask again</button>${clearBtn}</div>
+      <p class="answer__text"><b>${esc(errorHeadline(ask.error))}.</b> ${esc(line)}</p>`;
   }
 
   const data = ask.data || {};
-
   if (data.refused) {
     const text = data.answer || data.refusalReason || 'The corpus does not support an answer to this question.';
-    return `<div>
-      <p class="ask__q">${esc(ask.question)}</p>
-      <div class="refusal">
-        <div class="refusal__head">${icon('alert', 'icon--sm')}Not in the corpus</div>
-        <p class="refusal__text">${esc(text)}</p>
-        <p class="refusal__note">No citation came back, so nothing is shown. A system that always answers would score zero on refusal.</p>
-      </div>
-      <div class="ask__foot">
-        <span>${esc(fmtMs(ask.ms))} · 0 citations, by design</span>
-        <span class="actions"><button class="btn btn--ghost" type="button" data-action="ask-reset">Ask something else</button></span>
-      </div>
-    </div>`;
+    return `<div class="answer__head"><span class="verdict verdict--refused">refused</span><span class="answer__q">${esc(ask.question)}</span>
+        <span class="answer__meta">${origin(ask)} · 0 citations</span>${clearBtn}</div>
+      <p class="answer__text">${esc(text)}</p>`;
   }
 
   const citations = data.citations || [];
-  return `<div>
-    <p class="ask__q">${esc(ask.question)}</p>
-    <p class="ask__a">${esc(data.answer)}</p>
-    ${citations.map(citeHtml).join('')}
-    <div class="ask__foot">
-      <span>${citations.length} citation${citations.length === 1 ? '' : 's'}, each resolved against the stored sentence${ask.ms ? ` · ${esc(fmtMs(ask.ms))}` : ''}</span>
-      <span class="actions">
-        <button class="btn btn--ghost" type="button" data-action="ask-save">${icon('pin', 'icon--sm')} Pin</button>
-        <button class="btn btn--ghost" type="button" data-action="copy-answer" data-copy="${esc(`${data.answer} ${citations.map((c) => c.url).join(' ')}`)}">Copy</button>
-        <button class="btn btn--ghost" type="button" data-action="ask-reset">Ask again</button>
-      </span>
-    </div>
-  </div>`;
-}
-
-function history() {
-  const { askHistory } = state;
-  if (askHistory.length < 2) return '';
-  return `<div class="ask__history">
-    <div class="label">Earlier</div>
-    ${askHistory.map((item, index) => `<button type="button" data-action="history-open" data-index="${index}">${esc(item.question)}</button>`).join('')}
-  </div>`;
+  return `<div class="answer__head"><span class="verdict verdict--answered">answered</span><span class="answer__q">${esc(ask.question)}</span>
+      <span class="answer__meta">${origin(ask)} · ${citations.length} citation${citations.length === 1 ? '' : 's'}</span>
+      <button class="iconbtn" type="button" data-action="copy-answer" data-copy="${esc(`${data.answer} ${citations.map((c) => c.url).join(' ')}`)}" aria-label="Copy the answer and its sources" title="Copy">${icon('copy', 'icon--sm')}</button>${clearBtn}</div>
+    <p class="answer__text">${esc(data.answer)}</p>
+    ${citations.length ? `<div class="chips" aria-label="Citations">${citations.map(chip).join('')}</div>` : ''}`;
 }
 
 export function renderAsk() {
-  const overlay = document.getElementById('ask-overlay');
-  if (!overlay) return;
-  overlay.hidden = !state.askOpen;
-  document.body.style.overflow = state.askOpen ? 'hidden' : '';
+  const dock = document.getElementById('ask-dock');
+  if (!dock) return;
+  dock.hidden = state.route.name === 'evals';
 
   const panelHost = document.getElementById('ask-panel');
-  if (panelHost) panelHost.innerHTML = `${panel()}${history()}`;
+  if (panelHost) panelHost.innerHTML = panel();
+
 
   const input = document.getElementById('ask-input');
   if (input) {
     const company = state.companies.find((c) => c.ticker === state.ticker);
-    input.placeholder = company
-      ? `Ask about ${shortName(company.name)}…`
-      : 'Ask about the guidance, the call, or a number you saw…';
+    input.placeholder = company && state.route.name !== 'welcome'
+      ? `Ask about ${shortName(company.name)}`
+      : 'Ask the documents';
+  }
+
+  // Recorded questions for this company, offered as native suggestions.
+  const list = document.getElementById('ask-suggestions');
+  if (list) {
+    const ticker = state.route.name === 'compare' || state.route.name === 'documents' ? state.ticker : null;
+    const questions = [...new Set(state.recordedAsks.filter((e) => !ticker || e.ticker === ticker).map((e) => e.question))];
+    const html = questions.map((q) => `<option value="${esc(q)}"></option>`).join('');
+    if (list.innerHTML !== html) list.innerHTML = html;
   }
 
   const submit = document.getElementById('ask-submit');
   if (submit) {
     const loading = state.ask.status === 'loading';
-    submit.innerHTML = loading ? '<span class="btn__spin"></span>Asking…' : 'Ask';
+    submit.innerHTML = loading ? '<span class="btn__spin" aria-hidden="true"></span>Asking…' : 'Ask';
   }
   syncAskBar();
 }
 
+// Opening "ask" now means focusing the pinned box.
 export function openAsk() {
-  state.askOpen = true;
-  renderAsk();
   const input = document.getElementById('ask-input');
   if (input) {
     input.focus();
@@ -130,8 +101,7 @@ export function openAsk() {
 }
 
 export function closeAsk() {
-  state.askOpen = false;
-  renderAsk();
+  document.getElementById('ask-input')?.blur();
 }
 
 export function submitAsk() {
@@ -144,6 +114,7 @@ export function submitAsk() {
   }
   runAsk(question);
   input.value = '';
+  syncAskBar();
 }
 
 export { resetAsk, saveCurrentAsk, showAskFromHistory };

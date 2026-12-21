@@ -22,12 +22,11 @@ export function renderDocuments() {
     </a>`).join('');
 
   host.innerHTML = `<article>
-    <div class="kicker">
-      <div class="kicker__meta"><span>Documents</span><span class="sep">·</span><span>${esc(shortName(company?.name || ticker))}</span></div>
-      <div class="kicker__actions"><a class="btn btn--secondary" href="#/c/${esc(ticker)}/compare">Guidance audit</a></div>
-    </div>
-    <h1 class="view-title">${esc(shortName(company?.name || ticker))}</h1>
-    <p class="lede">The ${docs.length} source documents this corpus holds. Every citation on the audit page resolves to a sentence inside one of them.</p>
+    <header class="ch">
+      <div class="ch__row"><h1 class="ch__title">${esc(shortName(company?.name || ticker))}<span class="tk">${esc(ticker)}</span></h1>
+      <div class="ch__actions"><a class="btn btn--secondary" href="#/c/${esc(ticker)}/compare">Guidance movements</a></div></div>
+    </header>
+    <p class="summary" style="margin-bottom:12px">The ${docs.length} source documents this corpus holds. Every citation on the audit page resolves to a sentence inside one of them.</p>
     ${docs.length ? `<div class="doclist">${rows}</div>` : emptyState({ title: 'No documents for this company', text: 'Coverage is loaded from the corpus at request time.' })}
     <div class="docline">
       <div>PDF transcripts carry a page number, so a citation links to <span class="mono">#page=N</span>. HTML filings have no page numbers, so a citation carries the section and paragraph, and the link highlights the sentence.</div>

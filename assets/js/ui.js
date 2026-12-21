@@ -94,11 +94,8 @@ export function skeletonFindings(count = 3) {
   return `<div class="findings">${Array.from({ length: count }, skeletonFinding).join('')}</div>`;
 }
 
-// The ask bar's button is disabled until there is a question to send.
+// The Ask button is disabled until there is a question to send.
 export function syncAskBar() {
-  const barInput = document.getElementById('askbar-input');
-  const barButton = document.getElementById('askbar-submit');
-  if (barInput && barButton) barButton.disabled = !barInput.value.trim();
   const sheetInput = document.getElementById('ask-input');
   const sheetButton = document.getElementById('ask-submit');
   if (sheetInput && sheetButton && !sheetButton.querySelector('.btn__spin')) {

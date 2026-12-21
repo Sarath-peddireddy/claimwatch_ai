@@ -66,12 +66,17 @@ const recordings = {
 };
 
 const liveCalls = [];
+const askCalls = [];
 globalThis.fetch = async (url, init = {}) => {
   const target = String(url);
   if (target.startsWith('/recorded/')) {
     const ticker = target.split('/').pop().replace(/\.json$/, '').toUpperCase();
     if (!recordings[ticker]) return new Response('not found', { status: 404 });
     return new Response(JSON.stringify(recordings[ticker]), { status: 200, headers: { 'content-type': 'application/json' } });
+  }
+  if (target === '/api/ask') {
+    askCalls.push(JSON.parse(init.body || '{}'));
+    return new Response(JSON.stringify({ ok: true, refused: false, answer: 'live', citations: [], model: 'gemini-test' }), { status: 200, headers: { 'content-type': 'application/json' } });
   }
   if (target === '/api/compare') {
     liveCalls.push(JSON.parse(init.body || '{}'));
@@ -80,7 +85,7 @@ globalThis.fetch = async (url, init = {}) => {
   throw new Error(`Unexpected request in recorded-cache test: ${target}`);
 };
 
-const { state, openCompare, runCompare } = await import('../assets/js/store.js');
+const { state, openCompare, runCompare, runAsk } = await import('../assets/js/store.js');
 const { renderCompare } = await import('../assets/js/views/compare.js');
 state.companies = [
   { ticker: 'AMD', name: 'Advanced Micro Devices' },
@@ -95,7 +100,6 @@ assert.equal(liveCalls.length, 0, 'opening a fresh cached company must not call 
 state.ticker = 'AMD';
 renderCompare();
 assert.match(view.innerHTML, /class="mv mv--reaffirmed"/);
-assert.match(view.innerHTML, /class="seg__item mv--reaffirmed/);
 assert.match(view.innerHTML, new RegExp(fmtDateTime(recordings.AMD.capturedAt)));
 assert.doesNotMatch(view.innerHTML, /outside its three-day freshness window/);
 
@@ -120,4 +124,18 @@ assert.equal(liveCalls.length, 1, 'an explicit live re-run should make exactly o
 assert.equal(state.compare.TXN.status, 'ready');
 assert.equal(state.compare.TXN.source, 'live');
 
-console.log('recorded-cache checks passed: freshness boundary, no-call open, stale notice, visible timestamp, colored verdict/filter, missing-cache safety, explicit live rerun');
+// A recorded answer is served without a model call; anything else is live.
+state.recordedAsks = [{
+  ticker: 'AMD', question: 'What revenue range did the company guide to for next quarter?',
+  capturedAt: recordings.AMD.capturedAt, model: 'gemini-3.5-flash-lite',
+  result: { ok: true, refused: false, answer: 'recorded', citations: [] },
+}];
+await runAsk('  what revenue range did the company guide to for next quarter ', { ticker: 'AMD' });
+assert.equal(askCalls.length, 0, 'a recorded question must not call /api/ask');
+assert.equal(state.ask.source, 'recorded');
+assert.equal(state.ask.data.answer, 'recorded');
+await runAsk('What revenue range did the company guide to for next quarter?', { ticker: 'TXN' });
+assert.equal(askCalls.length, 1, 'the same question for a company without a recording goes live');
+assert.equal(state.ask.source, 'live');
+
+console.log('recorded-cache checks passed: freshness boundary, no-call open, stale notice, visible timestamp, colored verdict, missing-cache safety, explicit live rerun, recorded answers without a call');

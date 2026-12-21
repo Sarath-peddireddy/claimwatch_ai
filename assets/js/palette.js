@@ -16,7 +16,7 @@ function buildItems() {
     list.push({
       group: 'Coverage',
       label: `${company.ticker} — ${shortName(company.name)}`,
-      hint: 'Guidance audit',
+      hint: 'Guidance movements',
       iconName: 'corner-down',
       run: () => go({ name: 'compare', ticker: company.ticker }),
     });
@@ -25,9 +25,17 @@ function buildItems() {
   list.push({
     group: 'Actions',
     label: 'Ask the documents',
-    hint: 'Focus the ask panel',
+    hint: 'Focus the ask box ( / )',
     iconName: 'quote',
     run: () => openAsk(),
+  });
+
+  list.push({
+    group: 'Views',
+    label: 'Evals',
+    hint: 'Results from eval/results',
+    iconName: 'chart',
+    run: () => go({ name: 'evals' }),
   });
 
   if (state.ticker) {

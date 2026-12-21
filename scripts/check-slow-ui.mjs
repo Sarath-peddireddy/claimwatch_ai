@@ -86,12 +86,13 @@ try {
   const after = await cdp.evaluate(`(async () => {
     const t0 = performance.now();
     while (performance.now() - t0 < 45000) {
-      if (document.querySelector('.notice b')) break;
+      if (document.querySelector('.notice--live b')) break;
       await new Promise(r => setTimeout(r, 250));
     }
     return {
       waitedMs: Math.round(performance.now() - t0),
-      notice: (document.querySelector('.notice')||{}).textContent?.replace(/\\s+/g,' ').trim() || '',
+      notice: (document.querySelector('.notice--live')||{}).textContent?.replace(/\\s+/g,' ').trim() || '',
+      staleNotice: Boolean(document.querySelector('.notice--stale')),
       findings: document.querySelectorAll('#findings .finding').length,
       runLine: (document.querySelector('.docline .run')||{}).textContent?.trim() || '',
       errorBox: Boolean(document.querySelector('.errorbox')),
