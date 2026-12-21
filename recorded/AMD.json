@@ -2,14 +2,14 @@
   "schema": "claimwatch/recorded-compare@1",
   "ticker": "AMD",
   "stub": false,
-  "capturedAt": "2026-12-17T13:23:43.126Z",
-  "capturedBy": "scripts/record-compares.mjs --from-live https://claimwatchai.vercel.app",
-  "capturedVia": "https://claimwatchai.vercel.app/api/compare",
+  "capturedAt": "2026-12-21T17:22:44.180Z",
+  "capturedBy": "scripts/record-compares.mjs",
+  "capturedVia": "local pipeline",
   "model": "gemini-3.5-flash-lite",
   "thinking": "low",
-  "elapsedMs": 43532,
+  "elapsedMs": 10881,
   "usage": {
-    "total_tokens": 5583,
+    "total_tokens": 5493,
     "total_input_tokens": 5009,
     "input_tokens_by_modality": [
       {
@@ -18,7 +18,7 @@
       }
     ],
     "total_cached_tokens": 0,
-    "total_output_tokens": 574,
+    "total_output_tokens": 484,
     "total_tool_use_tokens": 0,
     "total_thought_tokens": 0,
     "initial_input_tokens": 5009
@@ -28,14 +28,14 @@
     "ticker": "AMD",
     "company": "Advanced Micro Devices, Inc.",
     "period": "Q4 2026",
-    "summary": "AMD's filed documents and earnings call both provide consistent quantitative guidance for Q4 2026 revenue of approximately $17 billion, plus or minus 3%. On the call, management also introduced broader 2027 outlook metrics, including total company revenue growth of over 80%.",
+    "summary": "AMD's filed documents and earnings call both provide consistent quantitative forward guidance for Q4 2026 revenue of approximately $17 billion plus or minus 3%. On the call, management also introduced broader 2027 outlook metrics, projecting company-wide revenue growth of more than 80%.",
     "filedGuidanceFound": true,
     "items": [
       {
-        "metric": "Q4 revenue",
+        "metric": "Q4 2026 revenue",
         "guidanceStated": "Approximately $17 billion, plus or minus 3%",
         "direction": "reaffirmed",
-        "detail": "Both the press release and earnings call set Q4 revenue at approximately $17 billion, plus or minus 3%.",
+        "detail": "Both the earnings press release and the earnings call guide Q4 2026 revenue to approximately $17 billion, plus or minus 3%.",
         "filing": {
           "sentenceId": "amd-press_release#p27s0",
           "docId": "amd-press_release",
@@ -74,35 +74,10 @@
         }
       },
       {
-        "metric": "Q4 non-GAAP gross margin",
-        "guidanceStated": "Approximately 55%",
+        "metric": "2027 total revenue growth",
+        "guidanceStated": "Grow more than 80% in 2027",
         "direction": "only_in_call",
-        "detail": "Management stated on the earnings call that Q4 non-GAAP gross margin is expected to be approximately 55%.",
-        "filing": null,
-        "call": {
-          "sentenceId": "amd-call#p58s0",
-          "docId": "amd-call",
-          "company": "Advanced Micro Devices, Inc.",
-          "ticker": "AMD",
-          "role": "call",
-          "roleLabel": "Earnings call",
-          "form": "Earnings call transcript",
-          "title": "AMD Q3 2026 earnings call transcript (ir.amd.com)",
-          "filingDate": "2026-11-03",
-          "locator": "p. 7",
-          "section": "Earnings call",
-          "page": 7,
-          "paragraphIndex": 58,
-          "quote": "In addition, we expect the fourth quarter non-GAAP gross margin to be approximately 55%, and we expect non- GAAP operating expenses to be approximately $3.75 billion.",
-          "documentUrl": "https://d1io3yog0oux5.cloudfront.net/_a1f509c1e220d5c28f1d2dcf24bab29b/amd/db/841/9247/webcast_transcript/AMD_Q3_2026_Earnings_Call.pdf",
-          "url": "https://d1io3yog0oux5.cloudfront.net/_a1f509c1e220d5c28f1d2dcf24bab29b/amd/db/841/9247/webcast_transcript/AMD_Q3_2026_Earnings_Call.pdf#page=7"
-        }
-      },
-      {
-        "metric": "Full-year 2027 revenue growth",
-        "guidanceStated": "Grow more than 80%",
-        "direction": "only_in_call",
-        "detail": "Management introduced expectations for 2027 revenue to grow by more than 80% on the earnings call.",
+        "detail": "Management introduced an outlook on the call expecting total company revenue to grow more than 80% in 2027.",
         "filing": null,
         "call": {
           "sentenceId": "amd-call#p39s0",
@@ -126,8 +101,8 @@
     ],
     "toneShifts": [
       {
-        "topic": "Data Center demand and AI accelerators",
-        "note": "Management on the call expressed heightened confidence regarding accelerated adoption and scaling of Instinct and Venice products compared to the prepared remarks in the press release.",
+        "topic": "Data Center and AI demand",
+        "note": "Management on the call expressed heightened confidence regarding accelerating adoption and expanding deployment of AI products compared to the general commentary in the filings.",
         "filing": {
           "sentenceId": "amd-press_release#p2s1",
           "docId": "amd-press_release",
@@ -173,28 +148,14 @@
     "thinking": "low",
     "modelsTried": [
       {
-        "model": "gemini-3.8-flash",
-        "outcome": "timeout",
-        "status": 504,
-        "ms": 26404,
-        "message": "The model did not answer within 26 seconds."
-      },
-      {
-        "model": "gemini-3.6-flash",
-        "outcome": "timeout",
-        "status": 504,
-        "ms": 36964,
-        "message": "The model did not answer within 11 seconds."
-      },
-      {
         "model": "gemini-3.5-flash-lite",
         "outcome": "ok",
-        "ms": 43531
+        "ms": 10879
       }
     ],
-    "elapsedMs": 43532,
+    "elapsedMs": 10881,
     "usage": {
-      "total_tokens": 5583,
+      "total_tokens": 5493,
       "total_input_tokens": 5009,
       "input_tokens_by_modality": [
         {
@@ -203,7 +164,7 @@
         }
       ],
       "total_cached_tokens": 0,
-      "total_output_tokens": 574,
+      "total_output_tokens": 484,
       "total_tool_use_tokens": 0,
       "total_thought_tokens": 0,
       "initial_input_tokens": 5009

@@ -2,14 +2,14 @@
   "schema": "claimwatch/recorded-compare@1",
   "ticker": "MSFT",
   "stub": false,
-  "capturedAt": "2026-12-17T13:24:41.887Z",
-  "capturedBy": "scripts/record-compares.mjs --from-live https://claimwatchai.vercel.app",
-  "capturedVia": "https://claimwatchai.vercel.app/api/compare",
+  "capturedAt": "2026-12-21T17:22:56.832Z",
+  "capturedBy": "scripts/record-compares.mjs",
+  "capturedVia": "local pipeline",
   "model": "gemini-3.5-flash-lite",
   "thinking": "low",
-  "elapsedMs": 3193,
+  "elapsedMs": 10998,
   "usage": {
-    "total_tokens": 3449,
+    "total_tokens": 3445,
     "total_input_tokens": 2589,
     "input_tokens_by_modality": [
       {
@@ -18,7 +18,7 @@
       }
     ],
     "total_cached_tokens": 0,
-    "total_output_tokens": 860,
+    "total_output_tokens": 856,
     "total_tool_use_tokens": 0,
     "total_thought_tokens": 0,
     "initial_input_tokens": 2589
@@ -28,14 +28,14 @@
     "ticker": "MSFT",
     "company": "Microsoft Corporation",
     "period": "Q2 fiscal 2027",
-    "summary": "The filed documents do not contain quantitative forward guidance, while the earnings call provides detailed quantitative outlooks for Q2 revenue, segment performance, COGS, and tax rate. Therefore, all quantitative guidance items are classified as only_in_call.",
+    "summary": "The filed documents do not contain quantitative forward guidance, meaning all specific financial metrics and guidance ranges are introduced exclusively on the earnings call. Management provided detailed Q2 outlook ranges for total revenue, COGS, tax rate, and segment performances on the call.",
     "filedGuidanceFound": false,
     "items": [
       {
-        "metric": "Q2 revenue",
+        "metric": "Q2 total revenue",
         "guidanceStated": "$79.5 to $80.6 billion or growth of 14% to 16%",
         "direction": "only_in_call",
-        "detail": "Management introduced Q2 revenue guidance on the call.",
+        "detail": "Management introduced expected Q2 revenue between $79.5 and $80.6 billion on the call.",
         "filing": null,
         "call": {
           "sentenceId": "msft-call#p149s1",
@@ -83,9 +83,9 @@
       },
       {
         "metric": "Q2 effective tax rate",
-        "guidanceStated": "approximately 19%",
+        "guidanceStated": "Approximately 19%",
         "direction": "only_in_call",
-        "detail": "Management introduced Q2 effective tax rate guidance on the call.",
+        "detail": "Management provided a Q2 effective tax rate expectation of approximately 19% on the call.",
         "filing": null,
         "call": {
           "sentenceId": "msft-call#p151s0",
@@ -110,7 +110,7 @@
         "metric": "Q2 Productivity and Business Processes revenue",
         "guidanceStated": "$33.3 to $33.6 billion, or growth of 13% to 14%",
         "direction": "only_in_call",
-        "detail": "Management introduced Q2 segment revenue guidance for Productivity and Business Processes.",
+        "detail": "Segment revenue guidance for Productivity and Business Processes was provided solely on the earnings call.",
         "filing": null,
         "call": {
           "sentenceId": "msft-call#p157s0",
@@ -135,7 +135,7 @@
         "metric": "Q2 Intelligent Cloud revenue",
         "guidanceStated": "$32.25 to $32.55 billion, or growth of 26% to 27%",
         "direction": "only_in_call",
-        "detail": "Management introduced Q2 segment revenue guidance for Intelligent Cloud.",
+        "detail": "Intelligent Cloud revenue guidance was introduced on the call.",
         "filing": null,
         "call": {
           "sentenceId": "msft-call#p163s0",
@@ -160,7 +160,7 @@
         "metric": "Q2 More Personal Computing revenue",
         "guidanceStated": "$13.95 to $14.45 billion",
         "direction": "only_in_call",
-        "detail": "Management introduced Q2 segment revenue guidance for More Personal Computing.",
+        "detail": "More Personal Computing revenue range was provided on the call.",
         "filing": null,
         "call": {
           "sentenceId": "msft-call#p166s0",
@@ -182,39 +182,66 @@
         }
       }
     ],
-    "toneShifts": [],
+    "toneShifts": [
+      {
+        "topic": "AI capacity and demand",
+        "note": "The earnings call struck a highly confident tone regarding capacity constraints and surging AI demand, whereas filed risk factors warned of potential AI unintended consequences and regulatory restrictions.",
+        "filing": {
+          "sentenceId": "msft-filing#p434s2",
+          "docId": "msft-filing",
+          "company": "Microsoft Corporation",
+          "ticker": "MSFT",
+          "role": "filing",
+          "roleLabel": "SEC filing",
+          "form": "10-Q",
+          "title": "Microsoft Corporation 10-Q, filed 2026-10-28",
+          "filingDate": "2026-10-28",
+          "locator": "PART II. OTHER INFORMATION",
+          "section": "PART II. OTHER INFORMATION",
+          "page": null,
+          "paragraphIndex": 434,
+          "quote": "We have experienced, and expect to continue to experience, instances in which the AI solutions we enable or offer produce unintended consequences, are used or customized in unforeseen ways, or operate in a manner inconsistent with our responsible AI policies and practices.",
+          "documentUrl": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm#:~:text=We%20have%20experienced%2C%20and%20expect%20to%20continue%20to%20experience%2C%20instances"
+        },
+        "call": {
+          "sentenceId": "msft-call#p164s2",
+          "docId": "msft-call",
+          "company": "Microsoft Corporation",
+          "ticker": "MSFT",
+          "role": "call",
+          "roleLabel": "Earnings call",
+          "form": "Earnings call transcript",
+          "title": "Microsoft FY26 Q1 earnings call transcript (microsoft.com/investor)",
+          "filingDate": "2026-10-28",
+          "locator": "Earnings call",
+          "section": "Earnings call",
+          "page": null,
+          "paragraphIndex": 164,
+          "quote": "Therefore, we now expect to be capacity constrained through at least the end of our fiscal year.",
+          "documentUrl": "https://www.microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q1",
+          "url": "https://www.microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q1#:~:text=Therefore%2C%20we%20now%20expect%20to%20be%20capacity%20constrained%20through%20at"
+        }
+      }
+    ],
     "droppedItems": 0,
     "notFound": [
       "Full-year revenue guidance",
-      "Full-year operating margin targets"
+      "Full-year operating margin guidance"
     ],
     "rejected": [],
     "model": "gemini-3.5-flash-lite",
     "thinking": "low",
     "modelsTried": [
       {
-        "model": "gemini-3.8-flash",
-        "outcome": "upstream_unavailable",
-        "status": 503,
-        "ms": 281,
-        "message": "Gemini returned 503 on gemini-3.8-flash: gemini-3.8-flash is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
-      },
-      {
-        "model": "gemini-3.6-flash",
-        "outcome": "upstream_unavailable",
-        "status": 503,
-        "ms": 493,
-        "message": "Gemini returned 503 on gemini-3.6-flash: gemini-3.6-flash is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
-      },
-      {
         "model": "gemini-3.5-flash-lite",
         "outcome": "ok",
-        "ms": 3192
+        "ms": 10997
       }
     ],
-    "elapsedMs": 3193,
+    "elapsedMs": 10998,
     "usage": {
-      "total_tokens": 3449,
+      "total_tokens": 3445,
       "total_input_tokens": 2589,
       "input_tokens_by_modality": [
         {
@@ -223,7 +250,7 @@
         }
       ],
       "total_cached_tokens": 0,
-      "total_output_tokens": 860,
+      "total_output_tokens": 856,
       "total_tool_use_tokens": 0,
       "total_thought_tokens": 0,
       "initial_input_tokens": 2589

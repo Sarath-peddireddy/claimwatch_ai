@@ -3,48 +3,36 @@
   "mode": "recorded",
   "modelCalls": 0,
   "note": "Scores of the checked-in recordings, not a fresh run. Each recording is one model answer captured at the time shown.",
-  "scoredAt": "2026-12-21T16:02:20.990Z",
+  "scoredAt": "2026-12-21T17:28:17.761Z",
   "corpusHash": "6f0d79db16e20792",
   "corpusHashLF": "6f0d79db16e20792",
   "corpusHashNote": "corpusHash uses run-eval.js's method (raw bytes of corpus/bundle.js on this checkout); corpusHashLF is the same file with CRLF normalised to LF, which matches the committed blob.",
   "labelsHash": "7c1654d11f8df094",
   "model": "gemini-3.5-flash-lite",
   "capturedAt": {
-    "AMD": "2026-12-17T13:23:43.126Z",
-    "MSFT": "2026-12-17T13:24:41.887Z",
-    "TXN": "2026-12-17T13:27:21.799Z",
-    "AVD": "2026-12-17T13:24:34.995Z",
-    "PUMP": "2026-12-17T13:25:22.886Z"
+    "AMD": "2026-12-21T17:22:44.180Z",
+    "MSFT": "2026-12-21T17:22:56.832Z",
+    "TXN": "2026-12-21T17:27:23.742Z",
+    "AVD": "2026-12-21T17:26:04.741Z",
+    "PUMP": "2026-12-21T17:24:23.008Z"
   },
   "recordings": [
     {
       "company": "AMD",
       "status": "scored",
       "file": "recorded/AMD.json",
-      "fileHash": "13a8d8c5ac42b3e4",
-      "capturedAt": "2026-12-17T13:23:43.126Z",
-      "capturedVia": "https://claimwatchai.vercel.app/api/compare",
+      "fileHash": "6130858f889ff12d",
+      "capturedAt": "2026-12-21T17:22:44.180Z",
+      "capturedVia": "local pipeline",
       "model": "gemini-3.5-flash-lite",
       "thinking": "low",
-      "elapsedMs": 43532,
+      "elapsedMs": 10881,
       "modelsTried": [
-        {
-          "model": "gemini-3.8-flash",
-          "outcome": "timeout",
-          "status": 504,
-          "ms": 26404
-        },
-        {
-          "model": "gemini-3.6-flash",
-          "outcome": "timeout",
-          "status": 504,
-          "ms": 36964
-        },
         {
           "model": "gemini-3.5-flash-lite",
           "outcome": "ok",
           "status": null,
-          "ms": 43531
+          "ms": 10879
         }
       ]
     },
@@ -52,30 +40,18 @@
       "company": "MSFT",
       "status": "scored",
       "file": "recorded/MSFT.json",
-      "fileHash": "af37fbdba18836b6",
-      "capturedAt": "2026-12-17T13:24:41.887Z",
-      "capturedVia": "https://claimwatchai.vercel.app/api/compare",
+      "fileHash": "f7fd620e489fedfc",
+      "capturedAt": "2026-12-21T17:22:56.832Z",
+      "capturedVia": "local pipeline",
       "model": "gemini-3.5-flash-lite",
       "thinking": "low",
-      "elapsedMs": 3193,
+      "elapsedMs": 10998,
       "modelsTried": [
-        {
-          "model": "gemini-3.8-flash",
-          "outcome": "upstream_unavailable",
-          "status": 503,
-          "ms": 281
-        },
-        {
-          "model": "gemini-3.6-flash",
-          "outcome": "upstream_unavailable",
-          "status": 503,
-          "ms": 493
-        },
         {
           "model": "gemini-3.5-flash-lite",
           "outcome": "ok",
           "status": null,
-          "ms": 3192
+          "ms": 10997
         }
       ]
     },
@@ -83,30 +59,18 @@
       "company": "TXN",
       "status": "scored",
       "file": "recorded/TXN.json",
-      "fileHash": "48606a235fd30d06",
-      "capturedAt": "2026-12-17T13:27:21.799Z",
-      "capturedVia": "https://claimwatchai.vercel.app/api/compare",
+      "fileHash": "4b053669fcbb8810",
+      "capturedAt": "2026-12-21T17:27:23.742Z",
+      "capturedVia": "local pipeline",
       "model": "gemini-3.5-flash-lite",
       "thinking": "low",
-      "elapsedMs": 37983,
+      "elapsedMs": 18325,
       "modelsTried": [
-        {
-          "model": "gemini-3.8-flash",
-          "outcome": "upstream_unavailable",
-          "status": 503,
-          "ms": 1553
-        },
-        {
-          "model": "gemini-3.6-flash",
-          "outcome": "timeout",
-          "status": 504,
-          "ms": 27021
-        },
         {
           "model": "gemini-3.5-flash-lite",
           "outcome": "ok",
           "status": null,
-          "ms": 37982
+          "ms": 18318
         }
       ]
     },
@@ -114,30 +78,18 @@
       "company": "AVD",
       "status": "scored",
       "file": "recorded/AVD.json",
-      "fileHash": "03729d7b263dd9d5",
-      "capturedAt": "2026-12-17T13:24:34.995Z",
-      "capturedVia": "https://claimwatchai.vercel.app/api/compare",
+      "fileHash": "cdc5c53d83654abc",
+      "capturedAt": "2026-12-21T17:26:04.741Z",
+      "capturedVia": "local pipeline",
       "model": "gemini-3.5-flash-lite",
       "thinking": "low",
-      "elapsedMs": 41119,
+      "elapsedMs": 5165,
       "modelsTried": [
-        {
-          "model": "gemini-3.8-flash",
-          "outcome": "timeout",
-          "status": 504,
-          "ms": 26401
-        },
-        {
-          "model": "gemini-3.6-flash",
-          "outcome": "timeout",
-          "status": 504,
-          "ms": 36961
-        },
         {
           "model": "gemini-3.5-flash-lite",
           "outcome": "ok",
           "status": null,
-          "ms": 41115
+          "ms": 5161
         }
       ]
     },
@@ -145,30 +97,18 @@
       "company": "PUMP",
       "status": "scored",
       "file": "recorded/PUMP.json",
-      "fileHash": "d5c4b990216b23f5",
-      "capturedAt": "2026-12-17T13:25:22.886Z",
-      "capturedVia": "https://claimwatchai.vercel.app/api/compare",
+      "fileHash": "ec521cbdccb53760",
+      "capturedAt": "2026-12-21T17:24:23.008Z",
+      "capturedVia": "local pipeline",
       "model": "gemini-3.5-flash-lite",
       "thinking": "low",
-      "elapsedMs": 36184,
+      "elapsedMs": 6356,
       "modelsTried": [
-        {
-          "model": "gemini-3.8-flash",
-          "outcome": "upstream_unavailable",
-          "status": 503,
-          "ms": 341
-        },
-        {
-          "model": "gemini-3.6-flash",
-          "outcome": "timeout",
-          "status": 504,
-          "ms": 26537
-        },
         {
           "model": "gemini-3.5-flash-lite",
           "outcome": "ok",
           "status": null,
-          "ms": 36182
+          "ms": 6350
         }
       ]
     }
@@ -754,93 +694,93 @@
       "gtItemsRun": 43,
       "companies": 5,
       "companiesRun": 5,
-      "predicted": 22,
-      "matched": 22,
-      "correct": 19,
+      "predicted": 20,
+      "matched": 20,
+      "correct": 20,
       "pendingItems": 0,
       "precision": {
-        "k": 22,
-        "n": 22,
+        "k": 20,
+        "n": 20,
         "pct": 100,
-        "low": 85.1,
+        "low": 83.9,
         "high": 100
       },
       "recall": {
-        "k": 22,
+        "k": 20,
         "n": 43,
-        "pct": 51.2,
-        "low": 36.8,
-        "high": 65.4
+        "pct": 46.5,
+        "low": 32.5,
+        "high": 61.1
       },
       "directionAccuracy": {
-        "k": 19,
-        "n": 22,
-        "pct": 86.4,
-        "low": 66.7,
-        "high": 95.3
+        "k": 20,
+        "n": 20,
+        "pct": 100,
+        "low": 83.9,
+        "high": 100
       },
       "evidenceSideAccuracy": {
-        "k": 21,
-        "n": 22,
-        "pct": 95.5,
-        "low": 78.2,
-        "high": 99.2
+        "k": 20,
+        "n": 20,
+        "pct": 100,
+        "low": 83.9,
+        "high": 100
       },
       "strictPrecision": {
-        "k": 19,
-        "n": 22,
-        "pct": 86.4,
-        "low": 66.7,
-        "high": 95.3
+        "k": 20,
+        "n": 20,
+        "pct": 100,
+        "low": 83.9,
+        "high": 100
       },
       "strictRecall": {
-        "k": 19,
+        "k": 20,
         "n": 43,
-        "pct": 44.2,
-        "low": 30.4,
-        "high": 58.9
+        "pct": 46.5,
+        "low": 32.5,
+        "high": 61.1
       },
-      "matchF1": 67.7,
-      "strictF1": 58.5
+      "matchF1": 63.5,
+      "strictF1": 63.5
     },
     "perCompany": [
       {
         "company": "AMD",
         "status": "done",
         "gt": 10,
-        "predicted": 3,
-        "matched": 3,
+        "predicted": 2,
+        "matched": 2,
         "correct": 2,
         "directionCorrect": 2,
         "sidesCorrect": 2,
         "rejectedIds": 0,
         "precision": {
-          "k": 3,
-          "n": 3,
+          "k": 2,
+          "n": 2,
           "pct": 100,
-          "low": 43.8,
+          "low": 34.2,
           "high": 100
         },
         "recall": {
-          "k": 3,
+          "k": 2,
           "n": 10,
-          "pct": 30,
-          "low": 10.8,
-          "high": 60.3
+          "pct": 20,
+          "low": 5.7,
+          "high": 51
         },
         "directionAccuracy": {
           "k": 2,
-          "n": 3,
-          "pct": 66.7,
-          "low": 20.8,
-          "high": 93.9
+          "n": 2,
+          "pct": 100,
+          "low": 34.2,
+          "high": 100
         },
         "strictPrecision": {
           "k": 2,
-          "n": 3,
-          "pct": 66.7,
-          "low": 20.8,
-          "high": 93.9
+          "n": 2,
+          "pct": 100,
+          "low": 34.2,
+          "high": 100
         },
         "strictRecall": {
           "k": 2,
@@ -850,6 +790,7 @@
           "high": 51
         },
         "missed": [
+          "amd-q4-gross-margin",
           "amd-q4-opex",
           "amd-q4-tax-rate",
           "amd-q4-sequential",
@@ -861,12 +802,22 @@
         "spurious": [],
         "evidenceSideAccuracy": {
           "k": 2,
-          "n": 3,
-          "pct": 66.7,
-          "low": 20.8,
-          "high": 93.9
+          "n": 2,
+          "pct": 100,
+          "low": 34.2,
+          "high": 100
         },
         "missedDetail": [
+          {
+            "id": "amd-q4-gross-margin",
+            "metric": "Q4 2026 non-GAAP gross margin",
+            "direction": "reaffirmed",
+            "sides": {
+              "filing": true,
+              "call": true
+            },
+            "current": "approximately 55%"
+          },
           {
             "id": "amd-q4-opex",
             "metric": "Q4 2026 non-GAAP operating expenses",
@@ -939,16 +890,7 @@
           }
         ],
         "falsePositiveDetail": [],
-        "wrongOnMatched": [
-          {
-            "gt": "amd-q4-gross-margin",
-            "gtDirection": "reaffirmed",
-            "predMetric": "Q4 non-GAAP gross margin",
-            "predDirection": "only_in_call",
-            "directionCorrect": false,
-            "sidesCorrect": false
-          }
-        ]
+        "wrongOnMatched": []
       },
       {
         "company": "MSFT",
@@ -1244,59 +1186,60 @@
         "company": "PUMP",
         "status": "done",
         "gt": 9,
-        "predicted": 5,
-        "matched": 5,
-        "correct": 3,
-        "directionCorrect": 3,
-        "sidesCorrect": 5,
+        "predicted": 4,
+        "matched": 4,
+        "correct": 4,
+        "directionCorrect": 4,
+        "sidesCorrect": 4,
         "rejectedIds": 0,
         "precision": {
-          "k": 5,
-          "n": 5,
+          "k": 4,
+          "n": 4,
           "pct": 100,
-          "low": 56.6,
+          "low": 51,
           "high": 100
         },
         "recall": {
-          "k": 5,
+          "k": 4,
           "n": 9,
-          "pct": 55.6,
-          "low": 26.7,
-          "high": 81.1
+          "pct": 44.4,
+          "low": 18.9,
+          "high": 73.3
         },
         "directionAccuracy": {
-          "k": 3,
-          "n": 5,
-          "pct": 60,
-          "low": 23.1,
-          "high": 88.2
+          "k": 4,
+          "n": 4,
+          "pct": 100,
+          "low": 51,
+          "high": 100
         },
         "strictPrecision": {
-          "k": 3,
-          "n": 5,
-          "pct": 60,
-          "low": 23.1,
-          "high": 88.2
+          "k": 4,
+          "n": 4,
+          "pct": 100,
+          "low": 51,
+          "high": 100
         },
         "strictRecall": {
-          "k": 3,
+          "k": 4,
           "n": 9,
-          "pct": 33.3,
-          "low": 12.1,
-          "high": 64.6
+          "pct": 44.4,
+          "low": 18.9,
+          "high": 73.3
         },
         "missed": [
           "pump-completions-capex",
           "pump-megawatts",
           "pump-2027-capex",
+          "pump-frac-fleets",
           "pump-2027-weighting"
         ],
         "spurious": [],
         "evidenceSideAccuracy": {
-          "k": 5,
-          "n": 5,
+          "k": 4,
+          "n": 4,
           "pct": 100,
-          "low": 56.6,
+          "low": 51,
           "high": 100
         },
         "missedDetail": [
@@ -1331,6 +1274,16 @@
             "current": "expected to increase from 2026 levels"
           },
           {
+            "id": "pump-frac-fleets",
+            "metric": "Active frac fleets",
+            "direction": "introduced",
+            "sides": {
+              "filing": true,
+              "call": true
+            },
+            "current": "approximately 13 active fleets maintained through the fourth quarter"
+          },
+          {
             "id": "pump-2027-weighting",
             "metric": "Timing of 2027 earnings",
             "direction": "introduced",
@@ -1342,24 +1295,7 @@
           }
         ],
         "falsePositiveDetail": [],
-        "wrongOnMatched": [
-          {
-            "gt": "pump-propwr-capex",
-            "gtDirection": "narrowed",
-            "predMetric": "PROPWR capital expenditures for 2026",
-            "predDirection": "reaffirmed",
-            "directionCorrect": false,
-            "sidesCorrect": true
-          },
-          {
-            "gt": "pump-frac-fleets",
-            "gtDirection": "introduced",
-            "predMetric": "active frac fleets",
-            "predDirection": "reaffirmed",
-            "directionCorrect": false,
-            "sidesCorrect": true
-          }
-        ]
+        "wrongOnMatched": []
       }
     ],
     "items": [
@@ -1369,21 +1305,10 @@
         "metric": "Q4 2026 revenue",
         "gtDirection": "reaffirmed",
         "predDirection": "reaffirmed",
-        "predMetric": "Q4 revenue",
+        "predMetric": "Q4 2026 revenue",
         "directionCorrect": true,
         "sidesCorrect": true,
         "correct": true
-      },
-      {
-        "company": "AMD",
-        "gt": "amd-q4-gross-margin",
-        "metric": "Q4 2026 non-GAAP gross margin",
-        "gtDirection": "reaffirmed",
-        "predDirection": "only_in_call",
-        "predMetric": "Q4 non-GAAP gross margin",
-        "directionCorrect": false,
-        "sidesCorrect": false,
-        "correct": false
       },
       {
         "company": "AMD",
@@ -1391,7 +1316,7 @@
         "metric": "2027 total revenue growth",
         "gtDirection": "introduced",
         "predDirection": "only_in_call",
-        "predMetric": "Full-year 2027 revenue growth",
+        "predMetric": "2027 total revenue growth",
         "directionCorrect": true,
         "sidesCorrect": true,
         "correct": true
@@ -1402,7 +1327,7 @@
         "metric": "Q2 FY27 total revenue",
         "gtDirection": "introduced",
         "predDirection": "only_in_call",
-        "predMetric": "Q2 revenue",
+        "predMetric": "Q2 total revenue",
         "directionCorrect": true,
         "sidesCorrect": true,
         "correct": true
@@ -1468,7 +1393,7 @@
         "metric": "Q4 2026 revenue",
         "gtDirection": "reaffirmed",
         "predDirection": "reaffirmed",
-        "predMetric": "Q4 revenue",
+        "predMetric": "Q4 2026 revenue",
         "directionCorrect": true,
         "sidesCorrect": true,
         "correct": true
@@ -1479,7 +1404,7 @@
         "metric": "Q4 2026 earnings per share",
         "gtDirection": "reaffirmed",
         "predDirection": "reaffirmed",
-        "predMetric": "Q4 earnings per share",
+        "predMetric": "Q4 2026 earnings per share",
         "directionCorrect": true,
         "sidesCorrect": true,
         "correct": true
@@ -1490,7 +1415,7 @@
         "metric": "Q4 2026 effective tax rate",
         "gtDirection": "introduced",
         "predDirection": "only_in_call",
-        "predMetric": "Q4 effective tax rate",
+        "predMetric": "Q4 2026 effective tax rate",
         "directionCorrect": true,
         "sidesCorrect": true,
         "correct": true
@@ -1512,7 +1437,7 @@
         "metric": "FY2026 revenue",
         "gtDirection": "lowered",
         "predDirection": "lowered",
-        "predMetric": "Full-year revenue",
+        "predMetric": "full-year revenue",
         "directionCorrect": true,
         "sidesCorrect": true,
         "correct": true
@@ -1523,7 +1448,7 @@
         "metric": "FY2026 adjusted EBITDA",
         "gtDirection": "lowered",
         "predDirection": "lowered",
-        "predMetric": "Full-year adjusted EBITDA",
+        "predMetric": "full-year adjusted EBITDA",
         "directionCorrect": true,
         "sidesCorrect": true,
         "correct": true
@@ -1534,7 +1459,7 @@
         "metric": "Q4 2026 net sales",
         "gtDirection": "introduced",
         "predDirection": "only_in_call",
-        "predMetric": "Q4 revenue",
+        "predMetric": "Q4 net sales",
         "directionCorrect": true,
         "sidesCorrect": true,
         "correct": true
@@ -1566,11 +1491,11 @@
         "gt": "pump-propwr-capex",
         "metric": "FY2026 PROPWR capital expenditures",
         "gtDirection": "narrowed",
-        "predDirection": "reaffirmed",
-        "predMetric": "PROPWR capital expenditures for 2026",
-        "directionCorrect": false,
+        "predDirection": "narrowed",
+        "predMetric": "PROPWR 2026 capital expenditures",
+        "directionCorrect": true,
         "sidesCorrect": true,
-        "correct": false
+        "correct": true
       },
       {
         "company": "PUMP",
@@ -1593,17 +1518,6 @@
         "directionCorrect": true,
         "sidesCorrect": true,
         "correct": true
-      },
-      {
-        "company": "PUMP",
-        "gt": "pump-frac-fleets",
-        "metric": "Active frac fleets",
-        "gtDirection": "introduced",
-        "predDirection": "reaffirmed",
-        "predMetric": "active frac fleets",
-        "directionCorrect": false,
-        "sidesCorrect": true,
-        "correct": false
       }
     ]
   }

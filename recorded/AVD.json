@@ -2,14 +2,14 @@
   "schema": "claimwatch/recorded-compare@1",
   "ticker": "AVD",
   "stub": false,
-  "capturedAt": "2026-12-17T13:24:34.995Z",
-  "capturedBy": "scripts/record-compares.mjs --from-live https://claimwatchai.vercel.app",
-  "capturedVia": "https://claimwatchai.vercel.app/api/compare",
+  "capturedAt": "2026-12-21T17:26:04.741Z",
+  "capturedBy": "scripts/record-compares.mjs",
+  "capturedVia": "local pipeline",
   "model": "gemini-3.5-flash-lite",
   "thinking": "low",
-  "elapsedMs": 41119,
+  "elapsedMs": 5165,
   "usage": {
-    "total_tokens": 4948,
+    "total_tokens": 4928,
     "total_input_tokens": 4238,
     "input_tokens_by_modality": [
       {
@@ -18,7 +18,7 @@
       }
     ],
     "total_cached_tokens": 0,
-    "total_output_tokens": 710,
+    "total_output_tokens": 690,
     "total_tool_use_tokens": 0,
     "total_thought_tokens": 0,
     "initial_input_tokens": 4238
@@ -28,14 +28,14 @@
     "ticker": "AVD",
     "company": "American Vanguard Corporation",
     "period": "Q3 2026",
-    "summary": "Management lowered its full-year guidance in both the press release and the earnings call due to a challenging macro environment and weak third-quarter results. Specifically, full-year revenue and adjusted EBITDA expectations were reduced compared to prior forecasts, while fourth-quarter specific projections were provided on the call.",
+    "summary": "Management revised its full-year outlook downwards in both the press release and the earnings call due to difficult market conditions and headwinds outside the U.S. Full-year revenue guidance was reduced to a range of $500 million to $530 million, and adjusted EBITDA guidance was lowered to $36 million to $40 million.",
     "filedGuidanceFound": true,
     "items": [
       {
-        "metric": "Full-year revenue",
+        "metric": "full-year revenue",
         "guidanceStated": "$500 million to $530 million",
         "direction": "lowered",
-        "detail": "Revenue guidance was reduced to a range of $500 million to $530 million from the prior expectation of $530 million to $550 million.",
+        "detail": "Full-year revenue guidance was revised down to a range of $500 million to $530 million from the prior range.",
         "filing": {
           "sentenceId": "avd-press_release#p3s0",
           "docId": "avd-press_release",
@@ -74,10 +74,10 @@
         }
       },
       {
-        "metric": "Full-year adjusted EBITDA",
+        "metric": "full-year adjusted EBITDA",
         "guidanceStated": "$36 million to $40 million",
         "direction": "lowered",
-        "detail": "Adjusted EBITDA guidance was reduced to $36 million to $40 million from the previous range of $44 million to $48 million.",
+        "detail": "Adjusted EBITDA guidance was reduced to $36 million to $40 million, down from the prior forecast.",
         "filing": {
           "sentenceId": "avd-press_release#p3s0",
           "docId": "avd-press_release",
@@ -116,10 +116,10 @@
         }
       },
       {
-        "metric": "Q4 revenue",
+        "metric": "Q4 net sales",
         "guidanceStated": "approximately $166 million",
         "direction": "only_in_call",
-        "detail": "Management provided specific Q4 top-line guidance of roughly $166 million on the earnings call.",
+        "detail": "Management provided specific Q4 net sales projections of approximately $166 million on the call.",
         "filing": null,
         "call": {
           "sentenceId": "avd-call#p41s1",
@@ -144,7 +144,7 @@
         "metric": "Q4 adjusted EBITDA",
         "guidanceStated": "$21 million",
         "direction": "only_in_call",
-        "detail": "Management provided specific Q4 adjusted EBITDA guidance of $21 million on the earnings call.",
+        "detail": "Management projected Q4 adjusted EBITDA of $21 million on the earnings call.",
         "filing": null,
         "call": {
           "sentenceId": "avd-call#p41s1",
@@ -168,8 +168,8 @@
     ],
     "toneShifts": [
       {
-        "topic": "Market conditions and macro challenges",
-        "note": "Both filed documents and the call acknowledge difficult external factors such as weather impacts and rising diesel costs, but the call provides more granular details regarding the operational steps being taken to offset these pressures.",
+        "topic": "Market conditions and international headwinds",
+        "note": "Management adopted a cautious tone regarding difficult market conditions, particularly outside the U.S. impacted by El Nino and surging diesel prices.",
         "filing": {
           "sentenceId": "avd-press_release#p3s0",
           "docId": "avd-press_release",
@@ -189,7 +189,7 @@
           "url": "https://www.sec.gov/Archives/edgar/data/5981/000119312526455384/d166645dex991.htm#:~:text=Revise%20Full-Year%20Outlook%3B%20Adjusted%20EBITDA%20%2436%20million%20to%20%2440%20million"
         },
         "call": {
-          "sentenceId": "avd-call#p39s1",
+          "sentenceId": "avd-call#p10s1",
           "docId": "avd-call",
           "company": "American Vanguard Corporation",
           "ticker": "AVD",
@@ -201,44 +201,30 @@
           "locator": "Earnings call",
           "section": "Earnings call",
           "page": null,
-          "paragraphIndex": 39,
-          "quote": "Because of the more challenging environment in the U.S. and international markets, and the weaker-than-expected results we saw in the third quarter, we are lowering our guidance for revenue and adjusted EBITDA for the full year.",
+          "paragraphIndex": 10,
+          "quote": "More specifically, in the U.S., higher transportation costs in the form of surging diesel prices, climbing over 40% in the third quarter alone and up over 80% year-to-date in 2026, are having a negative impact not only on customer behavior, but also on our gross margins as the industry struggles to catch up with and move our pricing up to capture this incrementally rapid rising cost.",
           "documentUrl": "https://www.sec.gov/Archives/edgar/data/5981/000119312526455384/d166645dex992.htm",
-          "url": "https://www.sec.gov/Archives/edgar/data/5981/000119312526455384/d166645dex992.htm#:~:text=Because%20of%20the%20more%20challenging%20environment%20in%20the%20U.S.%20and"
+          "url": "https://www.sec.gov/Archives/edgar/data/5981/000119312526455384/d166645dex992.htm#:~:text=More%20specifically%2C%20in%20the%20U.S.%2C%20higher%20transportation%20costs%20in%20the"
         }
       }
     ],
     "droppedItems": 0,
     "notFound": [
-      "Full-year EPS guidance"
+      "full-year EPS guidance"
     ],
     "rejected": [],
     "model": "gemini-3.5-flash-lite",
     "thinking": "low",
     "modelsTried": [
       {
-        "model": "gemini-3.8-flash",
-        "outcome": "timeout",
-        "status": 504,
-        "ms": 26401,
-        "message": "The model did not answer within 26 seconds."
-      },
-      {
-        "model": "gemini-3.6-flash",
-        "outcome": "timeout",
-        "status": 504,
-        "ms": 36961,
-        "message": "The model did not answer within 11 seconds."
-      },
-      {
         "model": "gemini-3.5-flash-lite",
         "outcome": "ok",
-        "ms": 41115
+        "ms": 5161
       }
     ],
-    "elapsedMs": 41119,
+    "elapsedMs": 5165,
     "usage": {
-      "total_tokens": 4948,
+      "total_tokens": 4928,
       "total_input_tokens": 4238,
       "input_tokens_by_modality": [
         {
@@ -247,7 +233,7 @@
         }
       ],
       "total_cached_tokens": 0,
-      "total_output_tokens": 710,
+      "total_output_tokens": 690,
       "total_tool_use_tokens": 0,
       "total_thought_tokens": 0,
       "initial_input_tokens": 4238
