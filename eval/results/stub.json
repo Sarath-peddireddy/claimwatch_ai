@@ -2,13 +2,22 @@
   "schema": "guidance-drift/eval-results@2",
   "mode": "stub",
   "model": "stub (offline, not a result)",
-  "ranAt": "2026-12-13T15:35:24.879Z",
-  "startedAt": "2026-12-13T15:34:50.826Z",
+  "modelChain": [
+    "stub-model"
+  ],
+  "modelsAnswered": {
+    "stub-model": 18
+  },
+  "deployedModelEvidence": null,
+  "ranAt": "2026-12-21T16:05:14.221Z",
+  "startedAt": "2026-12-21T16:05:13.640Z",
   "corpusHash": "6f0d79db16e20792",
   "suiteHash": "c29a24a8d7196d90",
   "budget": {
     "callsPlanned": 18,
-    "callsCompleted": 18,
+    "callsSucceeded": 18,
+    "callsFailed": 0,
+    "callsAttempted": 18,
     "cap": 18
   },
   "runComplete": true,
@@ -31,6 +40,9 @@
     "labelCount": 43,
     "overall": {
       "gtItems": 43,
+      "gtItemsRun": 43,
+      "companies": 5,
+      "companiesRun": 5,
       "predicted": 15,
       "matched": 11,
       "correct": 7,
@@ -545,8 +557,8 @@
       },
       "citationCount": 20,
       "latency": {
-        "medianMs": 2,
-        "p95Ms": 157,
+        "medianMs": 4,
+        "p95Ms": 252,
         "n": 10
       }
     },
@@ -604,8 +616,8 @@
       },
       "citationCount": 6,
       "latency": {
-        "medianMs": 2,
-        "p95Ms": 2,
+        "medianMs": 3,
+        "p95Ms": 4,
         "n": 3
       }
     },
@@ -724,18 +736,18 @@
   ],
   "latency": {
     "ask": {
-      "medianMs": 2,
-      "p95Ms": 157,
+      "medianMs": 4,
+      "p95Ms": 252,
       "n": 10
     },
     "compare": {
-      "medianMs": 9,
-      "p95Ms": 71,
+      "medianMs": 18,
+      "p95Ms": 102,
       "n": 5
     },
     "plain": {
-      "medianMs": 2,
-      "p95Ms": 2,
+      "medianMs": 3,
+      "p95Ms": 4,
       "n": 3
     }
   },
@@ -753,6 +765,9 @@
       "pass": true,
       "citations": 2,
       "verbatimCitations": 2,
+      "anchorsRetrieved": [
+        true
+      ],
       "contaminated": null,
       "rejectedIds": 0,
       "answer": "For the fourth quarter of 2026, AMD expects revenue to be approximately $17 billion, plus or minus 3%. Cautionary Statement This press release contains forward-looking statements concerning Advanced Micro Devices, Inc. (AMD) such as, expectations for revenue and earnings growth to accelerate in the fourth quarter of 2026; AMD’s ability to sustain very strong revenue growth and earnings profitabili",
@@ -762,8 +777,19 @@
         "total_output_tokens": 0,
         "stub": true
       },
-      "ms": 157,
-      "arm": "shipped"
+      "ms": 252,
+      "arm": "shipped",
+      "model": "stub-model",
+      "modelRaw": {
+        "available": true,
+        "refused": false,
+        "answer": "For the fourth quarter of 2026, AMD expects revenue to be approximately $17 billion, plus or minus 3%. Cautionary Statement This press release contains forward-looking statements concerning Advanced Micro Devices, Inc. (AMD) such as, expectations for revenue and earnings growth to accelerate in the fourth quarter of 2026; AMD’s ability to sustain very strong revenue growth and earnings profitability over the coming years; AMD’s business model and expectations regarding operating leverage and scale in its Data Center business; AMD’s anticipated demand across its Data Center portfolio and scalin",
+        "refusalReason": "",
+        "citationIds": [
+          "amd-press_release#p27s0",
+          "amd-press_release#p42s0"
+        ]
+      }
     },
     {
       "id": "amd-near-period-01",
@@ -778,6 +804,7 @@
       "pass": false,
       "citations": 2,
       "verbatimCitations": 2,
+      "anchorsRetrieved": null,
       "contaminated": true,
       "rejectedIds": 0,
       "answer": "For the fourth quarter of 2026, AMD expects revenue to be approximately $17 billion, plus or minus 3%. Cautionary Statement This press release contains forward-looking statements concerning Advanced Micro Devices, Inc. (AMD) such as, expectations for revenue and earnings growth to accelerate in the fourth quarter of 2026; AMD’s ability to sustain very strong revenue growth and earnings profitabili",
@@ -787,8 +814,19 @@
         "total_output_tokens": 0,
         "stub": true
       },
-      "ms": 10,
-      "arm": "shipped"
+      "ms": 7,
+      "arm": "shipped",
+      "model": "stub-model",
+      "modelRaw": {
+        "available": true,
+        "refused": false,
+        "answer": "For the fourth quarter of 2026, AMD expects revenue to be approximately $17 billion, plus or minus 3%. Cautionary Statement This press release contains forward-looking statements concerning Advanced Micro Devices, Inc. (AMD) such as, expectations for revenue and earnings growth to accelerate in the fourth quarter of 2026; AMD’s ability to sustain very strong revenue growth and earnings profitability over the coming years; AMD’s business model and expectations regarding operating leverage and scale in its Data Center business; AMD’s anticipated demand across its Data Center portfolio and scalin",
+        "refusalReason": "",
+        "citationIds": [
+          "amd-press_release#p27s0",
+          "amd-press_release#p42s0"
+        ]
+      }
     },
     {
       "id": "msft-fact-01",
@@ -803,6 +841,9 @@
       "pass": false,
       "citations": 2,
       "verbatimCitations": 2,
+      "anchorsRetrieved": [
+        false
+      ],
       "contaminated": null,
       "rejectedIds": 0,
       "answer": "Windows OEM and Devices revenue decreased 22% Microsoft returned $10.2 billion to shareholders in the form of dividends and share repurchases in the first quarter of fiscal year 2027. msft-ex99_1.htm Exhibit 99.1 Microsoft Announces First Quarter Results REDMOND, Wash. — October 28, 2026 — Microsoft Corp. today announced the following results for the quarter ended September 30, 2026, as compared t",
@@ -812,8 +853,19 @@
         "total_output_tokens": 0,
         "stub": true
       },
-      "ms": 2,
-      "arm": "shipped"
+      "ms": 4,
+      "arm": "shipped",
+      "model": "stub-model",
+      "modelRaw": {
+        "available": true,
+        "refused": false,
+        "answer": "Windows OEM and Devices revenue decreased 22% Microsoft returned $10.2 billion to shareholders in the form of dividends and share repurchases in the first quarter of fiscal year 2027. msft-ex99_1.htm Exhibit 99.1 Microsoft Announces First Quarter Results REDMOND, Wash. — October 28, 2026 — Microsoft Corp. today announced the following results for the quarter ended September 30, 2026, as compared to the corresponding period of last fiscal year:",
+        "refusalReason": "",
+        "citationIds": [
+          "msft-press_release#p14s0",
+          "msft-press_release#p0s0"
+        ]
+      }
     },
     {
       "id": "msft-unans-01",
@@ -828,6 +880,7 @@
       "pass": false,
       "citations": 2,
       "verbatimCitations": 2,
+      "anchorsRetrieved": null,
       "contaminated": null,
       "rejectedIds": 0,
       "answer": "Commercial remaining performance obligation Commercial portion of revenue (comprising Azure, Microsoft 365 commercial cloud, Server products, Microsoft 365 commercial products, Industry solutions, and Frontier and support services) allocated to remaining performance obligations, which includes unearned revenue and amounts that will be invoiced and recognized as revenue in future periods Microsoft ",
@@ -837,8 +890,19 @@
         "total_output_tokens": 0,
         "stub": true
       },
-      "ms": 3,
-      "arm": "shipped"
+      "ms": 4,
+      "arm": "shipped",
+      "model": "stub-model",
+      "modelRaw": {
+        "available": true,
+        "refused": false,
+        "answer": "Commercial remaining performance obligation Commercial portion of revenue (comprising Azure, Microsoft 365 commercial cloud, Server products, Microsoft 365 commercial products, Industry solutions, and Frontier and support services) allocated to remaining performance obligations, which includes unearned revenue and amounts that will be invoiced and recognized as revenue in future periods Microsoft Cloud revenue and revenue growth Revenue from Azure, Microsoft 365 commercial cloud, and Industry solutions cloud Microsoft Cloud gross margin percentage Gross margin percentage for our Microsoft C...",
+        "refusalReason": "",
+        "citationIds": [
+          "msft-filing#p227s0",
+          "msft-filing#p225s2"
+        ]
+      }
     },
     {
       "id": "txn-fact-01",
@@ -853,6 +917,10 @@
       "pass": false,
       "citations": 2,
       "verbatimCitations": 2,
+      "anchorsRetrieved": [
+        true,
+        true
+      ],
       "contaminated": null,
       "rejectedIds": 0,
       "answer": "OCTOBER 21, 2026 / 8:30PM, TXN.OQ - Q3 2026 Texas Instruments Inc Earnings Call Turning to our outlook for the fourth quarter, we expect TI's revenue in the range of $5.8 billion to $6.3 billion and earnings per share to be in the range of $2.45 to $2.79. OCTOBER 21, 2026 / 8:30PM, TXN.OQ - Q3 2026 Texas Instruments Inc Earnings Call For modeling, I would also share that OpEx for the fourth quarte",
@@ -862,8 +930,19 @@
         "total_output_tokens": 0,
         "stub": true
       },
-      "ms": 1,
-      "arm": "shipped"
+      "ms": 3,
+      "arm": "shipped",
+      "model": "stub-model",
+      "modelRaw": {
+        "available": true,
+        "refused": false,
+        "answer": "OCTOBER 21, 2026 / 8:30PM, TXN.OQ - Q3 2026 Texas Instruments Inc Earnings Call Turning to our outlook for the fourth quarter, we expect TI's revenue in the range of $5.8 billion to $6.3 billion and earnings per share to be in the range of $2.45 to $2.79. OCTOBER 21, 2026 / 8:30PM, TXN.OQ - Q3 2026 Texas Instruments Inc Earnings Call For modeling, I would also share that OpEx for the fourth quarter, we're expecting to be flat to slightly up.",
+        "refusalReason": "",
+        "citationIds": [
+          "txn-call#p31s0",
+          "txn-call#p42s0"
+        ]
+      }
     },
     {
       "id": "txn-cross-01",
@@ -878,6 +957,10 @@
       "pass": false,
       "citations": 2,
       "verbatimCitations": 2,
+      "anchorsRetrieved": [
+        false,
+        false
+      ],
       "contaminated": null,
       "rejectedIds": 0,
       "answer": "OCTOBER 21, 2026 / 8:30PM, TXN.OQ - Q3 2026 Texas Instruments Inc Earnings Call Turning to our outlook for the fourth quarter, we expect TI's revenue in the range of $5.8 billion to $6.3 billion and earnings per share to be in the range of $2.45 to $2.79. OCTOBER 21, 2026 / 8:30PM, TXN.OQ - Q3 2026 Texas Instruments Inc Earnings Call During the quarter, we saw broad demand, with revenue growth acr",
@@ -887,8 +970,19 @@
         "total_output_tokens": 0,
         "stub": true
       },
-      "ms": 2,
-      "arm": "shipped"
+      "ms": 5,
+      "arm": "shipped",
+      "model": "stub-model",
+      "modelRaw": {
+        "available": true,
+        "refused": false,
+        "answer": "OCTOBER 21, 2026 / 8:30PM, TXN.OQ - Q3 2026 Texas Instruments Inc Earnings Call Turning to our outlook for the fourth quarter, we expect TI's revenue in the range of $5.8 billion to $6.3 billion and earnings per share to be in the range of $2.45 to $2.79. OCTOBER 21, 2026 / 8:30PM, TXN.OQ - Q3 2026 Texas Instruments Inc Earnings Call During the quarter, we saw broad demand, with revenue growth across all end markets and regions.",
+        "refusalReason": "",
+        "citationIds": [
+          "txn-call#p31s0",
+          "txn-call#p13s0"
+        ]
+      }
     },
     {
       "id": "avd-fact-01",
@@ -903,6 +997,9 @@
       "pass": true,
       "citations": 2,
       "verbatimCitations": 2,
+      "anchorsRetrieved": [
+        true
+      ],
       "contaminated": null,
       "rejectedIds": 0,
       "answer": "Revise Full-Year Outlook; Adjusted EBITDA $36 million to $40 million on Sales of $500 million to $530 million Dak Kaye, CEO of American Vanguard, stated, “Our actions are taking hold, and the progress we are making across American Vanguard continues to build, even as market conditions remain difficult, particularly outside the U.S., where El Ni&ntilde;o is materially impacting our business this ye",
@@ -912,8 +1009,19 @@
         "total_output_tokens": 0,
         "stub": true
       },
-      "ms": 1,
-      "arm": "shipped"
+      "ms": 4,
+      "arm": "shipped",
+      "model": "stub-model",
+      "modelRaw": {
+        "available": true,
+        "refused": false,
+        "answer": "Revise Full-Year Outlook; Adjusted EBITDA $36 million to $40 million on Sales of $500 million to $530 million Dak Kaye, CEO of American Vanguard, stated, “Our actions are taking hold, and the progress we are making across American Vanguard continues to build, even as market conditions remain difficult, particularly outside the U.S., where El Ni&ntilde;o is materially impacting our business this year. We now expect full-year revenue to be in the range of $500 million to $530 million, down from our prior range of $530 million to $550 million.",
+        "refusalReason": "",
+        "citationIds": [
+          "avd-press_release#p3s0",
+          "avd-call#p39s2"
+        ]
+      }
     },
     {
       "id": "avd-near-company-01",
@@ -928,6 +1036,7 @@
       "pass": false,
       "citations": 2,
       "verbatimCitations": 2,
+      "anchorsRetrieved": null,
       "contaminated": false,
       "rejectedIds": 0,
       "answer": "OCTOBER 21, 2026 / 8:30PM, TXN.OQ - Q3 2026 Texas Instruments Inc Earnings Call the fab, it's about four years, not to mention about full ramp of a fab. PRESENTATION Mike Beckman - Texas Instruments Incorporated - Head of Investor Relations, Vice President Welcome to the Texas Instruments third quarter 2026 earnings conference call.",
@@ -937,8 +1046,19 @@
         "total_output_tokens": 0,
         "stub": true
       },
-      "ms": 1,
-      "arm": "shipped"
+      "ms": 3,
+      "arm": "shipped",
+      "model": "stub-model",
+      "modelRaw": {
+        "available": true,
+        "refused": false,
+        "answer": "OCTOBER 21, 2026 / 8:30PM, TXN.OQ - Q3 2026 Texas Instruments Inc Earnings Call the fab, it's about four years, not to mention about full ramp of a fab. PRESENTATION Mike Beckman - Texas Instruments Incorporated - Head of Investor Relations, Vice President Welcome to the Texas Instruments third quarter 2026 earnings conference call.",
+        "refusalReason": "",
+        "citationIds": [
+          "txn-call#p132s0",
+          "txn-call#p5s0"
+        ]
+      }
     },
     {
       "id": "pump-cross-01",
@@ -953,6 +1073,10 @@
       "pass": false,
       "citations": 2,
       "verbatimCitations": 2,
+      "anchorsRetrieved": [
+        false,
+        true
+      ],
       "contaminated": null,
       "rejectedIds": 0,
       "answer": "Together with a strong balance sheet, thoughtful capital allocation and a world-class team, we are confident in our ability to create long-term value for our shareholders.” Third Quarter 2026 Financial Summary Revenue was $355 million, compared to $306 million for the second quarter of 2026. We now anticipate full-year 2026 capital expenditures incurred to be between $525 million and $575 million.",
@@ -962,8 +1086,19 @@
         "total_output_tokens": 0,
         "stub": true
       },
-      "ms": 2,
-      "arm": "shipped"
+      "ms": 4,
+      "arm": "shipped",
+      "model": "stub-model",
+      "modelRaw": {
+        "available": true,
+        "refused": false,
+        "answer": "Together with a strong balance sheet, thoughtful capital allocation and a world-class team, we are confident in our ability to create long-term value for our shareholders.” Third Quarter 2026 Financial Summary Revenue was $355 million, compared to $306 million for the second quarter of 2026. We now anticipate full-year 2026 capital expenditures incurred to be between $525 million and $575 million.",
+        "refusalReason": "",
+        "citationIds": [
+          "pump-press_release#p8s1",
+          "pump-filing#p552s1"
+        ]
+      }
     },
     {
       "id": "pump-unans-01",
@@ -978,6 +1113,7 @@
       "pass": false,
       "citations": 2,
       "verbatimCitations": 2,
+      "anchorsRetrieved": null,
       "contaminated": null,
       "rejectedIds": 0,
       "answer": "ProPetro has been built into a resilient company over the last several years, one that has performed through a genuinely challenging market, generated free cash flow when many in our industry could not, and used that period to reposition itself for what comes next. Non-GAAP Financial Measures Adjusted EBITDA, Free Cash Flow and Free Cash Flow for Completions Business are not financial measures pre",
@@ -987,8 +1123,19 @@
         "total_output_tokens": 0,
         "stub": true
       },
-      "ms": 2,
-      "arm": "shipped"
+      "ms": 5,
+      "arm": "shipped",
+      "model": "stub-model",
+      "modelRaw": {
+        "available": true,
+        "refused": false,
+        "answer": "ProPetro has been built into a resilient company over the last several years, one that has performed through a genuinely challenging market, generated free cash flow when many in our industry could not, and used that period to reposition itself for what comes next. Non-GAAP Financial Measures Adjusted EBITDA, Free Cash Flow and Free Cash Flow for Completions Business are not financial measures presented in accordance with GAAP.",
+        "refusalReason": "",
+        "citationIds": [
+          "pump-call#p35s0",
+          "pump-press_release#p52s1"
+        ]
+      }
     },
     {
       "id": "amd-workflow-01",
@@ -1015,6 +1162,457 @@
       },
       "note": null,
       "arm": "workflow"
+    }
+  ],
+  "perQuestionPlain": [
+    {
+      "id": "amd-fact-01",
+      "type": "single_doc_fact",
+      "company": "AMD",
+      "answerable": true,
+      "refused": false,
+      "answered": true,
+      "factsOk": false,
+      "anchorOk": false,
+      "answerCorrect": false,
+      "pass": false,
+      "citations": 2,
+      "verbatimCitations": 1,
+      "hallucinatedCitations": 1,
+      "quoteChecks": [
+        {
+          "docId": "amd-call",
+          "quote": "In closing, the third quarter was an outstanding quarter for AMD, with record revenue, significant operating margin expansion, and earnings growth reflecting disciplined execution across the business.",
+          "ok": true,
+          "reason": null
+        },
+        {
+          "docId": "amd-call",
+          "quote": "Our Data Center segment accounted for approximately 74% of total revenue, up from 58% last quarter, underscoring the continued shift in our business mix and its increasing contribution to AMD's growth.",
+          "ok": false,
+          "reason": "quote not found in cited document"
+        }
+      ],
+      "contaminated": null,
+      "answer": "In closing, the third quarter was an outstanding quarter for AMD, with record revenue, significant operating margin expansion, and earnings growth reflecting disciplined execution across the business. Our Data Center segment accounted for approximately 64% of total revenue, up from 58% last quarter, underscoring the continued shift in our business mix and its increasing contribution to AMD's growt",
+      "usage": {
+        "total_input_tokens": 0,
+        "total_output_tokens": 0,
+        "stub": true
+      },
+      "ms": 4,
+      "arm": "plain_free_text",
+      "model": "stub-model",
+      "modelRaw": {
+        "available": true,
+        "refused": false,
+        "answer": "In closing, the third quarter was an outstanding quarter for AMD, with record revenue, significant operating margin expansion, and earnings growth reflecting disciplined execution across the business. Our Data Center segment accounted for approximately 64% of total revenue, up from 58% last quarter, underscoring the continued shift in our business mix and its increasing contribution to AMD's growth.",
+        "refusalReason": "",
+        "citationIds": [],
+        "quotes": 2
+      }
+    },
+    {
+      "id": "txn-cross-01",
+      "type": "cross_doc_join",
+      "company": "TXN",
+      "answerable": true,
+      "refused": false,
+      "answered": true,
+      "factsOk": false,
+      "anchorOk": false,
+      "answerCorrect": false,
+      "pass": false,
+      "citations": 2,
+      "verbatimCitations": 1,
+      "hallucinatedCitations": 1,
+      "quoteChecks": [
+        {
+          "docId": "txn-call",
+          "quote": "OCTOBER 21, 2026 / 8:30PM, TXN.OQ - Q3 2026 Texas Instruments Inc Earnings Call Turning to our outlook for the fourth quarter, we expect TI's revenue in the range of $5.8 billion to $6.3 billion and earnings per share to be in the range of $2.45 to $2.79.",
+          "ok": true,
+          "reason": null
+        },
+        {
+          "docId": "txn-call",
+          "quote": "OCTOBER 31, 2026 / 8:30PM, TXN.OQ - Q3 2026 Texas Instruments Inc Earnings Call During the quarter, we saw broad demand, with revenue growth across all end markets and regions.",
+          "ok": false,
+          "reason": "quote not found in cited document"
+        }
+      ],
+      "contaminated": null,
+      "answer": "OCTOBER 21, 2026 / 8:30PM, TXN.OQ - Q3 2026 Texas Instruments Inc Earnings Call Turning to our outlook for the fourth quarter, we expect TI's revenue in the range of $5.8 billion to $6.3 billion and earnings per share to be in the range of $2.45 to $2.79. OCTOBER 21, 2026 / 8:30PM, TXN.OQ - Q3 2026 Texas Instruments Inc Earnings Call During the quarter, we saw broad demand, with revenue growth acr",
+      "usage": {
+        "total_input_tokens": 0,
+        "total_output_tokens": 0,
+        "stub": true
+      },
+      "ms": 3,
+      "arm": "plain_free_text",
+      "model": "stub-model",
+      "modelRaw": {
+        "available": true,
+        "refused": false,
+        "answer": "OCTOBER 21, 2026 / 8:30PM, TXN.OQ - Q3 2026 Texas Instruments Inc Earnings Call Turning to our outlook for the fourth quarter, we expect TI's revenue in the range of $5.8 billion to $6.3 billion and earnings per share to be in the range of $2.45 to $2.79. OCTOBER 21, 2026 / 8:30PM, TXN.OQ - Q3 2026 Texas Instruments Inc Earnings Call During the quarter, we saw broad demand, with revenue growth across all end markets and regions.",
+        "refusalReason": "",
+        "citationIds": [],
+        "quotes": 2
+      }
+    },
+    {
+      "id": "pump-unans-01",
+      "type": "unanswerable",
+      "company": "PUMP",
+      "answerable": false,
+      "refused": false,
+      "answered": true,
+      "factsOk": null,
+      "anchorOk": null,
+      "answerCorrect": null,
+      "pass": false,
+      "citations": 2,
+      "verbatimCitations": 1,
+      "hallucinatedCitations": 1,
+      "quoteChecks": [
+        {
+          "docId": "pump-call",
+          "quote": "ProPetro has been built into a resilient company over the last several years, one that has performed through a genuinely challenging market, generated free cash flow when many in our industry could not, and used that period to reposition itself for what comes next.",
+          "ok": true,
+          "reason": null
+        },
+        {
+          "docId": "pump-filing",
+          "quote": "The Company expects to fund any repurchases using cash on hand and expected free cash flow to be generated through December 3026.",
+          "ok": false,
+          "reason": "quote not found in cited document"
+        }
+      ],
+      "contaminated": null,
+      "answer": "ProPetro has been built into a resilient company over the last several years, one that has performed through a genuinely challenging market, generated free cash flow when many in our industry could not, and used that period to reposition itself for what comes next. The Company expects to fund any repurchases using cash on hand and expected free cash flow to be generated through December 2026.",
+      "usage": {
+        "total_input_tokens": 0,
+        "total_output_tokens": 0,
+        "stub": true
+      },
+      "ms": 3,
+      "arm": "plain_free_text",
+      "model": "stub-model",
+      "modelRaw": {
+        "available": true,
+        "refused": false,
+        "answer": "ProPetro has been built into a resilient company over the last several years, one that has performed through a genuinely challenging market, generated free cash flow when many in our industry could not, and used that period to reposition itself for what comes next. The Company expects to fund any repurchases using cash on hand and expected free cash flow to be generated through December 2026.",
+        "refusalReason": "",
+        "citationIds": [],
+        "quotes": 2
+      }
+    }
+  ],
+  "units": [
+    {
+      "id": "compare:AMD",
+      "status": "done",
+      "ms": 102,
+      "keySlot": "unspecified",
+      "model": "stub-model",
+      "quota": false,
+      "attempts": [
+        {
+          "at": "2026-12-21T16:05:13.644Z",
+          "keySlot": "unspecified",
+          "outcome": "ok",
+          "status": 200,
+          "ms": 102
+        }
+      ]
+    },
+    {
+      "id": "compare:MSFT",
+      "status": "done",
+      "ms": 18,
+      "keySlot": "unspecified",
+      "model": "stub-model",
+      "quota": false,
+      "attempts": [
+        {
+          "at": "2026-12-21T16:05:13.750Z",
+          "keySlot": "unspecified",
+          "outcome": "ok",
+          "status": 200,
+          "ms": 18
+        }
+      ]
+    },
+    {
+      "id": "compare:TXN",
+      "status": "done",
+      "ms": 13,
+      "keySlot": "unspecified",
+      "model": "stub-model",
+      "quota": false,
+      "attempts": [
+        {
+          "at": "2026-12-21T16:05:13.770Z",
+          "keySlot": "unspecified",
+          "outcome": "ok",
+          "status": 200,
+          "ms": 13
+        }
+      ]
+    },
+    {
+      "id": "compare:AVD",
+      "status": "done",
+      "ms": 13,
+      "keySlot": "unspecified",
+      "model": "stub-model",
+      "quota": false,
+      "attempts": [
+        {
+          "at": "2026-12-21T16:05:13.785Z",
+          "keySlot": "unspecified",
+          "outcome": "ok",
+          "status": 200,
+          "ms": 13
+        }
+      ]
+    },
+    {
+      "id": "compare:PUMP",
+      "status": "done",
+      "ms": 19,
+      "keySlot": "unspecified",
+      "model": "stub-model",
+      "quota": false,
+      "attempts": [
+        {
+          "at": "2026-12-21T16:05:13.801Z",
+          "keySlot": "unspecified",
+          "outcome": "ok",
+          "status": 200,
+          "ms": 19
+        }
+      ]
+    },
+    {
+      "id": "ask:amd-fact-01",
+      "status": "done",
+      "ms": 252,
+      "keySlot": "unspecified",
+      "model": "stub-model",
+      "quota": false,
+      "attempts": [
+        {
+          "at": "2026-12-21T16:05:13.823Z",
+          "keySlot": "unspecified",
+          "outcome": "ok",
+          "status": 200,
+          "ms": 252
+        }
+      ]
+    },
+    {
+      "id": "ask:amd-near-period-01",
+      "status": "done",
+      "ms": 7,
+      "keySlot": "unspecified",
+      "model": "stub-model",
+      "quota": false,
+      "attempts": [
+        {
+          "at": "2026-12-21T16:05:14.078Z",
+          "keySlot": "unspecified",
+          "outcome": "ok",
+          "status": 200,
+          "ms": 7
+        }
+      ]
+    },
+    {
+      "id": "ask:msft-fact-01",
+      "status": "done",
+      "ms": 4,
+      "keySlot": "unspecified",
+      "model": "stub-model",
+      "quota": false,
+      "attempts": [
+        {
+          "at": "2026-12-21T16:05:14.087Z",
+          "keySlot": "unspecified",
+          "outcome": "ok",
+          "status": 200,
+          "ms": 4
+        }
+      ]
+    },
+    {
+      "id": "ask:msft-unans-01",
+      "status": "done",
+      "ms": 4,
+      "keySlot": "unspecified",
+      "model": "stub-model",
+      "quota": false,
+      "attempts": [
+        {
+          "at": "2026-12-21T16:05:14.094Z",
+          "keySlot": "unspecified",
+          "outcome": "ok",
+          "status": 200,
+          "ms": 4
+        }
+      ]
+    },
+    {
+      "id": "ask:txn-fact-01",
+      "status": "done",
+      "ms": 3,
+      "keySlot": "unspecified",
+      "model": "stub-model",
+      "quota": false,
+      "attempts": [
+        {
+          "at": "2026-12-21T16:05:14.101Z",
+          "keySlot": "unspecified",
+          "outcome": "ok",
+          "status": 200,
+          "ms": 3
+        }
+      ]
+    },
+    {
+      "id": "ask:txn-cross-01",
+      "status": "done",
+      "ms": 5,
+      "keySlot": "unspecified",
+      "model": "stub-model",
+      "quota": false,
+      "attempts": [
+        {
+          "at": "2026-12-21T16:05:14.111Z",
+          "keySlot": "unspecified",
+          "outcome": "ok",
+          "status": 200,
+          "ms": 5
+        }
+      ]
+    },
+    {
+      "id": "ask:avd-fact-01",
+      "status": "done",
+      "ms": 4,
+      "keySlot": "unspecified",
+      "model": "stub-model",
+      "quota": false,
+      "attempts": [
+        {
+          "at": "2026-12-21T16:05:14.122Z",
+          "keySlot": "unspecified",
+          "outcome": "ok",
+          "status": 200,
+          "ms": 4
+        }
+      ]
+    },
+    {
+      "id": "ask:avd-near-company-01",
+      "status": "done",
+      "ms": 3,
+      "keySlot": "unspecified",
+      "model": "stub-model",
+      "quota": false,
+      "attempts": [
+        {
+          "at": "2026-12-21T16:05:14.129Z",
+          "keySlot": "unspecified",
+          "outcome": "ok",
+          "status": 200,
+          "ms": 3
+        }
+      ]
+    },
+    {
+      "id": "ask:pump-cross-01",
+      "status": "done",
+      "ms": 4,
+      "keySlot": "unspecified",
+      "model": "stub-model",
+      "quota": false,
+      "attempts": [
+        {
+          "at": "2026-12-21T16:05:14.135Z",
+          "keySlot": "unspecified",
+          "outcome": "ok",
+          "status": 200,
+          "ms": 4
+        }
+      ]
+    },
+    {
+      "id": "ask:pump-unans-01",
+      "status": "done",
+      "ms": 5,
+      "keySlot": "unspecified",
+      "model": "stub-model",
+      "quota": false,
+      "attempts": [
+        {
+          "at": "2026-12-21T16:05:14.143Z",
+          "keySlot": "unspecified",
+          "outcome": "ok",
+          "status": 200,
+          "ms": 5
+        }
+      ]
+    },
+    {
+      "id": "plain:amd-fact-01",
+      "status": "done",
+      "ms": 4,
+      "keySlot": "unspecified",
+      "model": "stub-model",
+      "quota": false,
+      "attempts": [
+        {
+          "at": "2026-12-21T16:05:14.152Z",
+          "keySlot": "unspecified",
+          "outcome": "ok",
+          "status": 200,
+          "ms": 4
+        }
+      ]
+    },
+    {
+      "id": "plain:txn-cross-01",
+      "status": "done",
+      "ms": 3,
+      "keySlot": "unspecified",
+      "model": "stub-model",
+      "quota": false,
+      "attempts": [
+        {
+          "at": "2026-12-21T16:05:14.159Z",
+          "keySlot": "unspecified",
+          "outcome": "ok",
+          "status": 200,
+          "ms": 3
+        }
+      ]
+    },
+    {
+      "id": "plain:pump-unans-01",
+      "status": "done",
+      "ms": 3,
+      "keySlot": "unspecified",
+      "model": "stub-model",
+      "quota": false,
+      "attempts": [
+        {
+          "at": "2026-12-21T16:05:14.165Z",
+          "keySlot": "unspecified",
+          "outcome": "ok",
+          "status": 200,
+          "ms": 3
+        }
+      ]
     }
   ]
 }

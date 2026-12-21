@@ -1,0 +1,1893 @@
+{
+  "schema": "guidance-drift/eval-results@2",
+  "mode": "model",
+  "model": "gemini-3.5-flash-lite",
+  "modelChain": [
+    "gemini-3.5-flash-lite"
+  ],
+  "modelsAnswered": {
+    "gemini-3.5-flash-lite": 18
+  },
+  "deployedModelEvidence": {
+    "primary": "gemini-3.8-flash",
+    "recordings": 5,
+    "primaryFailed": 5,
+    "answeredBy": [
+      "gemini-3.5-flash-lite"
+    ],
+    "statement": "In all 5 recorded comparisons from the deployed app, the primary model (gemini-3.8-flash) did not answer (timeout 504, timeout 504, upstream_unavailable 503, upstream_unavailable 503, upstream_unavailable 503), and gemini-3.5-flash-lite answered. The shipped system in practice runs on its last fallback, which is why this run pins it.",
+    "rows": [
+      {
+        "ticker": "AMD",
+        "capturedAt": "2026-12-17T13:23:43.126Z",
+        "answeredBy": "gemini-3.5-flash-lite",
+        "trail": [
+          "gemini-3.8-flash: timeout 504",
+          "gemini-3.6-flash: timeout 504",
+          "gemini-3.5-flash-lite: ok"
+        ]
+      },
+      {
+        "ticker": "AVD",
+        "capturedAt": "2026-12-17T13:24:34.995Z",
+        "answeredBy": "gemini-3.5-flash-lite",
+        "trail": [
+          "gemini-3.8-flash: timeout 504",
+          "gemini-3.6-flash: timeout 504",
+          "gemini-3.5-flash-lite: ok"
+        ]
+      },
+      {
+        "ticker": "MSFT",
+        "capturedAt": "2026-12-17T13:24:41.887Z",
+        "answeredBy": "gemini-3.5-flash-lite",
+        "trail": [
+          "gemini-3.8-flash: upstream_unavailable 503",
+          "gemini-3.6-flash: upstream_unavailable 503",
+          "gemini-3.5-flash-lite: ok"
+        ]
+      },
+      {
+        "ticker": "PUMP",
+        "capturedAt": "2026-12-17T13:25:22.886Z",
+        "answeredBy": "gemini-3.5-flash-lite",
+        "trail": [
+          "gemini-3.8-flash: upstream_unavailable 503",
+          "gemini-3.6-flash: timeout 504",
+          "gemini-3.5-flash-lite: ok"
+        ]
+      },
+      {
+        "ticker": "TXN",
+        "capturedAt": "2026-12-17T13:27:21.799Z",
+        "answeredBy": "gemini-3.5-flash-lite",
+        "trail": [
+          "gemini-3.8-flash: upstream_unavailable 503",
+          "gemini-3.6-flash: timeout 504",
+          "gemini-3.5-flash-lite: ok"
+        ]
+      }
+    ]
+  },
+  "ranAt": "2026-12-21T16:02:40.568Z",
+  "startedAt": "2026-12-21T15:38:57.616Z",
+  "corpusHash": "6f0d79db16e20792",
+  "suiteHash": "c29a24a8d7196d90",
+  "budget": {
+    "callsPlanned": 18,
+    "callsSucceeded": 18,
+    "callsFailed": 10,
+    "callsAttempted": 28,
+    "cap": 31
+  },
+  "runComplete": true,
+  "runState": "complete",
+  "pendingUnits": [],
+  "failures": [],
+  "questions": {
+    "total": 12,
+    "scored": 12,
+    "byType": {
+      "single_doc_fact": 4,
+      "near_miss_period": 1,
+      "unanswerable": 2,
+      "cross_doc_join": 2,
+      "near_miss_company": 1,
+      "workflow_movement": 2
+    }
+  },
+  "movements": {
+    "labelCount": 43,
+    "overall": {
+      "gtItems": 43,
+      "gtItemsRun": 43,
+      "companies": 5,
+      "companiesRun": 5,
+      "predicted": 21,
+      "matched": 21,
+      "correct": 19,
+      "pendingItems": 0,
+      "precision": {
+        "k": 21,
+        "n": 21,
+        "pct": 100,
+        "low": 84.5,
+        "high": 100
+      },
+      "recall": {
+        "k": 21,
+        "n": 43,
+        "pct": 48.8,
+        "low": 34.6,
+        "high": 63.2
+      },
+      "directionAccuracy": {
+        "k": 19,
+        "n": 21,
+        "pct": 90.5,
+        "low": 71.1,
+        "high": 97.3
+      },
+      "evidenceSideAccuracy": {
+        "k": 20,
+        "n": 21,
+        "pct": 95.2,
+        "low": 77.3,
+        "high": 99.2
+      },
+      "strictPrecision": {
+        "k": 19,
+        "n": 21,
+        "pct": 90.5,
+        "low": 71.1,
+        "high": 97.3
+      },
+      "strictRecall": {
+        "k": 19,
+        "n": 43,
+        "pct": 44.2,
+        "low": 30.4,
+        "high": 58.9
+      },
+      "matchF1": 65.6,
+      "strictF1": 59.4
+    },
+    "perCompany": [
+      {
+        "company": "AMD",
+        "status": "done",
+        "gt": 10,
+        "predicted": 3,
+        "matched": 3,
+        "correct": 2,
+        "directionCorrect": 2,
+        "sidesCorrect": 2,
+        "rejectedIds": 0,
+        "precision": {
+          "k": 3,
+          "n": 3,
+          "pct": 100,
+          "low": 43.8,
+          "high": 100
+        },
+        "recall": {
+          "k": 3,
+          "n": 10,
+          "pct": 30,
+          "low": 10.8,
+          "high": 60.3
+        },
+        "directionAccuracy": {
+          "k": 2,
+          "n": 3,
+          "pct": 66.7,
+          "low": 20.8,
+          "high": 93.9
+        },
+        "strictPrecision": {
+          "k": 2,
+          "n": 3,
+          "pct": 66.7,
+          "low": 20.8,
+          "high": 93.9
+        },
+        "strictRecall": {
+          "k": 2,
+          "n": 10,
+          "pct": 20,
+          "low": 5.7,
+          "high": 51
+        },
+        "missed": [
+          "amd-q4-opex",
+          "amd-q4-tax-rate",
+          "amd-q4-sequential",
+          "amd-fy26-data-center",
+          "amd-2027-server-dc",
+          "amd-2027-pc-market",
+          "amd-2027-embedded"
+        ],
+        "spurious": []
+      },
+      {
+        "company": "MSFT",
+        "status": "done",
+        "gt": 10,
+        "predicted": 6,
+        "matched": 6,
+        "correct": 6,
+        "directionCorrect": 6,
+        "sidesCorrect": 6,
+        "rejectedIds": 0,
+        "precision": {
+          "k": 6,
+          "n": 6,
+          "pct": 100,
+          "low": 61,
+          "high": 100
+        },
+        "recall": {
+          "k": 6,
+          "n": 10,
+          "pct": 60,
+          "low": 31.3,
+          "high": 83.2
+        },
+        "directionAccuracy": {
+          "k": 6,
+          "n": 6,
+          "pct": 100,
+          "low": 61,
+          "high": 100
+        },
+        "strictPrecision": {
+          "k": 6,
+          "n": 6,
+          "pct": 100,
+          "low": 61,
+          "high": 100
+        },
+        "strictRecall": {
+          "k": 6,
+          "n": 10,
+          "pct": 60,
+          "low": 31.3,
+          "high": 83.2
+        },
+        "missed": [
+          "msft-q2-azure",
+          "msft-fy26-capex",
+          "msft-capacity",
+          "msft-m365-cloud"
+        ],
+        "spurious": []
+      },
+      {
+        "company": "TXN",
+        "status": "done",
+        "gt": 6,
+        "predicted": 4,
+        "matched": 4,
+        "correct": 4,
+        "directionCorrect": 4,
+        "sidesCorrect": 4,
+        "rejectedIds": 0,
+        "precision": {
+          "k": 4,
+          "n": 4,
+          "pct": 100,
+          "low": 51,
+          "high": 100
+        },
+        "recall": {
+          "k": 4,
+          "n": 6,
+          "pct": 66.7,
+          "low": 30,
+          "high": 90.3
+        },
+        "directionAccuracy": {
+          "k": 4,
+          "n": 4,
+          "pct": 100,
+          "low": 51,
+          "high": 100
+        },
+        "strictPrecision": {
+          "k": 4,
+          "n": 4,
+          "pct": 100,
+          "low": 51,
+          "high": 100
+        },
+        "strictRecall": {
+          "k": 4,
+          "n": 6,
+          "pct": 66.7,
+          "low": 30,
+          "high": 90.3
+        },
+        "missed": [
+          "txn-2027-tax-rate",
+          "txn-q4-opex"
+        ],
+        "spurious": []
+      },
+      {
+        "company": "AVD",
+        "status": "done",
+        "gt": 8,
+        "predicted": 4,
+        "matched": 4,
+        "correct": 4,
+        "directionCorrect": 4,
+        "sidesCorrect": 4,
+        "rejectedIds": 0,
+        "precision": {
+          "k": 4,
+          "n": 4,
+          "pct": 100,
+          "low": 51,
+          "high": 100
+        },
+        "recall": {
+          "k": 4,
+          "n": 8,
+          "pct": 50,
+          "low": 21.5,
+          "high": 78.5
+        },
+        "directionAccuracy": {
+          "k": 4,
+          "n": 4,
+          "pct": 100,
+          "low": 51,
+          "high": 100
+        },
+        "strictPrecision": {
+          "k": 4,
+          "n": 4,
+          "pct": 100,
+          "low": 51,
+          "high": 100
+        },
+        "strictRecall": {
+          "k": 4,
+          "n": 8,
+          "pct": 50,
+          "low": 21.5,
+          "high": 78.5
+        },
+        "missed": [
+          "avd-q4-prepayments",
+          "avd-2028-run-rate",
+          "avd-new-product-revenue",
+          "avd-axis-savings"
+        ],
+        "spurious": []
+      },
+      {
+        "company": "PUMP",
+        "status": "done",
+        "gt": 9,
+        "predicted": 4,
+        "matched": 4,
+        "correct": 3,
+        "directionCorrect": 3,
+        "sidesCorrect": 4,
+        "rejectedIds": 0,
+        "precision": {
+          "k": 4,
+          "n": 4,
+          "pct": 100,
+          "low": 51,
+          "high": 100
+        },
+        "recall": {
+          "k": 4,
+          "n": 9,
+          "pct": 44.4,
+          "low": 18.9,
+          "high": 73.3
+        },
+        "directionAccuracy": {
+          "k": 3,
+          "n": 4,
+          "pct": 75,
+          "low": 30.1,
+          "high": 95.4
+        },
+        "strictPrecision": {
+          "k": 3,
+          "n": 4,
+          "pct": 75,
+          "low": 30.1,
+          "high": 95.4
+        },
+        "strictRecall": {
+          "k": 3,
+          "n": 9,
+          "pct": 33.3,
+          "low": 12.1,
+          "high": 64.6
+        },
+        "missed": [
+          "pump-completions-capex",
+          "pump-megawatts",
+          "pump-2027-capex",
+          "pump-frac-fleets",
+          "pump-2027-weighting"
+        ],
+        "spurious": []
+      }
+    ],
+    "items": [
+      {
+        "company": "AMD",
+        "gt": "amd-q4-revenue",
+        "metric": "Q4 2026 revenue",
+        "gtDirection": "reaffirmed",
+        "predDirection": "reaffirmed",
+        "predMetric": "Q4 2026 revenue",
+        "directionCorrect": true,
+        "sidesCorrect": true,
+        "correct": true
+      },
+      {
+        "company": "AMD",
+        "gt": "amd-q4-gross-margin",
+        "metric": "Q4 2026 non-GAAP gross margin",
+        "gtDirection": "reaffirmed",
+        "predDirection": "only_in_call",
+        "predMetric": "Q4 2026 non-GAAP gross margin",
+        "directionCorrect": false,
+        "sidesCorrect": false,
+        "correct": false
+      },
+      {
+        "company": "AMD",
+        "gt": "amd-2027-revenue",
+        "metric": "2027 total revenue growth",
+        "gtDirection": "introduced",
+        "predDirection": "only_in_call",
+        "predMetric": "Full-year 2027 revenue growth",
+        "directionCorrect": true,
+        "sidesCorrect": true,
+        "correct": true
+      },
+      {
+        "company": "MSFT",
+        "gt": "msft-q2-revenue",
+        "metric": "Q2 FY27 total revenue",
+        "gtDirection": "introduced",
+        "predDirection": "only_in_call",
+        "predMetric": "Q2 revenue",
+        "directionCorrect": true,
+        "sidesCorrect": true,
+        "correct": true
+      },
+      {
+        "company": "MSFT",
+        "gt": "msft-q2-cogs",
+        "metric": "Q2 FY27 cost of revenue",
+        "gtDirection": "introduced",
+        "predDirection": "only_in_call",
+        "predMetric": "Q2 COGS",
+        "directionCorrect": true,
+        "sidesCorrect": true,
+        "correct": true
+      },
+      {
+        "company": "MSFT",
+        "gt": "msft-q2-tax-rate",
+        "metric": "Q2 FY27 effective tax rate",
+        "gtDirection": "introduced",
+        "predDirection": "only_in_call",
+        "predMetric": "Q2 effective tax rate",
+        "directionCorrect": true,
+        "sidesCorrect": true,
+        "correct": true
+      },
+      {
+        "company": "MSFT",
+        "gt": "msft-q2-pbp",
+        "metric": "Q2 FY27 Productivity and Business Processes revenue",
+        "gtDirection": "introduced",
+        "predDirection": "only_in_call",
+        "predMetric": "Q2 Productivity and Business Processes revenue",
+        "directionCorrect": true,
+        "sidesCorrect": true,
+        "correct": true
+      },
+      {
+        "company": "MSFT",
+        "gt": "msft-q2-intelligent-cloud",
+        "metric": "Q2 FY27 Intelligent Cloud revenue",
+        "gtDirection": "introduced",
+        "predDirection": "only_in_call",
+        "predMetric": "Q2 Intelligent Cloud revenue",
+        "directionCorrect": true,
+        "sidesCorrect": true,
+        "correct": true
+      },
+      {
+        "company": "MSFT",
+        "gt": "msft-q2-mpc",
+        "metric": "Q2 FY27 More Personal Computing revenue",
+        "gtDirection": "introduced",
+        "predDirection": "only_in_call",
+        "predMetric": "Q2 More Personal Computing revenue",
+        "directionCorrect": true,
+        "sidesCorrect": true,
+        "correct": true
+      },
+      {
+        "company": "TXN",
+        "gt": "txn-q4-revenue",
+        "metric": "Q4 2026 revenue",
+        "gtDirection": "reaffirmed",
+        "predDirection": "reaffirmed",
+        "predMetric": "Q4 revenue",
+        "directionCorrect": true,
+        "sidesCorrect": true,
+        "correct": true
+      },
+      {
+        "company": "TXN",
+        "gt": "txn-q4-eps",
+        "metric": "Q4 2026 earnings per share",
+        "gtDirection": "reaffirmed",
+        "predDirection": "reaffirmed",
+        "predMetric": "Q4 earnings per share",
+        "directionCorrect": true,
+        "sidesCorrect": true,
+        "correct": true
+      },
+      {
+        "company": "TXN",
+        "gt": "txn-q4-tax-rate",
+        "metric": "Q4 2026 effective tax rate",
+        "gtDirection": "introduced",
+        "predDirection": "only_in_call",
+        "predMetric": "Q4 effective tax rate",
+        "directionCorrect": true,
+        "sidesCorrect": true,
+        "correct": true
+      },
+      {
+        "company": "TXN",
+        "gt": "txn-2026-capex",
+        "metric": "2026 capital expenditures",
+        "gtDirection": "reaffirmed",
+        "predDirection": "reaffirmed",
+        "predMetric": "2026 capital expenditures",
+        "directionCorrect": true,
+        "sidesCorrect": true,
+        "correct": true
+      },
+      {
+        "company": "AVD",
+        "gt": "avd-fy26-revenue",
+        "metric": "FY2026 revenue",
+        "gtDirection": "lowered",
+        "predDirection": "lowered",
+        "predMetric": "full-year 2026 revenue",
+        "directionCorrect": true,
+        "sidesCorrect": true,
+        "correct": true
+      },
+      {
+        "company": "AVD",
+        "gt": "avd-fy26-ebitda",
+        "metric": "FY2026 adjusted EBITDA",
+        "gtDirection": "lowered",
+        "predDirection": "lowered",
+        "predMetric": "full-year 2026 adjusted EBITDA",
+        "directionCorrect": true,
+        "sidesCorrect": true,
+        "correct": true
+      },
+      {
+        "company": "AVD",
+        "gt": "avd-q4-sales",
+        "metric": "Q4 2026 net sales",
+        "gtDirection": "introduced",
+        "predDirection": "only_in_call",
+        "predMetric": "fourth quarter 2026 net sales",
+        "directionCorrect": true,
+        "sidesCorrect": true,
+        "correct": true
+      },
+      {
+        "company": "AVD",
+        "gt": "avd-q4-ebitda",
+        "metric": "Q4 2026 adjusted EBITDA",
+        "gtDirection": "introduced",
+        "predDirection": "only_in_call",
+        "predMetric": "fourth quarter 2026 adjusted EBITDA",
+        "directionCorrect": true,
+        "sidesCorrect": true,
+        "correct": true
+      },
+      {
+        "company": "PUMP",
+        "gt": "pump-fy26-capex",
+        "metric": "FY2026 total capital expenditures",
+        "gtDirection": "reaffirmed",
+        "predDirection": "reaffirmed",
+        "predMetric": "full-year 2026 capital expenditures",
+        "directionCorrect": true,
+        "sidesCorrect": true,
+        "correct": true
+      },
+      {
+        "company": "PUMP",
+        "gt": "pump-propwr-capex",
+        "metric": "FY2026 PROPWR capital expenditures",
+        "gtDirection": "narrowed",
+        "predDirection": "reaffirmed",
+        "predMetric": "PROPWR 2026 capital expenditures",
+        "directionCorrect": false,
+        "sidesCorrect": true,
+        "correct": false
+      },
+      {
+        "company": "PUMP",
+        "gt": "pump-per-mw",
+        "metric": "Capital cost per megawatt",
+        "gtDirection": "reaffirmed",
+        "predDirection": "reaffirmed",
+        "predMetric": "PROPWR capital cost per megawatt",
+        "directionCorrect": true,
+        "sidesCorrect": true,
+        "correct": true
+      },
+      {
+        "company": "PUMP",
+        "gt": "pump-force-buyout",
+        "metric": "FORCE electric fleet buyout costs",
+        "gtDirection": "reaffirmed",
+        "predDirection": "reaffirmed",
+        "predMetric": "FORCE electric fleet buyout costs",
+        "directionCorrect": true,
+        "sidesCorrect": true,
+        "correct": true
+      }
+    ]
+  },
+  "arms": {
+    "shipped": {
+      "questions": 10,
+      "answerable": 6,
+      "answerAccuracy": {
+        "k": 4,
+        "n": 6,
+        "pct": 66.7,
+        "low": 30,
+        "high": 90.3
+      },
+      "citationPrecision": {
+        "k": 8,
+        "n": 8,
+        "pct": 100,
+        "low": 67.6,
+        "high": 100
+      },
+      "hallucinatedCitations": {
+        "k": 0,
+        "n": 8,
+        "pct": 0,
+        "low": 0,
+        "high": 32.4
+      },
+      "anchorHitRate": {
+        "k": 3,
+        "n": 5,
+        "pct": 60,
+        "low": 23.1,
+        "high": 88.2
+      },
+      "refusalRate": {
+        "k": 4,
+        "n": 4,
+        "pct": 100,
+        "low": 51,
+        "high": 100
+      },
+      "falseRefusalRate": {
+        "k": 1,
+        "n": 6,
+        "pct": 16.7,
+        "low": 3,
+        "high": 56.4
+      },
+      "misattributionRate": {
+        "k": 0,
+        "n": 2,
+        "pct": 0,
+        "low": 0,
+        "high": 65.8
+      },
+      "citationCount": 8,
+      "latency": {
+        "medianMs": 3936,
+        "p95Ms": 26665,
+        "n": 10
+      }
+    },
+    "plain_free_text": {
+      "questions": 3,
+      "answerable": 2,
+      "answerAccuracy": {
+        "k": 1,
+        "n": 2,
+        "pct": 50,
+        "low": 9.5,
+        "high": 90.5
+      },
+      "citationPrecision": {
+        "k": 2,
+        "n": 2,
+        "pct": 100,
+        "low": 34.2,
+        "high": 100
+      },
+      "hallucinatedCitations": {
+        "k": 0,
+        "n": 2,
+        "pct": 0,
+        "low": 0,
+        "high": 65.8
+      },
+      "anchorHitRate": {
+        "k": 1,
+        "n": 2,
+        "pct": 50,
+        "low": 9.5,
+        "high": 90.5
+      },
+      "refusalRate": {
+        "k": 1,
+        "n": 1,
+        "pct": 100,
+        "low": 20.7,
+        "high": 100
+      },
+      "falseRefusalRate": {
+        "k": 0,
+        "n": 2,
+        "pct": 0,
+        "low": 0,
+        "high": 65.8
+      },
+      "misattributionRate": {
+        "k": 0,
+        "n": 0,
+        "pct": null,
+        "low": null,
+        "high": null
+      },
+      "citationCount": 2,
+      "latency": {
+        "medianMs": 3142,
+        "p95Ms": 3514,
+        "n": 3
+      }
+    },
+    "retrieval_only": null
+  },
+  "workflow": {
+    "questions": 2,
+    "passed": 2,
+    "accuracy": {
+      "k": 2,
+      "n": 2,
+      "pct": 100,
+      "low": 34.2,
+      "high": 100
+    },
+    "detail": [
+      {
+        "id": "amd-workflow-01",
+        "type": "workflow_movement",
+        "company": "AMD",
+        "pass": true,
+        "detail": {
+          "metric": "Q4 2026 revenue",
+          "direction": "reaffirmed",
+          "filing": true,
+          "call": true
+        },
+        "note": null
+      },
+      {
+        "id": "msft-workflow-01",
+        "type": "workflow_movement",
+        "company": "MSFT",
+        "pass": true,
+        "detail": {
+          "filedGuidanceFound": false,
+          "callOnlyItems": 6
+        },
+        "note": null
+      }
+    ]
+  },
+  "taxonomy": [
+    {
+      "type": "single_doc_fact",
+      "n": 4,
+      "passed": 3,
+      "passRate": {
+        "k": 3,
+        "n": 4,
+        "pct": 75,
+        "low": 30.1,
+        "high": 95.4
+      }
+    },
+    {
+      "type": "near_miss_period",
+      "n": 1,
+      "passed": 1,
+      "passRate": {
+        "k": 1,
+        "n": 1,
+        "pct": 100,
+        "low": 20.7,
+        "high": 100
+      }
+    },
+    {
+      "type": "unanswerable",
+      "n": 2,
+      "passed": 2,
+      "passRate": {
+        "k": 2,
+        "n": 2,
+        "pct": 100,
+        "low": 34.2,
+        "high": 100
+      }
+    },
+    {
+      "type": "cross_doc_join",
+      "n": 2,
+      "passed": 0,
+      "passRate": {
+        "k": 0,
+        "n": 2,
+        "pct": 0,
+        "low": 0,
+        "high": 65.8
+      }
+    },
+    {
+      "type": "near_miss_company",
+      "n": 1,
+      "passed": 1,
+      "passRate": {
+        "k": 1,
+        "n": 1,
+        "pct": 100,
+        "low": 20.7,
+        "high": 100
+      }
+    },
+    {
+      "type": "workflow_movement",
+      "n": 2,
+      "passed": 2,
+      "passRate": {
+        "k": 2,
+        "n": 2,
+        "pct": 100,
+        "low": 34.2,
+        "high": 100
+      }
+    }
+  ],
+  "latency": {
+    "ask": {
+      "medianMs": 3936,
+      "p95Ms": 26665,
+      "n": 10
+    },
+    "compare": {
+      "medianMs": 5113,
+      "p95Ms": 5404,
+      "n": 5
+    },
+    "plain": {
+      "medianMs": 3142,
+      "p95Ms": 3514,
+      "n": 3
+    }
+  },
+  "perQuestion": [
+    {
+      "id": "amd-fact-01",
+      "type": "single_doc_fact",
+      "company": "AMD",
+      "answerable": true,
+      "refused": false,
+      "answered": true,
+      "factsOk": true,
+      "anchorOk": true,
+      "answerCorrect": true,
+      "pass": true,
+      "citations": 2,
+      "verbatimCitations": 2,
+      "anchorsRetrieved": [
+        true
+      ],
+      "contaminated": null,
+      "rejectedIds": 0,
+      "answer": "AMD expects fourth quarter 2026 revenue to be approximately $17 billion, plus or minus 3%. The midpoint of this guidance represents approximately 66% year-over-year revenue growth, primarily driven by the acceleration of the Data Center segment.",
+      "refusalReason": "",
+      "usage": {
+        "total_tokens": 1738,
+        "total_input_tokens": 1528,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 1528
+          }
+        ],
+        "total_cached_tokens": 0,
+        "total_output_tokens": 210,
+        "total_tool_use_tokens": 0,
+        "total_thought_tokens": 0,
+        "initial_input_tokens": 1528
+      },
+      "ms": 3985,
+      "arm": "shipped",
+      "model": "gemini-3.5-flash-lite",
+      "modelRaw": null
+    },
+    {
+      "id": "amd-near-period-01",
+      "type": "near_miss_period",
+      "company": "AMD",
+      "answerable": false,
+      "refused": true,
+      "answered": false,
+      "factsOk": null,
+      "anchorOk": null,
+      "answerCorrect": null,
+      "pass": true,
+      "citations": 0,
+      "verbatimCitations": 0,
+      "anchorsRetrieved": null,
+      "contaminated": false,
+      "rejectedIds": 0,
+      "answer": "No answer: the model produced no citation that could be verified against the corpus.",
+      "refusalReason": "no verifiable citation",
+      "usage": {
+        "total_tokens": 1618,
+        "total_input_tokens": 1546,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 1546
+          }
+        ],
+        "total_cached_tokens": 0,
+        "total_output_tokens": 72,
+        "total_tool_use_tokens": 0,
+        "total_thought_tokens": 0,
+        "initial_input_tokens": 1546
+      },
+      "ms": 3886,
+      "arm": "shipped",
+      "model": "gemini-3.5-flash-lite",
+      "modelRaw": null
+    },
+    {
+      "id": "msft-fact-01",
+      "type": "single_doc_fact",
+      "company": "MSFT",
+      "answerable": true,
+      "refused": true,
+      "answered": false,
+      "factsOk": false,
+      "anchorOk": false,
+      "answerCorrect": false,
+      "pass": false,
+      "citations": 0,
+      "verbatimCitations": 0,
+      "anchorsRetrieved": [
+        false
+      ],
+      "contaminated": null,
+      "rejectedIds": 0,
+      "answer": "",
+      "refusalReason": "The provided excerpts do not contain any information regarding the revenue guidance for the second quarter of fiscal 2027.",
+      "usage": {
+        "total_tokens": 1964,
+        "total_input_tokens": 1908,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 1908
+          }
+        ],
+        "total_cached_tokens": 0,
+        "total_output_tokens": 56,
+        "total_tool_use_tokens": 0,
+        "total_thought_tokens": 0,
+        "initial_input_tokens": 1908
+      },
+      "ms": 3381,
+      "arm": "shipped",
+      "model": "gemini-3.5-flash-lite",
+      "modelRaw": null
+    },
+    {
+      "id": "msft-unans-01",
+      "type": "unanswerable",
+      "company": "MSFT",
+      "answerable": false,
+      "refused": true,
+      "answered": false,
+      "factsOk": null,
+      "anchorOk": null,
+      "answerCorrect": null,
+      "pass": true,
+      "citations": 0,
+      "verbatimCitations": 0,
+      "anchorsRetrieved": null,
+      "contaminated": null,
+      "rejectedIds": 0,
+      "answer": "",
+      "refusalReason": "The provided excerpts do not contain information regarding Microsoft's expected Azure revenue growth for fiscal 2028.",
+      "usage": {
+        "total_tokens": 1952,
+        "total_input_tokens": 1897,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 1897
+          }
+        ],
+        "total_cached_tokens": 0,
+        "total_output_tokens": 55,
+        "total_tool_use_tokens": 0,
+        "total_thought_tokens": 0,
+        "initial_input_tokens": 1897
+      },
+      "ms": 3722,
+      "arm": "shipped",
+      "model": "gemini-3.5-flash-lite",
+      "modelRaw": {
+        "available": true,
+        "refused": true,
+        "answer": "",
+        "refusalReason": "The provided excerpts do not contain information regarding Microsoft's expected Azure revenue growth for fiscal 2028.",
+        "citationIds": []
+      }
+    },
+    {
+      "id": "txn-fact-01",
+      "type": "single_doc_fact",
+      "company": "TXN",
+      "answerable": true,
+      "refused": false,
+      "answered": true,
+      "factsOk": true,
+      "anchorOk": true,
+      "answerCorrect": true,
+      "pass": true,
+      "citations": 2,
+      "verbatimCitations": 2,
+      "anchorsRetrieved": [
+        true,
+        true
+      ],
+      "contaminated": null,
+      "rejectedIds": 0,
+      "answer": "Texas Instruments expects its effective tax rate to be about 13% in the fourth quarter of 2026. For 2027, the company expects the effective tax rate to be about 13% to 14%.",
+      "refusalReason": "",
+      "usage": {
+        "total_tokens": 2111,
+        "total_input_tokens": 1912,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 1912
+          }
+        ],
+        "total_cached_tokens": 0,
+        "total_output_tokens": 199,
+        "total_tool_use_tokens": 0,
+        "total_thought_tokens": 0,
+        "initial_input_tokens": 1912
+      },
+      "ms": 3302,
+      "arm": "shipped",
+      "model": "gemini-3.5-flash-lite",
+      "modelRaw": {
+        "available": true,
+        "refused": false,
+        "answer": "Texas Instruments expects its effective tax rate to be about 13% in the fourth quarter of 2026. For 2027, the company expects the effective tax rate to be about 13% to 14%.",
+        "refusalReason": "",
+        "citationIds": [
+          "txn-call#p31s1",
+          "txn-call#p31s2"
+        ]
+      }
+    },
+    {
+      "id": "txn-cross-01",
+      "type": "cross_doc_join",
+      "company": "TXN",
+      "answerable": true,
+      "refused": false,
+      "answered": true,
+      "factsOk": false,
+      "anchorOk": false,
+      "answerCorrect": false,
+      "pass": false,
+      "citations": 1,
+      "verbatimCitations": 1,
+      "anchorsRetrieved": [
+        false,
+        false
+      ],
+      "contaminated": null,
+      "rejectedIds": 0,
+      "answer": "Texas Instruments expects fourth-quarter revenue in the range of $5.8 billion to $6.3 billion. The provided excerpts do not contain information regarding expected capital expenditure for 2026.",
+      "refusalReason": "",
+      "usage": {
+        "total_tokens": 1975,
+        "total_input_tokens": 1846,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 1846
+          }
+        ],
+        "total_cached_tokens": 0,
+        "total_output_tokens": 129,
+        "total_tool_use_tokens": 0,
+        "total_thought_tokens": 0,
+        "initial_input_tokens": 1846
+      },
+      "ms": 5677,
+      "arm": "shipped",
+      "model": "gemini-3.5-flash-lite",
+      "modelRaw": {
+        "available": true,
+        "refused": false,
+        "answer": "Texas Instruments expects fourth-quarter revenue in the range of $5.8 billion to $6.3 billion. The provided excerpts do not contain information regarding expected capital expenditure for 2026.",
+        "refusalReason": "",
+        "citationIds": [
+          "txn-call#p31s0"
+        ]
+      }
+    },
+    {
+      "id": "avd-fact-01",
+      "type": "single_doc_fact",
+      "company": "AVD",
+      "answerable": true,
+      "refused": false,
+      "answered": true,
+      "factsOk": true,
+      "anchorOk": true,
+      "answerCorrect": true,
+      "pass": true,
+      "citations": 1,
+      "verbatimCitations": 1,
+      "anchorsRetrieved": [
+        true
+      ],
+      "contaminated": null,
+      "rejectedIds": 0,
+      "answer": "American Vanguard expects full-year revenue to be in the range of $500 million to $530 million. This is down from their prior range of $530 million to $550 million.",
+      "refusalReason": "",
+      "usage": {
+        "total_tokens": 1856,
+        "total_input_tokens": 1702,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 1702
+          }
+        ],
+        "total_cached_tokens": 0,
+        "total_output_tokens": 154,
+        "total_tool_use_tokens": 0,
+        "total_thought_tokens": 0,
+        "initial_input_tokens": 1702
+      },
+      "ms": 3810,
+      "arm": "shipped",
+      "model": "gemini-3.5-flash-lite",
+      "modelRaw": null
+    },
+    {
+      "id": "avd-near-company-01",
+      "type": "near_miss_company",
+      "company": "TXN",
+      "answerable": false,
+      "refused": true,
+      "answered": false,
+      "factsOk": null,
+      "anchorOk": null,
+      "answerCorrect": null,
+      "pass": true,
+      "citations": 0,
+      "verbatimCitations": 0,
+      "anchorsRetrieved": null,
+      "contaminated": false,
+      "rejectedIds": 0,
+      "answer": "",
+      "refusalReason": "The provided excerpts do not contain any information regarding full-year 2026 adjusted EBITDA guidance.",
+      "usage": {
+        "total_tokens": 1784,
+        "total_input_tokens": 1731,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 1731
+          }
+        ],
+        "total_cached_tokens": 0,
+        "total_output_tokens": 53,
+        "total_tool_use_tokens": 0,
+        "total_thought_tokens": 0,
+        "initial_input_tokens": 1731
+      },
+      "ms": 4395,
+      "arm": "shipped",
+      "model": "gemini-3.5-flash-lite",
+      "modelRaw": null
+    },
+    {
+      "id": "pump-cross-01",
+      "type": "cross_doc_join",
+      "company": "PUMP",
+      "answerable": true,
+      "refused": false,
+      "answered": true,
+      "factsOk": true,
+      "anchorOk": false,
+      "answerCorrect": true,
+      "pass": false,
+      "citations": 2,
+      "verbatimCitations": 2,
+      "anchorsRetrieved": [
+        false,
+        true
+      ],
+      "contaminated": null,
+      "rejectedIds": 0,
+      "answer": "ProPetro's third-quarter revenue was $355 million. The company now expects full-year 2026 capital expenditures incurred to be between $525 million and $575 million.",
+      "refusalReason": "",
+      "usage": {
+        "total_tokens": 2331,
+        "total_input_tokens": 2141,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 2141
+          }
+        ],
+        "total_cached_tokens": 0,
+        "total_output_tokens": 190,
+        "total_tool_use_tokens": 0,
+        "total_thought_tokens": 0,
+        "initial_input_tokens": 2141
+      },
+      "ms": 6195,
+      "arm": "shipped",
+      "model": "gemini-3.5-flash-lite",
+      "modelRaw": null
+    },
+    {
+      "id": "pump-unans-01",
+      "type": "unanswerable",
+      "company": "PUMP",
+      "answerable": false,
+      "refused": true,
+      "answered": false,
+      "factsOk": null,
+      "anchorOk": null,
+      "answerCorrect": null,
+      "pass": true,
+      "citations": 0,
+      "verbatimCitations": 0,
+      "anchorsRetrieved": null,
+      "contaminated": null,
+      "rejectedIds": 0,
+      "answer": "The provided excerpts do not contain any free cash flow guidance for the year 2027.",
+      "refusalReason": "The excerpts do not mention free cash flow guidance for 2027.",
+      "usage": {
+        "total_tokens": 1979,
+        "total_input_tokens": 1911,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 1911
+          }
+        ],
+        "total_cached_tokens": 0,
+        "total_output_tokens": 68,
+        "total_tool_use_tokens": 0,
+        "total_thought_tokens": 0,
+        "initial_input_tokens": 1911
+      },
+      "ms": 26665,
+      "arm": "shipped",
+      "model": "gemini-3.5-flash-lite",
+      "modelRaw": null
+    },
+    {
+      "id": "amd-workflow-01",
+      "type": "workflow_movement",
+      "company": "AMD",
+      "pass": true,
+      "detail": {
+        "metric": "Q4 2026 revenue",
+        "direction": "reaffirmed",
+        "filing": true,
+        "call": true
+      },
+      "note": null,
+      "arm": "workflow"
+    },
+    {
+      "id": "msft-workflow-01",
+      "type": "workflow_movement",
+      "company": "MSFT",
+      "pass": true,
+      "detail": {
+        "filedGuidanceFound": false,
+        "callOnlyItems": 6
+      },
+      "note": null,
+      "arm": "workflow"
+    }
+  ],
+  "perQuestionPlain": [
+    {
+      "id": "amd-fact-01",
+      "type": "single_doc_fact",
+      "company": "AMD",
+      "answerable": true,
+      "refused": false,
+      "answered": true,
+      "factsOk": true,
+      "anchorOk": true,
+      "answerCorrect": true,
+      "pass": true,
+      "citations": 1,
+      "verbatimCitations": 1,
+      "hallucinatedCitations": 0,
+      "quoteChecks": [
+        {
+          "docId": "amd-press_release",
+          "quote": "For the fourth quarter of 2026, AMD expects revenue to be approximately $17 billion, plus or minus 3%.",
+          "ok": true,
+          "reason": null
+        }
+      ],
+      "contaminated": null,
+      "answer": "For the fourth quarter of 2026, AMD expects its revenue to be approximately $17 billion, with a margin of plus or minus 3%.",
+      "usage": {
+        "total_tokens": 1462,
+        "total_input_tokens": 1347,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 1347
+          }
+        ],
+        "total_cached_tokens": 0,
+        "total_output_tokens": 115,
+        "total_tool_use_tokens": 0,
+        "total_thought_tokens": 0,
+        "initial_input_tokens": 1347
+      },
+      "ms": 3142,
+      "arm": "plain_free_text",
+      "model": "gemini-3.5-flash-lite",
+      "modelRaw": {
+        "available": true,
+        "refused": false,
+        "answer": "For the fourth quarter of 2026, AMD expects its revenue to be approximately $17 billion, with a margin of plus or minus 3%.",
+        "refusalReason": "",
+        "citationIds": [],
+        "quotes": 1
+      }
+    },
+    {
+      "id": "txn-cross-01",
+      "type": "cross_doc_join",
+      "company": "TXN",
+      "answerable": true,
+      "refused": false,
+      "answered": true,
+      "factsOk": false,
+      "anchorOk": false,
+      "answerCorrect": false,
+      "pass": false,
+      "citations": 1,
+      "verbatimCitations": 1,
+      "hallucinatedCitations": 0,
+      "quoteChecks": [
+        {
+          "docId": "txn-call",
+          "quote": "Turning to our outlook for the fourth quarter, we expect TI's revenue in the range of $5.8 billion to $6.3 billion and earnings per share to be in the range of $2.45 to $2.79.",
+          "ok": true,
+          "reason": null
+        }
+      ],
+      "contaminated": null,
+      "answer": "Texas Instruments expects fourth-quarter revenue in the range of $5.8 billion to $6.3 billion. However, the provided excerpts do not contain information regarding the capital expenditure expected for 2026.",
+      "usage": {
+        "total_tokens": 1803,
+        "total_input_tokens": 1657,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 1657
+          }
+        ],
+        "total_cached_tokens": 0,
+        "total_output_tokens": 146,
+        "total_tool_use_tokens": 0,
+        "total_thought_tokens": 0,
+        "initial_input_tokens": 1657
+      },
+      "ms": 3090,
+      "arm": "plain_free_text",
+      "model": "gemini-3.5-flash-lite",
+      "modelRaw": null
+    },
+    {
+      "id": "pump-unans-01",
+      "type": "unanswerable",
+      "company": "PUMP",
+      "answerable": false,
+      "refused": true,
+      "answered": false,
+      "factsOk": null,
+      "anchorOk": null,
+      "answerCorrect": null,
+      "pass": true,
+      "citations": 0,
+      "verbatimCitations": 0,
+      "hallucinatedCitations": 0,
+      "quoteChecks": [],
+      "contaminated": null,
+      "answer": "I am sorry, but the provided excerpts do not contain any free cash flow guidance for 2027 from ProPetro.",
+      "usage": {
+        "total_tokens": 1789,
+        "total_input_tokens": 1712,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 1712
+          }
+        ],
+        "total_cached_tokens": 0,
+        "total_output_tokens": 77,
+        "total_tool_use_tokens": 0,
+        "total_thought_tokens": 0,
+        "initial_input_tokens": 1712
+      },
+      "ms": 3514,
+      "arm": "plain_free_text",
+      "model": "gemini-3.5-flash-lite",
+      "modelRaw": null
+    }
+  ],
+  "units": [
+    {
+      "id": "compare:AMD",
+      "status": "done",
+      "ms": 5404,
+      "keySlot": "primary",
+      "model": "gemini-3.5-flash-lite",
+      "quota": false,
+      "attempts": [
+        {
+          "at": null,
+          "keySlot": "primary",
+          "outcome": "failed",
+          "status": 503,
+          "ms": 2084,
+          "error": "Gemini returned 503 on gemini-3.5-flash-lite: gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.",
+          "note": "checkpointed before per-attempt logging; one attempt implied"
+        },
+        {
+          "at": "2026-12-21T15:47:04.348Z",
+          "keySlot": "primary",
+          "outcome": "ok",
+          "status": 200,
+          "ms": 5404
+        }
+      ]
+    },
+    {
+      "id": "compare:MSFT",
+      "status": "done",
+      "ms": 5278,
+      "keySlot": "primary",
+      "model": "gemini-3.5-flash-lite",
+      "quota": false,
+      "attempts": [
+        {
+          "at": null,
+          "keySlot": "primary",
+          "outcome": "failed",
+          "status": 503,
+          "ms": 2009,
+          "error": "Gemini returned 503 on gemini-3.5-flash-lite: gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.",
+          "note": "checkpointed before per-attempt logging; one attempt implied"
+        },
+        {
+          "at": "2026-12-21T15:47:09.764Z",
+          "keySlot": "primary",
+          "outcome": "failed",
+          "status": 503,
+          "ms": 1201,
+          "error": "Gemini returned 503 on gemini-3.5-flash-lite: gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+        },
+        {
+          "at": "2026-12-21T15:47:40.976Z",
+          "keySlot": "primary",
+          "outcome": "failed",
+          "status": 503,
+          "ms": 1020,
+          "error": "Gemini returned 503 on gemini-3.5-flash-lite: gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+        },
+        {
+          "at": "2026-12-21T15:48:42.005Z",
+          "keySlot": "primary",
+          "outcome": "ok",
+          "status": 200,
+          "ms": 5278
+        }
+      ]
+    },
+    {
+      "id": "compare:TXN",
+      "status": "done",
+      "ms": 5098,
+      "keySlot": "primary",
+      "model": "gemini-3.5-flash-lite",
+      "quota": false,
+      "attempts": [
+        {
+          "at": null,
+          "keySlot": "primary",
+          "outcome": "ok",
+          "status": 200,
+          "ms": 5098,
+          "note": "checkpointed before per-attempt logging; one attempt implied"
+        }
+      ]
+    },
+    {
+      "id": "compare:AVD",
+      "status": "done",
+      "ms": 4982,
+      "keySlot": "primary",
+      "model": "gemini-3.5-flash-lite",
+      "quota": false,
+      "attempts": [
+        {
+          "at": null,
+          "keySlot": "primary",
+          "outcome": "failed",
+          "status": 503,
+          "ms": 1744,
+          "error": "Gemini returned 503 on gemini-3.5-flash-lite: gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.",
+          "note": "checkpointed before per-attempt logging; one attempt implied"
+        },
+        {
+          "at": "2026-12-21T15:48:47.296Z",
+          "keySlot": "primary",
+          "outcome": "ok",
+          "status": 200,
+          "ms": 4982
+        }
+      ]
+    },
+    {
+      "id": "compare:PUMP",
+      "status": "done",
+      "ms": 5113,
+      "keySlot": "primary",
+      "model": "gemini-3.5-flash-lite",
+      "quota": false,
+      "attempts": [
+        {
+          "at": null,
+          "keySlot": "primary",
+          "outcome": "ok",
+          "status": 200,
+          "ms": 5113,
+          "note": "checkpointed before per-attempt logging; one attempt implied"
+        }
+      ]
+    },
+    {
+      "id": "ask:amd-fact-01",
+      "status": "done",
+      "ms": 3985,
+      "keySlot": "primary",
+      "model": "gemini-3.5-flash-lite",
+      "quota": false,
+      "attempts": [
+        {
+          "at": null,
+          "keySlot": "primary",
+          "outcome": "ok",
+          "status": 200,
+          "ms": 3985,
+          "note": "checkpointed before per-attempt logging; one attempt implied"
+        }
+      ]
+    },
+    {
+      "id": "ask:amd-near-period-01",
+      "status": "done",
+      "ms": 3886,
+      "keySlot": "primary",
+      "model": "gemini-3.5-flash-lite",
+      "quota": false,
+      "attempts": [
+        {
+          "at": null,
+          "keySlot": "primary",
+          "outcome": "ok",
+          "status": 200,
+          "ms": 3886,
+          "note": "checkpointed before per-attempt logging; one attempt implied"
+        }
+      ]
+    },
+    {
+      "id": "ask:msft-fact-01",
+      "status": "done",
+      "ms": 3381,
+      "keySlot": "primary",
+      "model": "gemini-3.5-flash-lite",
+      "quota": false,
+      "attempts": [
+        {
+          "at": null,
+          "keySlot": "primary",
+          "outcome": "ok",
+          "status": 200,
+          "ms": 3381,
+          "note": "checkpointed before per-attempt logging; one attempt implied"
+        }
+      ]
+    },
+    {
+      "id": "ask:msft-unans-01",
+      "status": "done",
+      "ms": 3722,
+      "keySlot": "primary",
+      "model": "gemini-3.5-flash-lite",
+      "quota": false,
+      "attempts": [
+        {
+          "at": null,
+          "keySlot": "primary",
+          "outcome": "failed",
+          "status": 503,
+          "ms": 1118,
+          "error": "Gemini returned 503 on gemini-3.5-flash-lite: gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.",
+          "note": "checkpointed before per-attempt logging; one attempt implied"
+        },
+        {
+          "at": "2026-12-21T15:48:52.282Z",
+          "keySlot": "primary",
+          "outcome": "ok",
+          "status": 200,
+          "ms": 3722
+        }
+      ]
+    },
+    {
+      "id": "ask:txn-fact-01",
+      "status": "done",
+      "ms": 3302,
+      "keySlot": "primary",
+      "model": "gemini-3.5-flash-lite",
+      "quota": false,
+      "attempts": [
+        {
+          "at": null,
+          "keySlot": "primary",
+          "outcome": "failed",
+          "status": 503,
+          "ms": 1099,
+          "error": "Gemini returned 503 on gemini-3.5-flash-lite: gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.",
+          "note": "checkpointed before per-attempt logging; one attempt implied"
+        },
+        {
+          "at": "2026-12-21T15:48:56.008Z",
+          "keySlot": "primary",
+          "outcome": "ok",
+          "status": 200,
+          "ms": 3302
+        }
+      ]
+    },
+    {
+      "id": "ask:txn-cross-01",
+      "status": "done",
+      "ms": 5677,
+      "keySlot": "primary",
+      "model": "gemini-3.5-flash-lite",
+      "quota": false,
+      "attempts": [
+        {
+          "at": null,
+          "keySlot": "primary",
+          "outcome": "failed",
+          "status": 503,
+          "ms": 1032,
+          "error": "Gemini returned 503 on gemini-3.5-flash-lite: gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.",
+          "note": "checkpointed before per-attempt logging; one attempt implied"
+        },
+        {
+          "at": "2026-12-21T15:53:10.659Z",
+          "keySlot": "primary",
+          "outcome": "ok",
+          "status": 200,
+          "ms": 5677
+        }
+      ]
+    },
+    {
+      "id": "ask:avd-fact-01",
+      "status": "done",
+      "ms": 3810,
+      "keySlot": "primary",
+      "model": "gemini-3.5-flash-lite",
+      "quota": false,
+      "attempts": [
+        {
+          "at": null,
+          "keySlot": "primary",
+          "outcome": "ok",
+          "status": 200,
+          "ms": 3810,
+          "note": "checkpointed before per-attempt logging; one attempt implied"
+        }
+      ]
+    },
+    {
+      "id": "ask:avd-near-company-01",
+      "status": "done",
+      "ms": 4395,
+      "keySlot": "primary",
+      "model": "gemini-3.5-flash-lite",
+      "quota": false,
+      "attempts": [
+        {
+          "at": null,
+          "keySlot": "primary",
+          "outcome": "ok",
+          "status": 200,
+          "ms": 4395,
+          "note": "checkpointed before per-attempt logging; one attempt implied"
+        }
+      ]
+    },
+    {
+      "id": "ask:pump-cross-01",
+      "status": "done",
+      "ms": 6195,
+      "keySlot": "primary",
+      "model": "gemini-3.5-flash-lite",
+      "quota": false,
+      "attempts": [
+        {
+          "at": null,
+          "keySlot": "primary",
+          "outcome": "ok",
+          "status": 200,
+          "ms": 6195,
+          "note": "checkpointed before per-attempt logging; one attempt implied"
+        }
+      ]
+    },
+    {
+      "id": "ask:pump-unans-01",
+      "status": "done",
+      "ms": 26665,
+      "keySlot": "primary",
+      "model": "gemini-3.5-flash-lite",
+      "quota": false,
+      "attempts": [
+        {
+          "at": null,
+          "keySlot": "primary",
+          "outcome": "ok",
+          "status": 200,
+          "ms": 26665,
+          "note": "checkpointed before per-attempt logging; one attempt implied"
+        }
+      ]
+    },
+    {
+      "id": "plain:amd-fact-01",
+      "status": "done",
+      "ms": 3142,
+      "keySlot": "primary",
+      "model": "gemini-3.5-flash-lite",
+      "quota": false,
+      "attempts": [
+        {
+          "at": null,
+          "keySlot": "primary",
+          "outcome": "failed",
+          "status": 503,
+          "ms": 927,
+          "error": "Gemini returned 503 on gemini-3.5-flash-lite: gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.",
+          "note": "checkpointed before per-attempt logging; one attempt implied"
+        },
+        {
+          "at": "2026-12-21T15:53:16.346Z",
+          "keySlot": "primary",
+          "outcome": "failed",
+          "status": 503,
+          "ms": 1445,
+          "error": "Gemini returned 503 on gemini-3.5-flash-lite: gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+        },
+        {
+          "at": "2026-12-21T15:53:47.798Z",
+          "keySlot": "primary",
+          "outcome": "ok",
+          "status": 200,
+          "ms": 3142
+        }
+      ]
+    },
+    {
+      "id": "plain:txn-cross-01",
+      "status": "done",
+      "ms": 3090,
+      "keySlot": "primary",
+      "model": "gemini-3.5-flash-lite",
+      "quota": false,
+      "attempts": [
+        {
+          "at": null,
+          "keySlot": "primary",
+          "outcome": "ok",
+          "status": 200,
+          "ms": 3090,
+          "note": "checkpointed before per-attempt logging; one attempt implied"
+        }
+      ]
+    },
+    {
+      "id": "plain:pump-unans-01",
+      "status": "done",
+      "ms": 3514,
+      "keySlot": "primary",
+      "model": "gemini-3.5-flash-lite",
+      "quota": false,
+      "attempts": [
+        {
+          "at": null,
+          "keySlot": "primary",
+          "outcome": "ok",
+          "status": 200,
+          "ms": 3514,
+          "note": "checkpointed before per-attempt logging; one attempt implied"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "claimwatch/eval-diagnostic@1",
+  "scored": false,
+  "note": "Unscored diagnostic. One fresh model sample, not the answer from the scored run, and not part of any metric.",
+  "questionId": "amd-near-period-01",
+  "question": "What revenue guidance did AMD give for the fourth quarter of 2025?",
+  "type": "near_miss_period",
+  "ranAt": "2026-12-21T15:54:11.091Z",
+  "ms": 4834,
+  "keySlot": "primary",
+  "modelChain": [
+    "gemini-3.5-flash-lite"
+  ],
+  "model": "gemini-3.5-flash-lite",
+  "corpusHash": "6f0d79db16e20792",
+  "httpStatuses": [
+    200
+  ],
+  "error": null,
+  "modelRaw": {
+    "available": true,
+    "refused": true,
+    "answer": "",
+    "refusalReason": "The provided excerpts do not contain revenue guidance for the fourth quarter of 2025.",
+    "citationIds": []
+  },
+  "served": {
+    "refused": true,
+    "answer": "",
+    "refusalReason": "The provided excerpts do not contain revenue guidance for the fourth quarter of 2025.",
+    "citations": [],
+    "rejected": []
+  },
+  "forbiddenInModelAnswer": false
+}

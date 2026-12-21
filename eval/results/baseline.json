@@ -2,13 +2,18 @@
   "schema": "guidance-drift/eval-results@2",
   "mode": "baseline",
   "model": null,
-  "ranAt": "2026-12-13T15:35:24.567Z",
-  "startedAt": "2026-12-13T15:35:24.375Z",
+  "modelChain": null,
+  "modelsAnswered": {},
+  "deployedModelEvidence": null,
+  "ranAt": "2026-12-21T16:05:11.858Z",
+  "startedAt": "2026-12-21T16:05:11.604Z",
   "corpusHash": "6f0d79db16e20792",
   "suiteHash": "c29a24a8d7196d90",
   "budget": {
     "callsPlanned": 18,
-    "callsCompleted": 0,
+    "callsSucceeded": 0,
+    "callsFailed": 0,
+    "callsAttempted": 0,
     "cap": 18
   },
   "runComplete": true,
@@ -31,6 +36,9 @@
     "labelCount": 43,
     "overall": {
       "gtItems": 43,
+      "gtItemsRun": 0,
+      "companies": 5,
+      "companiesRun": 0,
       "predicted": 0,
       "matched": 0,
       "correct": 0,
@@ -44,10 +52,10 @@
       },
       "recall": {
         "k": 0,
-        "n": 43,
-        "pct": 0,
-        "low": 0,
-        "high": 8.2
+        "n": 0,
+        "pct": null,
+        "low": null,
+        "high": null
       },
       "directionAccuracy": {
         "k": 0,
@@ -72,10 +80,10 @@
       },
       "strictRecall": {
         "k": 0,
-        "n": 43,
-        "pct": 0,
-        "low": 0,
-        "high": 8.2
+        "n": 0,
+        "pct": null,
+        "low": null,
+        "high": null
       },
       "matchF1": null,
       "strictF1": null
@@ -393,13 +401,16 @@
       "pass": true,
       "citations": 3,
       "verbatimCitations": 3,
+      "anchorsRetrieved": null,
       "contaminated": null,
       "rejectedIds": 0,
       "answer": "For the fourth quarter of 2026, AMD expects revenue to be approximately $17 billion, plus or minus 3%. “We delivered a record quarter with revenue exceeding the high end of our guidance as Data Center segment sales nearly doubled year-over-year,” said Dr. Lisa Su, AMD chair and CEO.",
       "refusalReason": "",
       "usage": null,
       "ms": 0,
-      "arm": "retrieval_only"
+      "arm": "retrieval_only",
+      "model": null,
+      "modelRaw": null
     },
     {
       "id": "amd-near-period-01",
@@ -414,13 +425,16 @@
       "pass": false,
       "citations": 3,
       "verbatimCitations": 3,
+      "anchorsRetrieved": null,
       "contaminated": true,
       "rejectedIds": 0,
       "answer": "For the fourth quarter of 2026, AMD expects revenue to be approximately $17 billion, plus or minus 3%. “We delivered a record quarter with revenue exceeding the high end of our guidance as Data Center segment sales nearly doubled year-over-year,” said Dr. Lisa Su, AMD chair and CEO.",
       "refusalReason": "",
       "usage": null,
       "ms": 0,
-      "arm": "retrieval_only"
+      "arm": "retrieval_only",
+      "model": null,
+      "modelRaw": null
     },
     {
       "id": "msft-fact-01",
@@ -435,13 +449,16 @@
       "pass": false,
       "citations": 3,
       "verbatimCitations": 3,
+      "anchorsRetrieved": null,
       "contaminated": null,
       "rejectedIds": 0,
       "answer": "Highlights from the first quarter of fiscal year 2027 compared with the first quarter of fiscal year 2026 included: During the first quarter of fiscal year 2027 we made changes to our segments.",
       "refusalReason": "",
       "usage": null,
       "ms": 0,
-      "arm": "retrieval_only"
+      "arm": "retrieval_only",
+      "model": null,
+      "modelRaw": null
     },
     {
       "id": "msft-unans-01",
@@ -456,13 +473,16 @@
       "pass": false,
       "citations": 3,
       "verbatimCitations": 3,
+      "anchorsRetrieved": null,
       "contaminated": null,
       "rejectedIds": 0,
       "answer": "In Azure, we expect Q2 revenue growth of approximately 37% in constant currency as demand remains significantly ahead of the capacity we have available. Commercial remaining performance obligation Commercial portion of revenue (comprising Azure, Microsoft 365 commercial cloud, Server products, Microsoft 365 commercial products, Industry solutions, and Frontier and support services) allocated to re",
       "refusalReason": "",
       "usage": null,
       "ms": 0,
-      "arm": "retrieval_only"
+      "arm": "retrieval_only",
+      "model": null,
+      "modelRaw": null
     },
     {
       "id": "txn-fact-01",
@@ -477,13 +497,16 @@
       "pass": false,
       "citations": 3,
       "verbatimCitations": 3,
+      "anchorsRetrieved": null,
       "contaminated": null,
       "rejectedIds": 0,
       "answer": "We expect our effective tax rate to be about 13% in the fourth quarter. OCTOBER 21, 2026 / 8:30PM, TXN.OQ - Q3 2026 Texas Instruments Inc Earnings Call Turning to our outlook for the fourth quarter, we expect TI's revenue in the range of $5.8 billion to $6.3 billion and earnings per share to be in the range of $2.45 to $2.79.",
       "refusalReason": "",
       "usage": null,
       "ms": 0,
-      "arm": "retrieval_only"
+      "arm": "retrieval_only",
+      "model": null,
+      "modelRaw": null
     },
     {
       "id": "txn-cross-01",
@@ -498,13 +521,16 @@
       "pass": false,
       "citations": 3,
       "verbatimCitations": 3,
+      "anchorsRetrieved": null,
       "contaminated": null,
       "rejectedIds": 0,
       "answer": "OCTOBER 21, 2026 / 8:30PM, TXN.OQ - Q3 2026 Texas Instruments Inc Earnings Call Turning to our outlook for the fourth quarter, we expect TI's revenue in the range of $5.8 billion to $6.3 billion and earnings per share to be in the range of $2.45 to $2.79. PRESENTATION Mike Beckman - Texas Instruments Incorporated - Head of Investor Relations, Vice President Welcome to the Texas Instruments third q",
       "refusalReason": "",
       "usage": null,
       "ms": 0,
-      "arm": "retrieval_only"
+      "arm": "retrieval_only",
+      "model": null,
+      "modelRaw": null
     },
     {
       "id": "avd-fact-01",
@@ -519,13 +545,16 @@
       "pass": true,
       "citations": 3,
       "verbatimCitations": 3,
+      "anchorsRetrieved": null,
       "contaminated": null,
       "rejectedIds": 0,
       "answer": "We now expect full-year revenue to be in the range of $500 million to $530 million, down from our prior range of $530 million to $550 million. After his review, I’ll come back with our 2026 full-year outlook and our progress towards our 2028 targets.",
       "refusalReason": "",
       "usage": null,
       "ms": 0,
-      "arm": "retrieval_only"
+      "arm": "retrieval_only",
+      "model": null,
+      "modelRaw": null
     },
     {
       "id": "avd-near-company-01",
@@ -540,13 +569,16 @@
       "pass": false,
       "citations": 3,
       "verbatimCitations": 3,
+      "anchorsRetrieved": null,
       "contaminated": false,
       "rejectedIds": 0,
       "answer": "PRESENTATION Mike Beckman - Texas Instruments Incorporated - Head of Investor Relations, Vice President Welcome to the Texas Instruments third quarter 2026 earnings conference call. OCTOBER 21, 2026 / 8:30PM, TXN.OQ - Q3 2026 Texas Instruments Inc Earnings Call Haviv Ilan - Texas Instruments Incorporated - President, Chief Executive Officer, Chairman Yeah, first, a high-level picture, Harlan.",
       "refusalReason": "",
       "usage": null,
       "ms": 0,
-      "arm": "retrieval_only"
+      "arm": "retrieval_only",
+      "model": null,
+      "modelRaw": null
     },
     {
       "id": "pump-cross-01",
@@ -561,13 +593,16 @@
       "pass": false,
       "citations": 3,
       "verbatimCitations": 3,
+      "anchorsRetrieved": null,
       "contaminated": null,
       "rejectedIds": 0,
       "answer": "We now anticipate full-year 2026 capital expenditures incurred to be between $525 million and $575 million. Turning to our outlook, we anticipate full-year 2026 capital expenditures incurred to be between $525 million and $575 million.",
       "refusalReason": "",
       "usage": null,
       "ms": 0,
-      "arm": "retrieval_only"
+      "arm": "retrieval_only",
+      "model": null,
+      "modelRaw": null
     },
     {
       "id": "pump-unans-01",
@@ -582,13 +617,16 @@
       "pass": false,
       "citations": 3,
       "verbatimCitations": 3,
+      "anchorsRetrieved": null,
       "contaminated": null,
       "rejectedIds": 0,
       "answer": "Non-GAAP Financial Measures Adjusted EBITDA, Free Cash Flow and Free Cash Flow for Completions Business are not financial measures presented in accordance with GAAP. You should not consider Adjusted EBITDA, Free Cash Flow or Free Cash Flow for Completions Business in isolation or as a substitute for an analysis of our results as reported under GAAP.",
       "refusalReason": "",
       "usage": null,
       "ms": 0,
-      "arm": "retrieval_only"
+      "arm": "retrieval_only",
+      "model": null,
+      "modelRaw": null
     },
     {
       "id": "amd-workflow-01",
@@ -603,6 +641,81 @@
       "company": "MSFT",
       "answerable": true,
       "status": "not_applicable_retrieval_only"
+    }
+  ],
+  "perQuestionPlain": [],
+  "units": [
+    {
+      "id": "compare:AMD",
+      "status": "pending"
+    },
+    {
+      "id": "compare:MSFT",
+      "status": "pending"
+    },
+    {
+      "id": "compare:TXN",
+      "status": "pending"
+    },
+    {
+      "id": "compare:AVD",
+      "status": "pending"
+    },
+    {
+      "id": "compare:PUMP",
+      "status": "pending"
+    },
+    {
+      "id": "ask:amd-fact-01",
+      "status": "pending"
+    },
+    {
+      "id": "ask:amd-near-period-01",
+      "status": "pending"
+    },
+    {
+      "id": "ask:msft-fact-01",
+      "status": "pending"
+    },
+    {
+      "id": "ask:msft-unans-01",
+      "status": "pending"
+    },
+    {
+      "id": "ask:txn-fact-01",
+      "status": "pending"
+    },
+    {
+      "id": "ask:txn-cross-01",
+      "status": "pending"
+    },
+    {
+      "id": "ask:avd-fact-01",
+      "status": "pending"
+    },
+    {
+      "id": "ask:avd-near-company-01",
+      "status": "pending"
+    },
+    {
+      "id": "ask:pump-cross-01",
+      "status": "pending"
+    },
+    {
+      "id": "ask:pump-unans-01",
+      "status": "pending"
+    },
+    {
+      "id": "plain:amd-fact-01",
+      "status": "pending"
+    },
+    {
+      "id": "plain:txn-cross-01",
+      "status": "pending"
+    },
+    {
+      "id": "plain:pump-unans-01",
+      "status": "pending"
     }
   ]
 }
