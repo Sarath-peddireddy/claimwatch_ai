@@ -60,7 +60,7 @@ export async function plainAnswer({ question, ticker }) {
     '',
     'Answer from these excerpts only. Copy your supporting sentences exactly into "quote". Return JSON.',
   ].filter(Boolean).join('\n');
-  const { data, usage } = await generateJSON({ system: SYSTEM, input, schema: SCHEMA, maxOutputTokens: 1200 });
+  const { data, usage, model, trail } = await generateJSON({ system: SYSTEM, input, schema: SCHEMA, maxOutputTokens: 1200 });
   return {
     ok: true,
     refused: Boolean(data.refused) || !(data.quotes || []).length,
@@ -68,7 +68,9 @@ export async function plainAnswer({ question, ticker }) {
     refusalReason: data.refusal_reason || '',
     quotes: (data.quotes || []).map((x) => ({ docId: x.document_id, quote: x.quote })),
     usage,
-    model: modelName(),
+    // The model that actually answered, not the head of the chain.
+    model: model || modelName(),
+    modelsTried: trail,
     calls: 1,
   };
 }

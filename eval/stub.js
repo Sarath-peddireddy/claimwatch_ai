@@ -130,9 +130,18 @@ export function installStub() {
   // calls, which is how the resume path is tested without spending quota.
   const failAfter = Number(process.env.STUB_FAIL_AFTER || 0);
   let served = 0;
+  const fail503 = new Set(String(process.env.STUB_503_CALLS || '').split(',').map(Number).filter(Boolean));
   globalThis.fetch = async (url, init) => {
     if (!String(url).includes('generativelanguage.googleapis.com')) return real(url, init);
     served += 1;
+    // STUB_503_CALLS=1,2 answers those call numbers with a 503 "high demand",
+    // which is how the retry path is tested without spending quota.
+    if (fail503.has(served)) {
+      return new Response(
+        JSON.stringify({ error: { message: 'stub-model is currently experiencing high demand (stub 503).' } }),
+        { status: 503, headers: { 'content-type': 'application/json' } },
+      );
+    }
     if (failAfter && served > failAfter) {
       return new Response(
         JSON.stringify({ error: { message: 'Rate limit exceeded for model stub-model (limit: 20 requests per day on Free Tier).', code: 'too_many_requests' } }),

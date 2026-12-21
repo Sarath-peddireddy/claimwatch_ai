@@ -2,6 +2,9 @@
 // Eval harness for guidance drift.
 //
 //   npm run eval             real run: needs GEMINI_API_KEY. 18 model calls.
+//                            This script does not read .env; load it with
+//                            node --env-file=.env eval/run-eval.js, and pin the
+//                            model with GEMINI_MODEL so every unit uses the same one.
 //   npm run eval:baseline    retrieval only, 0 calls, always available
 //   npm run eval:stub        offline model stub, 0 real calls, proves the harness
 //   npm run eval:plan        print the call plan and the budget, spend nothing
@@ -25,10 +28,12 @@ import { sentenceById, sentences, docsFor } from '../src/core/corpus.js';
 import { search } from '../src/core/retrieve.js';
 import { normalizeForMatch } from '../src/core/text.js';
 import { verifyQuote } from '../src/core/verify.js';
-import { isConfigured, modelName } from '../src/core/gemini.js';
+import { isConfigured, modelName, modelChain } from '../src/core/gemini.js';
 import { plainAnswer } from './lib/plain-arm.js';
 import { installStub } from './stub.js';
+import { installTap, modelJson } from './lib/tap.js';
 import { wilson, fmt, median, p95, matchesAll, matchesAny } from './lib/metrics.js';
+import { scoreMovements } from './lib/score-movements.js';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const RESULTS = path.join(ROOT, 'eval', 'results');
@@ -44,6 +49,9 @@ const argOf = (f) => {
 const MODE = has('--baseline') ? 'baseline' : has('--stub') ? 'stub' : 'model';
 const BUDGET = Number(argOf('--budget') || questionsDoc.meta.budget.modelCalls || 18);
 const ONLY = argOf('--only');
+// A label for which key this process was started with (primary, fb1, fb2). It
+// is recorded per unit; the key itself never is.
+const KEY_SLOT = process.env.EVAL_KEY_SLOT || 'unspecified';
 const QUESTIONS = questionsDoc.questions;
 const ABLATION = questionsDoc.meta.ablationQuestions || [];
 const EQ = movementsDoc.meta.directionEquivalence;
@@ -172,6 +180,14 @@ function scoreAsk(q, result) {
     : null;
   const factsOk = q.answerable ? matchesAll(q.expect || [], answer) : null;
   const contaminated = q.forbidden ? !refused && matchesAny(q.forbidden, answer) : null;
+  // Was each anchor group even among the passages the model was shown? Separates
+  // a retrieval miss from a model miss. Null when the result carries no retrieval.
+  const shown = Array.isArray(result.retrieval)
+    ? result.retrieval.map((h) => sentenceById(h.id)?.text || '').join(' \n ')
+    : null;
+  const anchorsRetrieved = q.answerable && shown !== null
+    ? (q.anchorGroups || []).map((g) => matchesAny(g, shown))
+    : null;
   return {
     id: q.id,
     type: q.type,
@@ -185,6 +201,7 @@ function scoreAsk(q, result) {
     pass: q.answerable ? Boolean(factsOk && !refused && anchorOk) : Boolean(refused),
     citations: citations.length,
     verbatimCitations: verbatim,
+    anchorsRetrieved,
     contaminated,
     rejectedIds: (result.rejected || []).length,
     answer: answer.slice(0, 400),
@@ -199,8 +216,10 @@ function scorePlain(q, result) {
   const quotes = result.quotes || [];
   let verified = 0;
   let anchorOk = false;
+  const quoteChecks = [];
   for (const x of quotes) {
     const v = verifyQuote(x.docId, x.quote);
+    quoteChecks.push({ docId: x.docId, quote: String(x.quote || '').slice(0, 300), ok: v.ok, reason: v.ok ? null : v.reason });
     if (v.ok) {
       verified += 1;
       if (q.answerable && (q.anchorGroups || []).some((g) => matchesAny(g, x.quote))) anchorOk = true;
@@ -221,6 +240,7 @@ function scorePlain(q, result) {
     citations: quotes.length,
     verbatimCitations: verified,
     hallucinatedCitations: quotes.length - verified,
+    quoteChecks,
     contaminated: q.forbidden ? !refused && matchesAny(q.forbidden, answer) : null,
     answer: answer.slice(0, 400),
     usage: result.usage || null,
@@ -252,103 +272,8 @@ function scoreCompareQuestion(q, result) {
   return { id: q.id, type: q.type, company: q.company, pass, detail, note: null };
 }
 
-function directionOk(gtDirection, predDirection) {
-  return (EQ[gtDirection] || []).includes(String(predDirection || '').toLowerCase());
-}
-function sidesOk(gtSides, pred) {
-  return Boolean(pred.filing) === Boolean(gtSides.filing) && Boolean(pred.call) === Boolean(gtSides.call);
-}
-
-function scoreMovements(compareById) {
-  const perCompany = [];
-  const totals = { gt: 0, predicted: 0, matched: 0, correct: 0, directionCorrect: 0, sidesCorrect: 0, pending: 0 };
-  const items = [];
-
-  for (const [company, spec] of Object.entries(movementsDoc.companies)) {
-    totals.gt += spec.items.length;
-    const result = compareById[company];
-    if (!result) {
-      totals.pending += spec.items.length;
-      perCompany.push({ company, status: 'pending', gt: spec.items.length });
-      continue;
-    }
-    const preds = result.ok === false ? [] : result.items || [];
-    const used = new Set();
-    const pairs = [];
-    for (const g of spec.items) {
-      const re = new RegExp(g.metricPattern, 'i');
-      const idx = preds.findIndex((p, i) => !used.has(i) && re.test(`${p.metric || ''} ${p.guidanceStated || ''}`));
-      if (idx >= 0) {
-        used.add(idx);
-        pairs.push({ gt: g, pred: preds[idx] });
-      }
-    }
-    let dirs = 0;
-    let sides = 0;
-    let correct = 0;
-    for (const { gt, pred } of pairs) {
-      const d = directionOk(gt.direction, pred.direction);
-      const s = sidesOk(gt.sides, pred);
-      if (d) dirs += 1;
-      if (s) sides += 1;
-      if (d && s) correct += 1;
-      items.push({
-        company,
-        gt: gt.id,
-        metric: gt.metric,
-        gtDirection: gt.direction,
-        predDirection: pred.direction || null,
-        predMetric: pred.metric || null,
-        directionCorrect: d,
-        sidesCorrect: s,
-        correct: d && s,
-      });
-    }
-    const missed = spec.items.filter((g) => !pairs.some((p) => p.gt.id === g.id)).map((g) => g.id);
-    const spurious = preds.filter((_, i) => !used.has(i)).map((p) => p.metric);
-    totals.predicted += preds.length;
-    totals.matched += pairs.length;
-    totals.correct += correct;
-    totals.directionCorrect += dirs;
-    totals.sidesCorrect += sides;
-    perCompany.push({
-      company,
-      status: 'done',
-      gt: spec.items.length,
-      predicted: preds.length,
-      matched: pairs.length,
-      correct,
-      directionCorrect: dirs,
-      sidesCorrect: sides,
-      rejectedIds: (result.rejected || []).length,
-      precision: wilson(pairs.length, preds.length),
-      recall: wilson(pairs.length, spec.items.length),
-      directionAccuracy: wilson(dirs, pairs.length),
-      strictPrecision: wilson(correct, preds.length),
-      strictRecall: wilson(correct, spec.items.length),
-      missed,
-      spurious,
-    });
-  }
-
-  const f1 = (p, r) => (p + r > 0 ? Number(((2 * p * r) / (p + r)).toFixed(1)) : null);
-  const overall = {
-    gtItems: totals.gt,
-    predicted: totals.predicted,
-    matched: totals.matched,
-    correct: totals.correct,
-    pendingItems: totals.pending,
-    precision: wilson(totals.matched, totals.predicted),
-    recall: wilson(totals.matched, totals.gt),
-    directionAccuracy: wilson(totals.directionCorrect, totals.matched),
-    evidenceSideAccuracy: wilson(totals.sidesCorrect, totals.matched),
-    strictPrecision: wilson(totals.correct, totals.predicted),
-    strictRecall: wilson(totals.correct, totals.gt),
-  };
-  overall.matchF1 = f1(overall.precision.pct || 0, overall.recall.pct || 0);
-  overall.strictF1 = f1(overall.strictPrecision.pct || 0, overall.strictRecall.pct || 0);
-  return { perCompany, overall, items };
-}
+// Movement scoring lives in eval/lib/score-movements.js so the recorded
+// comparisons (eval/score-recorded.mjs) are scored by the same code.
 
 function summarizeArm(records, { latency = [] } = {}) {
   const qa = records.filter((r) => r.type === 'single_doc_fact' || r.type === 'cross_doc_join');
@@ -397,6 +322,91 @@ function runBaseline(q) {
     items: [],
     toneShifts: [],
     summary: hits.length ? hits[0].text : '',
+  };
+}
+
+// ---------------------------------------------------------------- deployed model
+
+// What the deployed app actually ran on, read from the model trail stored in
+// each recorded comparison. Derived from the files, never typed in, so the
+// statement in the results cannot drift from the evidence.
+async function deployedModelEvidence() {
+  const dir = path.join(ROOT, 'recorded');
+  let files = [];
+  try {
+    files = (await fs.readdir(dir)).filter((f) => f.endsWith('.json') && f !== 'index.json');
+  } catch {
+    return null;
+  }
+  const rows = [];
+  for (const f of files.sort()) {
+    try {
+      const p = JSON.parse(await fs.readFile(path.join(dir, f), 'utf8'));
+      if (p.stub || !p.result) continue;
+      const trail = p.result.modelsTried || [];
+      rows.push({
+        ticker: p.ticker,
+        capturedAt: p.capturedAt,
+        answeredBy: p.model,
+        trail: trail.map((t) => `${t.model}: ${t.outcome}${t.status ? ` ${t.status}` : ''}`),
+      });
+    } catch {
+      /* unreadable recording: not evidence */
+    }
+  }
+  if (!rows.length) return null;
+  const primary = DEFAULT_PRIMARY;
+  const primaryFailed = rows.filter((r) => {
+    const t = r.trail.find((x) => x.startsWith(`${primary}:`));
+    return t && !t.endsWith(': ok');
+  });
+  const answeredBy = [...new Set(rows.map((r) => r.answeredBy))];
+  const outcomes = primaryFailed.map((r) => r.trail.find((x) => x.startsWith(`${primary}:`)).split(': ')[1]);
+  const statement = primaryFailed.length === rows.length
+    ? `In all ${rows.length} recorded comparisons from the deployed app, the primary model (${primary}) did not answer (${outcomes.join(', ')}), and ${answeredBy.join(', ')} answered. The shipped system in practice runs on its last fallback, which is why this run pins it.`
+    : `In ${primaryFailed.length} of ${rows.length} recorded comparisons from the deployed app, the primary model (${primary}) did not answer; answered by: ${answeredBy.join(', ')}.`;
+  return { primary, recordings: rows.length, primaryFailed: primaryFailed.length, answeredBy, statement, rows };
+}
+// The head of the default chain in src/core/gemini.js. Named here only to read
+// the recorded trails against it.
+const DEFAULT_PRIMARY = 'gemini-3.8-flash';
+
+// ---------------------------------------------------------------- attempts
+
+// 30s then 60s. EVAL_RETRY_DELAYS_MS overrides them, for the offline stub only:
+// a model run always uses the defaults.
+const RETRY_503_DELAYS_MS = MODE === 'stub' && process.env.EVAL_RETRY_DELAYS_MS
+  ? process.env.EVAL_RETRY_DELAYS_MS.split(',').map(Number)
+  : [30_000, 60_000];
+
+// Units checkpointed before attempts were logged carry one implied attempt.
+function attemptsOf(unitState) {
+  if (Array.isArray(unitState.attempts)) return unitState.attempts;
+  return [{
+    at: null,
+    keySlot: unitState.keySlot || 'unspecified',
+    outcome: unitState.status === 'done' ? 'ok' : unitState.quota ? 'quota' : 'failed',
+    status: unitState.status === 'done' ? 200 : (/returned (\d{3})/.exec(unitState.error || '')?.[1] ? Number(/returned (\d{3})/.exec(unitState.error)[1]) : null),
+    ms: unitState.ms ?? null,
+    error: unitState.error ? String(unitState.error).slice(0, 300) : undefined,
+    note: 'checkpointed before per-attempt logging; one attempt implied',
+  }];
+}
+
+// What the model itself returned for an ask or plain unit, before the server's
+// no-citation rule can rewrite the answer. Null for compare units.
+function rawModelOutput(unit, captured) {
+  if (unit.kind === 'compare') return null;
+  const ok = captured.filter((c) => c.status === 200).pop();
+  const data = ok ? modelJson(ok.body) : null;
+  if (!data) return { available: false };
+  return {
+    available: true,
+    refused: Boolean(data.refused),
+    answer: String(data.answer || ''),
+    refusalReason: String(data.refusal_reason || ''),
+    citationIds: (data.citations || []).map((c) => c.sentence_id),
+    quotes: unit.kind === 'plain' ? (data.quotes || []).length : undefined,
   };
 }
 
@@ -494,39 +504,66 @@ async function main() {
     }
   } else {
     console.log(`\n${MODE === 'stub' ? 'STUB RUN (offline model, not a result)' : `MODEL RUN (${modelName()})`} — ${planned.length} units, ${plannedCalls} calls, budget ${BUDGET}\n`);
+    // Every attempt is one real request and counts against the budget, retries
+    // included. A 503 ("high demand") is retried after 30s, then 60s; a unit
+    // that still fails stays pending. Anything else (429 included) is not
+    // retried here: a quota wall stops the run so it can resume later.
+    const tap = installTap();
     for (const unit of planned) {
       if (state.units[unit.id]?.status === 'done') {
         console.log(`  ${unit.id.padEnd(28)} cached from a previous run`);
         continue;
       }
-      if (callsUsed + unit.calls > BUDGET) {
-        stoppedBecause = 'budget';
-        break;
-      }
-      const t0 = Date.now();
-      try {
-        const result = await runUnit(unit);
-        const ms = Date.now() - t0;
-        state.units[unit.id] = { status: 'done', ms, calls: unit.calls, result };
-        callsUsed += unit.calls;
-        state.callsToday = callsUsed;
-        await saveState(state);
-        console.log(`  ${unit.id.padEnd(28)} ok  ${String(ms).padStart(6)}ms`);
-      } catch (err) {
-        const ms = Date.now() - t0;
-        const message = err?.message || String(err);
-        const quota = /429|quota|rate limit|RESOURCE_EXHAUSTED|too_many_requests/i.test(message);
-        state.units[unit.id] = { status: 'failed', ms, calls: unit.calls, error: message, quota };
-        callsUsed += unit.calls;
-        state.callsToday = callsUsed;
-        await saveState(state);
-        failures.push({ id: unit.id, error: message, quota });
-        console.log(`  ${unit.id.padEnd(28)} FAIL ${String(ms).padStart(6)}ms  ${message.slice(0, 120)}`);
-        if (quota) {
-          stoppedBecause = 'quota';
+      const previous = state.units[unit.id];
+      const attempts = previous ? [...attemptsOf(previous)] : [];
+      let done = false;
+      let lastFailure = null;
+      for (let retry = 0; retry <= RETRY_503_DELAYS_MS.length; retry += 1) {
+        if (callsUsed + unit.calls > BUDGET) {
+          stoppedBecause = 'budget';
           break;
         }
+        if (retry > 0) {
+          const wait = RETRY_503_DELAYS_MS[retry - 1];
+          console.log(`  ${unit.id.padEnd(28)} 503, retry ${retry} in ${wait / 1000}s`);
+          await new Promise((r) => setTimeout(r, wait));
+        }
+        tap.reset();
+        const t0 = Date.now();
+        try {
+          const result = await runUnit(unit);
+          const ms = Date.now() - t0;
+          const raw = rawModelOutput(unit, tap.take());
+          attempts.push({ at: new Date(t0).toISOString(), keySlot: KEY_SLOT, outcome: 'ok', status: 200, ms });
+          callsUsed += unit.calls;
+          state.callsToday = callsUsed;
+          state.units[unit.id] = { status: 'done', ms, calls: unit.calls, keySlot: KEY_SLOT, attempts, modelRaw: raw, result };
+          await saveState(state);
+          console.log(`  ${unit.id.padEnd(28)} ok  ${String(ms).padStart(6)}ms`);
+          done = true;
+          break;
+        } catch (err) {
+          tap.take();
+          const ms = Date.now() - t0;
+          const message = err?.message || String(err);
+          const status = Number(err?.status) || null;
+          const quota = status === 429 || /429|quota|rate limit|RESOURCE_EXHAUSTED|too_many_requests/i.test(message);
+          attempts.push({ at: new Date(t0).toISOString(), keySlot: KEY_SLOT, outcome: quota ? 'quota' : 'failed', status, ms, error: message.slice(0, 300) });
+          callsUsed += unit.calls;
+          state.callsToday = callsUsed;
+          state.units[unit.id] = { status: 'failed', ms, calls: unit.calls, keySlot: KEY_SLOT, attempts, error: message, quota };
+          await saveState(state);
+          console.log(`  ${unit.id.padEnd(28)} FAIL ${String(ms).padStart(6)}ms  ${message.slice(0, 120)}`);
+          lastFailure = { id: unit.id, error: message, quota, status };
+          if (quota) {
+            stoppedBecause = 'quota';
+            break;
+          }
+          if (status !== 503) break;
+        }
       }
+      if (!done && lastFailure) failures.push(lastFailure);
+      if (stoppedBecause) break;
     }
   }
 
@@ -550,12 +587,12 @@ async function main() {
       if (source) {
         const rec = scoreAsk(q, source.result);
         askRecords.push(rec);
-        perQuestion.push({ ...rec, ms: source.ms, arm: MODE === 'baseline' ? 'retrieval_only' : 'shipped' });
+        perQuestion.push({ ...rec, ms: source.ms, arm: MODE === 'baseline' ? 'retrieval_only' : 'shipped', model: source.result.model || null, modelRaw: source.modelRaw ?? null });
       } else {
         perQuestion.push({ id: q.id, type: q.type, company: q.company, answerable: q.answerable, status: 'pending' });
       }
       const plainUnit = get(`plain:${q.id}`);
-      if (plainUnit) plainRecords.push({ ...scorePlain(q, plainUnit.result), ms: plainUnit.ms });
+      if (plainUnit) plainRecords.push({ ...scorePlain(q, plainUnit.result), ms: plainUnit.ms, arm: 'plain_free_text', model: plainUnit.result.model || null, modelRaw: plainUnit.modelRaw ?? null });
     } else {
       const source = compareById[q.company];
       if (source) {
@@ -574,7 +611,7 @@ async function main() {
     }
   }
 
-  const movements = scoreMovements(compareById);
+  const movements = scoreMovements(movementsDoc, compareById);
   const shipped = summarizeArm(askRecords, { latency: latencies('ask') });
   const plain = summarizeArm(plainRecords, { latency: latencies('plain') });
   const retrieval = MODE === 'baseline' ? shipped : null;
@@ -590,21 +627,44 @@ async function main() {
     ? PLAN.filter((u) => u.kind === 'ask' && !get(`baseline:${u.q.id}`)).map((u) => u.id)
     : PLAN.filter((u) => !get(u.id)).map((u) => u.id);
   const runComplete = pendingUnits.length === 0 && failures.length === 0;
-  const callsCompleted = Object.values(state.units).reduce((n, u) => n + (u.status === 'done' || u.status === 'failed' ? u.calls || 0 : 0), 0);
+  // Attempts, not units: a failed request is attempted, never "completed".
+  const allAttempts = Object.entries(state.units)
+    .filter(([id]) => !id.startsWith('baseline:'))
+    .flatMap(([, u]) => attemptsOf(u));
+  const callsSucceeded = allAttempts.filter((a) => a.outcome === 'ok').length;
+  const callsAttempted = allAttempts.length;
+  const callsFailed = callsAttempted - callsSucceeded;
+
+  // Which model actually answered each completed unit. The head of the chain is
+  // not evidence: with a fallback chain, a unit can be answered by any model in it.
+  const modelsAnswered = {};
+  for (const u of Object.values(state.units)) {
+    if (u.status !== 'done' || !u.result?.model) continue;
+    modelsAnswered[u.result.model] = (modelsAnswered[u.result.model] || 0) + 1;
+  }
+  const answeredList = Object.keys(modelsAnswered);
+  const deployment = MODE === 'model' ? await deployedModelEvidence() : null;
 
   const results = {
     schema: 'guidance-drift/eval-results@2',
     mode: MODE,
-    model: MODE === 'baseline' ? null : MODE === 'stub' ? 'stub (offline, not a result)' : modelName(),
+    model: MODE === 'baseline'
+      ? null
+      : MODE === 'stub'
+        ? 'stub (offline, not a result)'
+        : answeredList.length === 1 ? answeredList[0] : answeredList.length ? answeredList : modelName(),
+    modelChain: MODE === 'baseline' ? null : modelChain(),
+    modelsAnswered,
+    deployedModelEvidence: deployment,
     ranAt: new Date().toISOString(),
     startedAt,
     corpusHash,
     suiteHash,
-    budget: { callsPlanned: PLANNED_CALLS, callsCompleted, cap: BUDGET },
+    budget: { callsPlanned: PLANNED_CALLS, callsSucceeded, callsFailed, callsAttempted, cap: BUDGET },
     runComplete,
     runState: runComplete
       ? 'complete'
-      : `run incomplete, ${callsCompleted} of ${PLANNED_CALLS} calls completed${stoppedBecause ? ` (stopped: ${stoppedBecause})` : ''}`,
+      : `run incomplete: ${callsSucceeded} succeeded, ${callsFailed} failed, ${callsAttempted} attempted; ${PLAN.length - pendingUnits.length} of ${PLAN.length} units done${stoppedBecause ? ` (stopped: ${stoppedBecause})` : ''}`,
     pendingUnits,
     failures,
     questions: {
@@ -627,6 +687,15 @@ async function main() {
       plain: { medianMs: median(latencies('plain')), p95Ms: p95(latencies('plain')), n: latencies('plain').length },
     },
     perQuestion,
+    perQuestionPlain: plainRecords,
+    // One row per unit: which key slot and which model answered it. The slot is a
+    // label passed in EVAL_KEY_SLOT (primary, fb1, fb2); no key value is stored.
+    units: PLAN.map((u) => {
+      const s = state.units[u.id];
+      return s
+        ? { id: u.id, status: s.status === 'done' ? 'done' : 'pending', ms: s.ms, keySlot: s.keySlot || 'unspecified', model: s.result?.model || null, quota: s.quota || false, attempts: attemptsOf(s) }
+        : { id: u.id, status: 'pending' };
+    }),
   };
 
   await fs.mkdir(RESULTS, { recursive: true });
@@ -643,7 +712,8 @@ async function main() {
     console.log('STUB RUN — the model was replaced by a local stub. Harness check, not a result.');
   }
   console.log(bar);
-  console.log(`movement detection   precision ${fmt(movements.overall.precision)}  recall ${fmt(movements.overall.recall)}  F1 ${movements.overall.matchF1}`);
+  console.log(`movement detection   companies run: ${movements.overall.companiesRun}/${movements.overall.companies}  labels in scope: ${movements.overall.gtItemsRun}/${movements.overall.gtItems}`);
+  console.log(`  match precision ${fmt(movements.overall.precision)}  recall ${fmt(movements.overall.recall)}  F1 ${movements.overall.matchF1}`);
   console.log(`  strict (dir+sides) precision ${fmt(movements.overall.strictPrecision)}  recall ${fmt(movements.overall.strictRecall)}`);
   console.log(`  direction accuracy ${fmt(movements.overall.directionAccuracy)}  evidence sides ${fmt(movements.overall.evidenceSideAccuracy)}`);
   for (const c of movements.perCompany) {
