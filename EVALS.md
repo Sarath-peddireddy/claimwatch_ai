@@ -2,7 +2,7 @@
 
 This is the measurement side of guidance drift. It exists to answer one question with numbers instead of adjectives: **when this tool reports a change in forward guidance, or answers a question from a filing, is it right, and can you tell how often it is wrong?**
 
-Everything here runs against a fixed corpus, with no network dependency except the model call itself. Every rate below is a count over its denominator with a 95% Wilson interval, and every number comes from one of two files: `eval/results/latest.json` (the live run) or `eval/results/recorded-score.json` (the recorded comparisons, scored by the same code).
+Everything here runs against a fixed corpus, with no network dependency except the model call itself. Every rate below is a count over its denominator with a 95% Wilson interval, and every number comes from one of three files: `eval/results/latest.json` (the live run), `eval/results/recorded-score-2026-12-17.json` (the comparisons recorded through the deployed app on 17 December) or `eval/results/recorded-score.json` (the comparisons recorded on 21 December, which the app now serves). All three are scored by the same code.
 
 ---
 
@@ -112,21 +112,21 @@ What arm C does **not** guarantee: the answer prose is written by the model and 
 | Started | 2026-12-21T15:38:57Z, resumed twice the same day after 503 failures and a budget stop |
 | Requests | 18 succeeded, 10 failed, 28 attempted, all on the primary key |
 
-**Why the run pins the last fallback model.** The deployed app tries `gemini-3.8-flash`, then `gemini-3.6-flash`, then `gemini-3.5-flash-lite`. In all 5 recorded comparisons from the deployed app (5/5, 100%, 95% CI 56.6-100), the primary model did not answer: three 503 "high demand" responses and two timeouts at its 26 second share of the budget. `gemini-3.5-flash-lite` answered every one. The shipped system in practice runs on its last fallback, so that is the model measured here. This statement is generated from the recordings' own model trails into `latest.json` (`deployedModelEvidence`).
+**Why the run pins the last fallback model.** The deployed app tries `gemini-3.8-flash`, then `gemini-3.6-flash`, then `gemini-3.5-flash-lite`. In all 5 comparisons recorded through the deployed app on 17 December (5/5, 100%, 95% CI 56.6-100), the primary model did not answer: three 503 "high demand" responses and two timeouts at its 26 second share of the budget. `gemini-3.5-flash-lite` answered every one. The shipped system in practice runs on its last fallback, so that is the model measured here. This statement is generated from the recordings' own model trails into `latest.json` (`deployedModelEvidence`).
 
 ### Movement detection
 
-| Metric | Live run, 2026-12-21 | Recordings, 2026-12-17 |
-| --- | --- | --- |
-| Companies run | 5/5 | 5/5 |
-| Strict recall | 19/43 (44.2%, 95% CI 30.4-58.9) | 19/43 (44.2%, 95% CI 30.4-58.9) |
-| Strict precision | 19/21 (90.5%, 95% CI 71.1-97.3) | 19/22 (86.4%, 95% CI 66.7-95.3) |
-| Match recall | 21/43 (48.8%, 95% CI 34.6-63.2) | 22/43 (51.2%, 95% CI 36.8-65.4) |
-| Match precision | 21/21 (100%, 95% CI 84.5-100) | 22/22 (100%, 95% CI 85.1-100) |
-| Direction accuracy on matched | 19/21 (90.5%, 95% CI 71.1-97.3) | 19/22 (86.4%, 95% CI 66.7-95.3) |
-| Evidence-side accuracy on matched | 20/21 (95.2%, 95% CI 77.3-99.2) | 21/22 (95.5%, 95% CI 78.2-99.2) |
+| Metric | Live run, 2026-12-21 | Recordings, 2026-12-17 | Recordings, 2026-12-21 (served) |
+| --- | --- | --- | --- |
+| Companies run | 5/5 | 5/5 | 5/5 |
+| Strict recall | 19/43 (44.2%, 95% CI 30.4-58.9) | 19/43 (44.2%, 95% CI 30.4-58.9) | 20/43 (46.5%, 95% CI 32.5-61.1) |
+| Strict precision | 19/21 (90.5%, 95% CI 71.1-97.3) | 19/22 (86.4%, 95% CI 66.7-95.3) | 20/20 (100%, 95% CI 83.9-100) |
+| Match recall | 21/43 (48.8%, 95% CI 34.6-63.2) | 22/43 (51.2%, 95% CI 36.8-65.4) | 20/43 (46.5%, 95% CI 32.5-61.1) |
+| Match precision | 21/21 (100%, 95% CI 84.5-100) | 22/22 (100%, 95% CI 85.1-100) | 20/20 (100%, 95% CI 83.9-100) |
+| Direction accuracy on matched | 19/21 (90.5%, 95% CI 71.1-97.3) | 19/22 (86.4%, 95% CI 66.7-95.3) | 20/20 (100%, 95% CI 83.9-100) |
+| Evidence-side accuracy on matched | 20/21 (95.2%, 95% CI 77.3-99.2) | 21/22 (95.5%, 95% CI 78.2-99.2) | 20/20 (100%, 95% CI 83.9-100) |
 
-**Strict recall reproduced across two independent runs**, four days apart: the recordings captured through the deployed app on 2026-12-17 and the live run on 2026-12-21, same model. Both are 19/43, and they are the same 19 movements. The only difference between the two runs is that the recordings matched `pump-frac-fleets` (with the wrong direction) and the live run did not report it.
+**Strict recall reproduced across two independent runs**, four days apart: the recordings captured through the deployed app on 2026-12-17 and the live run on 2026-12-21, same model. Both are 19/43, and they are the same 19 movements. The only difference between the two runs is that the recordings matched `pump-frac-fleets` (with the wrong direction) and the live run did not report it. A third run, the comparisons re-recorded locally on 2026-12-21 with the model pinned, scored 20/43: the same 19 movements plus `pump-propwr-capex`, which it got right this time. The 21 December recordings are the ones the app serves; the 17 December files are in git history and their score is kept in `recorded-score-2026-12-17.json`.
 
 Per company, live run:
 
@@ -143,14 +143,14 @@ Wrong on a matched item, in both runs:
 - `amd-q4-gross-margin`: reported as on the call only. The press-release sentence "Non-GAAP gross margin is expected to be approximately 55%." never reaches the model: the candidate filter scores it below its cutoff.
 - `pump-propwr-capex`: reported as `reaffirmed`; labelled `narrowed` (see the judgment calls above).
 
-**Where the misses come from.** `recorded-score.json` records, for every label, whether its evidence sentences are among the candidates `compare.js` sends the model. Those candidates are deterministic, so the same split applies to both runs. These are counts of labels, not estimates, so they carry no interval.
+**Where the misses come from.** `recorded-score.json` records, for every label, whether its evidence sentences are among the candidates `compare.js` sends the model. Those candidates are deterministic for a given recording's input; the 21 December split comes from `recorded-score.json`, the others from `recorded-score-2026-12-17.json`. These are counts of labels, not estimates, so they carry no interval.
 
-| | Live run | Recordings |
-| --- | --- | --- |
-| Missed labels | 22 of 43 | 21 of 43 |
-| Evidence fully shown to the model, still not reported | 19 | 18 |
-| Evidence partly shown (`pump-2027-weighting`: the call side only) | 1 | 1 |
-| Evidence never shown (`amd-2027-pc-market`, `txn-q4-opex`) | 2 | 2 |
+| | Live run | Recordings, 17 Dec | Recordings, 21 Dec |
+| --- | --- | --- | --- |
+| Missed labels | 22 of 43 | 21 of 43 | 23 of 43 |
+| Evidence fully shown to the model, still not reported | 19 | 18 | 19 |
+| Evidence partly shown (`pump-2027-weighting`; on 21 Dec also `amd-q4-gross-margin`) | 1 | 1 | 2 |
+| Evidence never shown (`amd-2027-pc-market`, `txn-q4-opex`) | 2 | 2 | 2 |
 
 Recall is a reporting problem more than a retrieval problem: the model was shown the evidence for most of what it missed and listed three to six items per company where six to ten are labelled.
 
@@ -196,7 +196,7 @@ Every arm C failure on an answerable question traces to retrieval or to the stri
 
 ### Reliability: the deployed model is often unavailable
 
-Of the run's 28 requests to `gemini-3.5-flash-lite`, 10 came back 503 "high demand" (35.7%, 95% CI 20.7-54.2); every unit eventually succeeded after retries 30 and 60 seconds apart. (At the second checkpoint the count was 9 of 25; the final resume added one more 503 and two successes.) Together with the primary model failing in all 5 recordings, this is the main operational finding: on the free tier, the model the product depends on is unavailable for roughly a third of requests, and the fallback chain spends most of a live comparison's time on models that do not answer. On the deployed app the recorded comparisons took a median of 37,983 ms (n=5); the same model called directly in this run took a median of 5,113 ms per comparison (n=5).
+Of the run's 28 requests to `gemini-3.5-flash-lite`, 10 came back 503 "high demand" (35.7%, 95% CI 20.7-54.2); every unit eventually succeeded after retries 30 and 60 seconds apart. (At the second checkpoint the count was 9 of 25; the final resume added one more 503 and two successes.) Together with the primary model failing in all 5 of the 17 December recordings, this is the main operational finding: on the free tier, the model the product depends on is unavailable for roughly a third of requests, and the fallback chain spends most of a live comparison's time on models that do not answer. Captured through the deployed app on 17 December, the recorded comparisons took a median of 37,983 ms (n=5); the same model called directly in this run took a median of 5,113 ms per comparison (n=5).
 
 ### Retrieval-only baseline (0 model calls)
 
@@ -209,8 +209,8 @@ Reproducible with `npm run eval:baseline`. These are **not** the assistant's num
 Read this before quoting any figure.
 
 **Supported:**
-- **Movement detection recall is about half, and it reproduces.** Strict recall 19/43 (44.2%, 95% CI 30.4-58.9) in two runs four days apart, on the same 19 movements.
-- **What it reports is almost always real.** Match precision 21/21 (100%, 95% CI 84.5-100) live and 22/22 (100%, 95% CI 85.1-100) recorded: no invented movement in either run.
+- **Movement detection recall is about half, and it reproduces.** Strict recall 19/43 (44.2%, 95% CI 30.4-58.9) in two runs four days apart, on the same 19 movements, and 20/43 (46.5%, 95% CI 32.5-61.1) in a third run that found those 19 plus one.
+- **What it reports is almost always real.** Match precision 21/21 (100%, 95% CI 84.5-100) live, 22/22 (100%, 95% CI 85.1-100) in the 17 December recordings and 20/20 (100%, 95% CI 83.9-100) in the 21 December recordings: no invented movement in any run.
 - **Most misses are the model not reporting what it was shown,** not retrieval: 19 of the live run's 22 missed labels had all their evidence in the model's input.
 - **Refusal held on all four questions where refusing is the only correct answer**, 4/4 (100%, 95% CI 51.0-100), with no misattribution on the two near-miss questions, 0/2 (0%, 95% CI 0-65.8). One of the four refusals came from the server's no-citation rule rather than the model.
 - **Latency and availability, measured directly:** median 3,936 ms per question (n=10), 5,113 ms per comparison (n=5) on the pinned model; 10/28 requests (35.7%, 95% CI 20.7-54.2) returned 503.
@@ -289,7 +289,7 @@ Every results file records the corpus hash, the suite hash, the model that actua
 | `perQuestion[]` | one row per question: answer text, citations, every scoring flag, `anchorsRetrieved`, and `modelRaw` (the model's own refusal flag and answer before any server rule) where it was captured |
 | `perQuestionPlain[]` | the same for arm A, with each quote's verification result in `quoteChecks` |
 
-`eval/results/recorded-score.json` holds the recorded comparisons scored by the same code (`eval/lib/score-movements.js`), stamped with each recording's model, capture time and file hash, plus `labelCoverage`: for every label, whether its evidence is among the candidates the model is shown. `eval/results/diagnostic-*.json` files are unscored single samples and are never merged into a metric.
+`eval/results/recorded-score.json` holds the recorded comparisons the app serves (captured 2026-12-21), and `eval/results/recorded-score-2026-12-17.json` the earlier ones captured through the deployed app, both scored by the same code (`eval/lib/score-movements.js`), stamped with each recording's model, capture time and file hash, plus `labelCoverage`: for every label, whether its evidence is among the candidates the model is shown. `eval/results/diagnostic-*.json` files are unscored single samples and are never merged into a metric.
 
 `{k, n, pct, low, high}` is a count, its denominator, the rate, and the 95% Wilson interval. Any table in the README is a direct rendering of those fields.
 
