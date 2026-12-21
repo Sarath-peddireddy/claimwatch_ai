@@ -108,7 +108,7 @@ async function validateFile(file) {
 async function validateAll() {
   let files = [];
   try {
-    files = (await fs.readdir(OUT)).filter((f) => f.endsWith('.json') && f !== 'index.json');
+    files = (await fs.readdir(OUT)).filter((f) => f.endsWith('.json') && f !== 'index.json' && f !== 'asks.json');
   } catch {
     console.log(`no recordings in ${path.relative(ROOT, OUT) || '.'}`);
     return 1;
@@ -135,7 +135,7 @@ async function writeIndex() {
   const rows = [];
   let files = [];
   try {
-    files = (await fs.readdir(OUT)).filter((f) => f.endsWith('.json') && f !== 'index.json');
+    files = (await fs.readdir(OUT)).filter((f) => f.endsWith('.json') && f !== 'index.json' && f !== 'asks.json');
   } catch {
     return [];
   }

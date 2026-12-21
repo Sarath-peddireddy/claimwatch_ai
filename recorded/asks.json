@@ -1,0 +1,4687 @@
+{
+  "schema": "claimwatch/recorded-asks@1",
+  "note": "Answers captured from the live /api/ask pipeline. Each entry carries its own capture time. Nothing here is a live call.",
+  "generatedAt": "2026-12-21T17:31:44.516Z",
+  "entries": [
+    {
+      "ticker": "AMD",
+      "question": "Did management change the gross margin outlook?",
+      "source": "general",
+      "capturedAt": "2026-12-21T17:30:03.115Z",
+      "model": "gemini-3.5-flash-lite",
+      "keySlot": "primary",
+      "attempts": [
+        {
+          "keySlot": "primary",
+          "status": 200,
+          "ms": 4611,
+          "outcome": "ok"
+        }
+      ],
+      "result": {
+        "ok": true,
+        "refused": true,
+        "answer": "The provided excerpts do not contain information indicating whether management changed the gross margin outlook.",
+        "refusalReason": "The excerpts discuss the current gross margin and outlook expectations, but do not state whether management changed that outlook.",
+        "citations": [],
+        "company": "AMD",
+        "rejected": [],
+        "model": "gemini-3.5-flash-lite",
+        "modelsTried": [
+          {
+            "model": "gemini-3.5-flash-lite",
+            "outcome": "ok",
+            "ms": 4609
+          }
+        ],
+        "usage": {
+          "total_tokens": 2035,
+          "total_input_tokens": 1966,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 1966
+            }
+          ],
+          "total_cached_tokens": 0,
+          "total_output_tokens": 69,
+          "total_tool_use_tokens": 0,
+          "total_thought_tokens": 0,
+          "initial_input_tokens": 1966
+        },
+        "retrieval": [
+          {
+            "id": "amd-press_release#p51s1",
+            "score": 14.474,
+            "role": "press_release"
+          },
+          {
+            "id": "amd-press_release#p51s0",
+            "score": 12.668,
+            "role": "press_release"
+          },
+          {
+            "id": "amd-call#p94s0",
+            "score": 12.07,
+            "role": "call"
+          },
+          {
+            "id": "amd-call#p94s5",
+            "score": 11.189,
+            "role": "call"
+          },
+          {
+            "id": "amd-press_release#p27s2",
+            "score": 10.918,
+            "role": "press_release"
+          },
+          {
+            "id": "amd-call#p95s1",
+            "score": 10.14,
+            "role": "call"
+          },
+          {
+            "id": "amd-call#p123s2",
+            "score": 10.14,
+            "role": "call"
+          },
+          {
+            "id": "amd-call#p43s2",
+            "score": 9.68,
+            "role": "call"
+          },
+          {
+            "id": "amd-press_release#p47s1",
+            "score": 8.871,
+            "role": "press_release"
+          },
+          {
+            "id": "amd-press_release#p26s0",
+            "score": 8.832,
+            "role": "press_release"
+          },
+          {
+            "id": "amd-filing#p237s0",
+            "score": 8.72,
+            "role": "filing"
+          },
+          {
+            "id": "amd-call#p58s0",
+            "score": 8.695,
+            "role": "call"
+          },
+          {
+            "id": "amd-call#p91s1",
+            "score": 8.695,
+            "role": "call"
+          },
+          {
+            "id": "amd-press_release#p1s2",
+            "score": 8.521,
+            "role": "press_release"
+          },
+          {
+            "id": "amd-filing#p271s0",
+            "score": 8.361,
+            "role": "filing"
+          },
+          {
+            "id": "amd-press_release#p1s1",
+            "score": 8.04,
+            "role": "press_release"
+          },
+          {
+            "id": "amd-filing#p496s4",
+            "score": 7.956,
+            "role": "filing"
+          },
+          {
+            "id": "amd-press_release#p30s0",
+            "score": 7.715,
+            "role": "press_release"
+          },
+          {
+            "id": "amd-filing#p269s0",
+            "score": 7.515,
+            "role": "filing"
+          },
+          {
+            "id": "amd-call#p97s0",
+            "score": 7.224,
+            "role": "call"
+          },
+          {
+            "id": "amd-press_release#p31s0",
+            "score": 7.026,
+            "role": "press_release"
+          },
+          {
+            "id": "amd-call#p8s2",
+            "score": 6.904,
+            "role": "call"
+          },
+          {
+            "id": "amd-filing#p427s0",
+            "score": 6.88,
+            "role": "filing"
+          },
+          {
+            "id": "amd-filing#p407s1",
+            "score": 6.655,
+            "role": "filing"
+          }
+        ]
+      }
+    },
+    {
+      "ticker": "AMD",
+      "question": "What did they say about operating expenses?",
+      "source": "general",
+      "capturedAt": "2026-12-21T17:30:08.764Z",
+      "model": "gemini-3.5-flash-lite",
+      "keySlot": "primary",
+      "attempts": [
+        {
+          "keySlot": "primary",
+          "status": 200,
+          "ms": 5645,
+          "outcome": "ok"
+        }
+      ],
+      "result": {
+        "ok": true,
+        "refused": false,
+        "answer": "Operating expenses were $3.6 billion, representing a 29% increase year over year, due to ongoing investments in research and development to expand data center silicon systems and software capabilities. Additionally, GAAP operating expenses were $4,378 million, up 25% year over year.",
+        "refusalReason": "",
+        "citations": [
+          {
+            "sentenceId": "amd-call#p44s0",
+            "docId": "amd-call",
+            "company": "Advanced Micro Devices, Inc.",
+            "ticker": "AMD",
+            "role": "call",
+            "roleLabel": "Earnings call",
+            "form": "Earnings call transcript",
+            "title": "AMD Q3 2026 earnings call transcript (ir.amd.com)",
+            "filingDate": "2026-11-03",
+            "locator": "p. 5",
+            "section": "Earnings call",
+            "page": 5,
+            "paragraphIndex": 44,
+            "quote": "Operating expenses were $3.6 billion, an increase of 29% year over year, as we continue to invest in R&D to expand our data center silicon systems and software capabilities.",
+            "documentUrl": "https://d1io3yog0oux5.cloudfront.net/_a1f509c1e220d5c28f1d2dcf24bab29b/amd/db/841/9247/webcast_transcript/AMD_Q3_2026_Earnings_Call.pdf",
+            "url": "https://d1io3yog0oux5.cloudfront.net/_a1f509c1e220d5c28f1d2dcf24bab29b/amd/db/841/9247/webcast_transcript/AMD_Q3_2026_Earnings_Call.pdf#page=5",
+            "supports": "Operating expenses were $3.6 billion, an increase of 29% year over year, as we continue to invest in R&D to expand our data center silicon systems and software capabilities."
+          },
+          {
+            "sentenceId": "amd-press_release#p3s0",
+            "docId": "amd-press_release",
+            "company": "Advanced Micro Devices, Inc.",
+            "ticker": "AMD",
+            "role": "press_release",
+            "roleLabel": "Earnings press release",
+            "form": "8-K (Exhibit 99.1)",
+            "title": "Advanced Micro Devices, Inc. earnings press release, filed 2026-11-03",
+            "filingDate": "2026-11-03",
+            "locator": "Earnings press release",
+            "section": "Earnings press release",
+            "page": null,
+            "paragraphIndex": 3,
+            "quote": "GAAP Quarterly Financial Results | Q3'26 | Q3'25 | Y/Y | Q2'26 | Q/Q Revenue ($M) | $13,377 | $9,246 | Up 45% | $11,536 | Up 16% Gross profit ($M) | $7,210 | $4,780 | Up 51% | $6,203 | Up 16% Gross margin | 54% | 52% | Up 2 ppts | 54% | Flat Operating expenses ($M) | $4,378 | $3,510 | Up 25% | $4,213 | Up 4% Operating income ($M) | $2,832 | $1,270 | Up 123% | $1,990 | Up 42% Operating margin | 21% | 14% | Up 7 ppts | 17% | Up 4 ppts Net income ($M) | $2,428 | $1,243 | Up 95% | $2,297 | Up 6% Diluted earnings per share | $1.46 | $0.75 | Up 95% | $1.38 | Up 6% Non-GAAP(*) Quarterly Financial...",
+            "documentUrl": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000188/q32026991.htm",
+            "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000188/q32026991.htm#:~:text=GAAP%20Quarterly%20Financial%20Results%20%7C%20Q326%20%7C%20Q325%20%7C%20Y%2FY",
+            "supports": "GAAP Operating expenses ($M) were $4,378 million compared to $3,510 million, up 25% year over year."
+          }
+        ],
+        "company": "AMD",
+        "rejected": [],
+        "model": "gemini-3.5-flash-lite",
+        "modelsTried": [
+          {
+            "model": "gemini-3.5-flash-lite",
+            "outcome": "ok",
+            "ms": 5644
+          }
+        ],
+        "usage": {
+          "total_tokens": 2973,
+          "total_input_tokens": 2743,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 2743
+            }
+          ],
+          "total_cached_tokens": 0,
+          "total_output_tokens": 230,
+          "total_tool_use_tokens": 0,
+          "total_thought_tokens": 0,
+          "initial_input_tokens": 2743
+        },
+        "retrieval": [
+          {
+            "id": "amd-press_release#p47s1",
+            "score": 8.257,
+            "role": "press_release"
+          },
+          {
+            "id": "amd-press_release#p32s0",
+            "score": 8.186,
+            "role": "press_release"
+          },
+          {
+            "id": "amd-call#p79s0",
+            "score": 7.364,
+            "role": "call"
+          },
+          {
+            "id": "amd-filing#p113s0",
+            "score": 7.129,
+            "role": "filing"
+          },
+          {
+            "id": "amd-call#p44s0",
+            "score": 7.011,
+            "role": "call"
+          },
+          {
+            "id": "amd-call#p58s0",
+            "score": 7.011,
+            "role": "call"
+          },
+          {
+            "id": "amd-press_release#p31s0",
+            "score": 6.868,
+            "role": "press_release"
+          },
+          {
+            "id": "amd-filing#p108s0",
+            "score": 6.823,
+            "role": "filing"
+          },
+          {
+            "id": "amd-filing#p117s0",
+            "score": 6.811,
+            "role": "filing"
+          },
+          {
+            "id": "amd-filing#p256s0",
+            "score": 6.811,
+            "role": "filing"
+          },
+          {
+            "id": "amd-filing#p113s1",
+            "score": 6.81,
+            "role": "filing"
+          },
+          {
+            "id": "amd-press_release#p110s0",
+            "score": 6.737,
+            "role": "press_release"
+          },
+          {
+            "id": "amd-press_release#p57s0",
+            "score": 6.481,
+            "role": "press_release"
+          },
+          {
+            "id": "amd-filing#p180s1",
+            "score": 6.416,
+            "role": "filing"
+          },
+          {
+            "id": "amd-call#p110s3",
+            "score": 5.957,
+            "role": "call"
+          },
+          {
+            "id": "amd-call#p68s2",
+            "score": 5.6,
+            "role": "call"
+          },
+          {
+            "id": "amd-filing#p188s1",
+            "score": 5.456,
+            "role": "filing"
+          },
+          {
+            "id": "amd-filing#p272s0",
+            "score": 5.031,
+            "role": "filing"
+          },
+          {
+            "id": "amd-press_release#p4s0",
+            "score": 4.875,
+            "role": "press_release"
+          },
+          {
+            "id": "amd-press_release#p81s0",
+            "score": 4.804,
+            "role": "press_release"
+          },
+          {
+            "id": "amd-filing#p112s1",
+            "score": 4.516,
+            "role": "filing"
+          },
+          {
+            "id": "amd-call#p44s2",
+            "score": 4.442,
+            "role": "call"
+          },
+          {
+            "id": "amd-call#p48s1",
+            "score": 4.398,
+            "role": "call"
+          },
+          {
+            "id": "amd-press_release#p3s0",
+            "score": 4.279,
+            "role": "press_release"
+          }
+        ]
+      }
+    },
+    {
+      "ticker": "AMD",
+      "question": "What revenue guidance did AMD give for the fourth quarter of 2025?",
+      "source": "eval/questions.json#amd-near-period-01",
+      "capturedAt": "2026-12-21T17:27:48.670Z",
+      "model": "gemini-3.5-flash-lite",
+      "keySlot": "primary",
+      "attempts": [
+        {
+          "keySlot": "primary",
+          "status": 200,
+          "ms": 13719,
+          "outcome": "ok"
+        }
+      ],
+      "result": {
+        "ok": true,
+        "refused": true,
+        "answer": "The provided excerpts do not contain revenue guidance for the fourth quarter of 2025, as they only provide financial results and outlook data for the fourth quarter of 2026.",
+        "refusalReason": "The excerpts do not contain revenue guidance for the fourth quarter of 2025.",
+        "citations": [],
+        "company": "AMD",
+        "rejected": [],
+        "model": "gemini-3.5-flash-lite",
+        "modelsTried": [
+          {
+            "model": "gemini-3.5-flash-lite",
+            "outcome": "ok",
+            "ms": 13713
+          }
+        ],
+        "usage": {
+          "total_tokens": 1635,
+          "total_input_tokens": 1546,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 1546
+            }
+          ],
+          "total_cached_tokens": 0,
+          "total_output_tokens": 89,
+          "total_tool_use_tokens": 0,
+          "total_thought_tokens": 0,
+          "initial_input_tokens": 1546
+        },
+        "retrieval": [
+          {
+            "id": "amd-press_release#p27s0",
+            "score": 17.36,
+            "role": "press_release"
+          },
+          {
+            "id": "amd-press_release#p2s0",
+            "score": 14.57,
+            "role": "press_release"
+          },
+          {
+            "id": "amd-call#p106s1",
+            "score": 14.402,
+            "role": "call"
+          },
+          {
+            "id": "amd-press_release#p42s0",
+            "score": 12.979,
+            "role": "press_release"
+          },
+          {
+            "id": "amd-call#p26s2",
+            "score": 12.863,
+            "role": "call"
+          },
+          {
+            "id": "amd-press_release#p1s0",
+            "score": 12.358,
+            "role": "press_release"
+          },
+          {
+            "id": "amd-call#p36s0",
+            "score": 11.834,
+            "role": "call"
+          },
+          {
+            "id": "amd-call#p60s0",
+            "score": 11.724,
+            "role": "call"
+          },
+          {
+            "id": "amd-call#p35s0",
+            "score": 10.913,
+            "role": "call"
+          },
+          {
+            "id": "amd-call#p56s0",
+            "score": 10.897,
+            "role": "call"
+          },
+          {
+            "id": "amd-call#p66s2",
+            "score": 10.618,
+            "role": "call"
+          },
+          {
+            "id": "amd-call#p43s1",
+            "score": 10.285,
+            "role": "call"
+          },
+          {
+            "id": "amd-call#p59s1",
+            "score": 10.102,
+            "role": "call"
+          },
+          {
+            "id": "amd-call#p0s1",
+            "score": 10.067,
+            "role": "call"
+          },
+          {
+            "id": "amd-call#p42s1",
+            "score": 9.633,
+            "role": "call"
+          },
+          {
+            "id": "amd-call#p46s1",
+            "score": 9.577,
+            "role": "call"
+          },
+          {
+            "id": "amd-call#p38s0",
+            "score": 9.21,
+            "role": "call"
+          },
+          {
+            "id": "amd-call#p41s0",
+            "score": 9.125,
+            "role": "call"
+          },
+          {
+            "id": "amd-call#p7s1",
+            "score": 9.006,
+            "role": "call"
+          },
+          {
+            "id": "amd-call#p2s0",
+            "score": 8.926,
+            "role": "call"
+          },
+          {
+            "id": "amd-call#p56s2",
+            "score": 8.875,
+            "role": "call"
+          },
+          {
+            "id": "amd-press_release#p2s1",
+            "score": 8.456,
+            "role": "press_release"
+          },
+          {
+            "id": "amd-call#p58s0",
+            "score": 8.456,
+            "role": "call"
+          },
+          {
+            "id": "amd-call#p7s0",
+            "score": 8.246,
+            "role": "call"
+          }
+        ]
+      }
+    },
+    {
+      "ticker": "AMD",
+      "question": "What revenue guidance did AMD give for the fourth quarter of 2026?",
+      "source": "eval/questions.json#amd-fact-01",
+      "capturedAt": "2026-12-21T17:27:34.938Z",
+      "model": "gemini-3.5-flash-lite",
+      "keySlot": "primary",
+      "attempts": [
+        {
+          "keySlot": "primary",
+          "status": 200,
+          "ms": 5314,
+          "outcome": "ok"
+        }
+      ],
+      "result": {
+        "ok": true,
+        "refused": false,
+        "answer": "For the fourth quarter of 2026, AMD expects revenue to be approximately $17 billion, plus or minus 3%. The midpoint of this guidance represents approximately 66% year-over-year revenue growth.",
+        "refusalReason": "",
+        "citations": [
+          {
+            "sentenceId": "amd-press_release#p27s0",
+            "docId": "amd-press_release",
+            "company": "Advanced Micro Devices, Inc.",
+            "ticker": "AMD",
+            "role": "press_release",
+            "roleLabel": "Earnings press release",
+            "form": "8-K (Exhibit 99.1)",
+            "title": "Advanced Micro Devices, Inc. earnings press release, filed 2026-11-03",
+            "filingDate": "2026-11-03",
+            "locator": "Earnings press release",
+            "section": "Earnings press release",
+            "page": null,
+            "paragraphIndex": 27,
+            "quote": "For the fourth quarter of 2026, AMD expects revenue to be approximately $17 billion, plus or minus 3%.",
+            "documentUrl": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000188/q32026991.htm",
+            "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000188/q32026991.htm#:~:text=For%20the%20fourth%20quarter%20of%202026%2C%20AMD%20expects%20revenue%20to",
+            "supports": "For the fourth quarter of 2026, AMD expects revenue to be approximately $17 billion, plus or minus 3%."
+          },
+          {
+            "sentenceId": "amd-call#p56s2",
+            "docId": "amd-call",
+            "company": "Advanced Micro Devices, Inc.",
+            "ticker": "AMD",
+            "role": "call",
+            "roleLabel": "Earnings call",
+            "form": "Earnings call transcript",
+            "title": "AMD Q3 2026 earnings call transcript (ir.amd.com)",
+            "filingDate": "2026-11-03",
+            "locator": "p. 6",
+            "section": "Earnings call",
+            "page": 6,
+            "paragraphIndex": 56,
+            "quote": "The midpoint of our guidance represents approximately 66% year-over-year revenue growth, primarily driven by the acceleration of our Data Center segment.",
+            "documentUrl": "https://d1io3yog0oux5.cloudfront.net/_a1f509c1e220d5c28f1d2dcf24bab29b/amd/db/841/9247/webcast_transcript/AMD_Q3_2026_Earnings_Call.pdf",
+            "url": "https://d1io3yog0oux5.cloudfront.net/_a1f509c1e220d5c28f1d2dcf24bab29b/amd/db/841/9247/webcast_transcript/AMD_Q3_2026_Earnings_Call.pdf#page=6",
+            "supports": "The midpoint of our guidance represents approximately 66% year-over-year revenue growth"
+          }
+        ],
+        "company": "AMD",
+        "rejected": [],
+        "model": "gemini-3.5-flash-lite",
+        "modelsTried": [
+          {
+            "model": "gemini-3.5-flash-lite",
+            "outcome": "ok",
+            "ms": 5006
+          }
+        ],
+        "usage": {
+          "total_tokens": 1720,
+          "total_input_tokens": 1528,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 1528
+            }
+          ],
+          "total_cached_tokens": 0,
+          "total_output_tokens": 192,
+          "total_tool_use_tokens": 0,
+          "total_thought_tokens": 0,
+          "initial_input_tokens": 1528
+        },
+        "retrieval": [
+          {
+            "id": "amd-press_release#p27s0",
+            "score": 19.884,
+            "role": "press_release"
+          },
+          {
+            "id": "amd-press_release#p2s0",
+            "score": 14.57,
+            "role": "press_release"
+          },
+          {
+            "id": "amd-call#p106s1",
+            "score": 14.402,
+            "role": "call"
+          },
+          {
+            "id": "amd-press_release#p1s0",
+            "score": 14.351,
+            "role": "press_release"
+          },
+          {
+            "id": "amd-press_release#p42s0",
+            "score": 14.202,
+            "role": "press_release"
+          },
+          {
+            "id": "amd-call#p56s0",
+            "score": 13.885,
+            "role": "call"
+          },
+          {
+            "id": "amd-call#p0s1",
+            "score": 12.979,
+            "role": "call"
+          },
+          {
+            "id": "amd-call#p26s2",
+            "score": 12.863,
+            "role": "call"
+          },
+          {
+            "id": "amd-call#p36s0",
+            "score": 11.834,
+            "role": "call"
+          },
+          {
+            "id": "amd-call#p60s0",
+            "score": 11.724,
+            "role": "call"
+          },
+          {
+            "id": "amd-call#p2s0",
+            "score": 11.508,
+            "role": "call"
+          },
+          {
+            "id": "amd-call#p35s0",
+            "score": 10.913,
+            "role": "call"
+          },
+          {
+            "id": "amd-call#p66s2",
+            "score": 10.618,
+            "role": "call"
+          },
+          {
+            "id": "amd-call#p43s1",
+            "score": 10.285,
+            "role": "call"
+          },
+          {
+            "id": "amd-call#p59s1",
+            "score": 10.102,
+            "role": "call"
+          },
+          {
+            "id": "amd-call#p42s1",
+            "score": 9.633,
+            "role": "call"
+          },
+          {
+            "id": "amd-call#p46s1",
+            "score": 9.577,
+            "role": "call"
+          },
+          {
+            "id": "amd-filing#p240s1",
+            "score": 9.314,
+            "role": "filing"
+          },
+          {
+            "id": "amd-call#p38s0",
+            "score": 9.21,
+            "role": "call"
+          },
+          {
+            "id": "amd-call#p41s0",
+            "score": 9.125,
+            "role": "call"
+          },
+          {
+            "id": "amd-call#p7s1",
+            "score": 9.006,
+            "role": "call"
+          },
+          {
+            "id": "amd-call#p56s2",
+            "score": 8.875,
+            "role": "call"
+          },
+          {
+            "id": "amd-call#p0s0",
+            "score": 8.68,
+            "role": "call"
+          },
+          {
+            "id": "amd-press_release#p2s1",
+            "score": 8.456,
+            "role": "press_release"
+          }
+        ]
+      }
+    },
+    {
+      "ticker": "AMD",
+      "question": "What revenue range did the company guide to for next quarter?",
+      "source": "general",
+      "capturedAt": "2026-12-21T17:29:58.501Z",
+      "model": "gemini-3.5-flash-lite",
+      "keySlot": "primary",
+      "attempts": [
+        {
+          "keySlot": "primary",
+          "status": 200,
+          "ms": 8255,
+          "outcome": "ok"
+        }
+      ],
+      "result": {
+        "ok": true,
+        "refused": false,
+        "answer": "For the fourth quarter of 2026, AMD expects revenue to be approximately $17 billion, plus or minus 3%. The mid-point of this revenue range represents year-over-year growth of approximately 66% and a sequential increase of approximately 27%.",
+        "refusalReason": "",
+        "citations": [
+          {
+            "sentenceId": "amd-press_release#p27s0",
+            "docId": "amd-press_release",
+            "company": "Advanced Micro Devices, Inc.",
+            "ticker": "AMD",
+            "role": "press_release",
+            "roleLabel": "Earnings press release",
+            "form": "8-K (Exhibit 99.1)",
+            "title": "Advanced Micro Devices, Inc. earnings press release, filed 2026-11-03",
+            "filingDate": "2026-11-03",
+            "locator": "Earnings press release",
+            "section": "Earnings press release",
+            "page": null,
+            "paragraphIndex": 27,
+            "quote": "For the fourth quarter of 2026, AMD expects revenue to be approximately $17 billion, plus or minus 3%.",
+            "documentUrl": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000188/q32026991.htm",
+            "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000188/q32026991.htm#:~:text=For%20the%20fourth%20quarter%20of%202026%2C%20AMD%20expects%20revenue%20to",
+            "supports": "For the fourth quarter of 2026, AMD expects revenue to be approximately $17 billion, plus or minus 3%."
+          },
+          {
+            "sentenceId": "amd-press_release#p27s1",
+            "docId": "amd-press_release",
+            "company": "Advanced Micro Devices, Inc.",
+            "ticker": "AMD",
+            "role": "press_release",
+            "roleLabel": "Earnings press release",
+            "form": "8-K (Exhibit 99.1)",
+            "title": "Advanced Micro Devices, Inc. earnings press release, filed 2026-11-03",
+            "filingDate": "2026-11-03",
+            "locator": "Earnings press release",
+            "section": "Earnings press release",
+            "page": null,
+            "paragraphIndex": 27,
+            "quote": "The mid-point of the revenue range represents year-over-year growth of approximately 66% and a sequential increase of approximately 27%.",
+            "documentUrl": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000188/q32026991.htm",
+            "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000188/q32026991.htm#:~:text=The%20mid-point%20of%20the%20revenue%20range%20represents%20year-over-year%20growth%20of",
+            "supports": "The mid-point of the revenue range represents year-over-year growth of approximately 66% and a sequential increase of approximately 27%."
+          }
+        ],
+        "company": "AMD",
+        "rejected": [],
+        "model": "gemini-3.5-flash-lite",
+        "modelsTried": [
+          {
+            "model": "gemini-3.5-flash-lite",
+            "outcome": "ok",
+            "ms": 8253
+          }
+        ],
+        "usage": {
+          "total_tokens": 1697,
+          "total_input_tokens": 1477,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 1477
+            }
+          ],
+          "total_cached_tokens": 0,
+          "total_output_tokens": 220,
+          "total_tool_use_tokens": 0,
+          "total_thought_tokens": 0,
+          "initial_input_tokens": 1477
+        },
+        "retrieval": [
+          {
+            "id": "amd-call#p92s5",
+            "score": 13.264,
+            "role": "call"
+          },
+          {
+            "id": "amd-press_release#p27s1",
+            "score": 9.687,
+            "role": "press_release"
+          },
+          {
+            "id": "amd-call#p9s2",
+            "score": 8.329,
+            "role": "call"
+          },
+          {
+            "id": "amd-call#p7s0",
+            "score": 8.246,
+            "role": "call"
+          },
+          {
+            "id": "amd-call#p37s2",
+            "score": 7.801,
+            "role": "call"
+          },
+          {
+            "id": "amd-call#p26s2",
+            "score": 7.616,
+            "role": "call"
+          },
+          {
+            "id": "amd-call#p27s1",
+            "score": 7.616,
+            "role": "call"
+          },
+          {
+            "id": "amd-call#p64s3",
+            "score": 7.496,
+            "role": "call"
+          },
+          {
+            "id": "amd-call#p60s0",
+            "score": 7.31,
+            "role": "call"
+          },
+          {
+            "id": "amd-filing#p198s2",
+            "score": 7.118,
+            "role": "filing"
+          },
+          {
+            "id": "amd-call#p122s1",
+            "score": 6.902,
+            "role": "call"
+          },
+          {
+            "id": "amd-press_release#p27s0",
+            "score": 6.88,
+            "role": "press_release"
+          },
+          {
+            "id": "amd-call#p14s0",
+            "score": 6.73,
+            "role": "call"
+          },
+          {
+            "id": "amd-call#p36s0",
+            "score": 6.588,
+            "role": "call"
+          },
+          {
+            "id": "amd-call#p35s0",
+            "score": 6.319,
+            "role": "call"
+          },
+          {
+            "id": "amd-call#p98s1",
+            "score": 6.159,
+            "role": "call"
+          },
+          {
+            "id": "amd-filing#p104s0",
+            "score": 6.066,
+            "role": "filing"
+          },
+          {
+            "id": "amd-call#p85s1",
+            "score": 6.006,
+            "role": "call"
+          },
+          {
+            "id": "amd-call#p108s1",
+            "score": 6.006,
+            "role": "call"
+          },
+          {
+            "id": "amd-call#p113s1",
+            "score": 6.006,
+            "role": "call"
+          },
+          {
+            "id": "amd-call#p125s1",
+            "score": 6.006,
+            "role": "call"
+          },
+          {
+            "id": "amd-call#p43s1",
+            "score": 5.956,
+            "role": "call"
+          },
+          {
+            "id": "amd-call#p74s1",
+            "score": 5.86,
+            "role": "call"
+          },
+          {
+            "id": "amd-press_release#p1s1",
+            "score": 5.843,
+            "role": "press_release"
+          }
+        ]
+      }
+    },
+    {
+      "ticker": "AVD",
+      "question": "By how much did American Vanguard cut its full-year 2026 revenue outlook, and what is the new range?",
+      "source": "eval/questions.json#avd-fact-01",
+      "capturedAt": "2026-12-21T17:28:57.324Z",
+      "model": "gemini-3.5-flash-lite",
+      "keySlot": "primary",
+      "attempts": [
+        {
+          "keySlot": "primary",
+          "status": 200,
+          "ms": 9809,
+          "outcome": "ok"
+        }
+      ],
+      "result": {
+        "ok": true,
+        "refused": false,
+        "answer": "American Vanguard updated its full-year revenue outlook to a new range of $500 million to $530 million. This is down from its prior range of $530 million to $550 million.",
+        "refusalReason": "",
+        "citations": [
+          {
+            "sentenceId": "avd-call#p39s2",
+            "docId": "avd-call",
+            "company": "American Vanguard Corporation",
+            "ticker": "AVD",
+            "role": "call",
+            "roleLabel": "Earnings call",
+            "form": "Earnings call transcript",
+            "title": "American Vanguard earnings call prepared remarks (8-K Exhibit 99.2)",
+            "filingDate": "2026-11-10",
+            "locator": "Earnings call",
+            "section": "Earnings call",
+            "page": null,
+            "paragraphIndex": 39,
+            "quote": "We now expect full-year revenue to be in the range of $500 million to $530 million, down from our prior range of $530 million to $550 million.",
+            "documentUrl": "https://www.sec.gov/Archives/edgar/data/5981/000119312526455384/d166645dex992.htm",
+            "url": "https://www.sec.gov/Archives/edgar/data/5981/000119312526455384/d166645dex992.htm#:~:text=We%20now%20expect%20full-year%20revenue%20to%20be%20in%20the%20range",
+            "supports": "American Vanguard updated its full-year revenue outlook to a new range of $500 million to $530 million, down from its prior range of $530 million to $550 million."
+          }
+        ],
+        "company": "AVD",
+        "rejected": [],
+        "model": "gemini-3.5-flash-lite",
+        "modelsTried": [
+          {
+            "model": "gemini-3.5-flash-lite",
+            "outcome": "ok",
+            "ms": 9803
+          }
+        ],
+        "usage": {
+          "total_tokens": 1858,
+          "total_input_tokens": 1702,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 1702
+            }
+          ],
+          "total_cached_tokens": 0,
+          "total_output_tokens": 156,
+          "total_tool_use_tokens": 0,
+          "total_thought_tokens": 0,
+          "initial_input_tokens": 1702
+        },
+        "retrieval": [
+          {
+            "id": "avd-call#p39s2",
+            "score": 18.383,
+            "role": "call"
+          },
+          {
+            "id": "avd-call#p23s3",
+            "score": 16.821,
+            "role": "call"
+          },
+          {
+            "id": "avd-press_release#p3s0",
+            "score": 14.841,
+            "role": "press_release"
+          },
+          {
+            "id": "avd-filing#p124s1",
+            "score": 12.92,
+            "role": "filing"
+          },
+          {
+            "id": "avd-filing#p66s2",
+            "score": 11.848,
+            "role": "filing"
+          },
+          {
+            "id": "avd-filing#p71s2",
+            "score": 11.774,
+            "role": "filing"
+          },
+          {
+            "id": "avd-call#p0s0",
+            "score": 11.33,
+            "role": "call"
+          },
+          {
+            "id": "avd-filing#p66s0",
+            "score": 11.022,
+            "role": "filing"
+          },
+          {
+            "id": "avd-call#p5s0",
+            "score": 10.865,
+            "role": "call"
+          },
+          {
+            "id": "avd-filing#p122s0",
+            "score": 10.615,
+            "role": "filing"
+          },
+          {
+            "id": "avd-call#p2s1",
+            "score": 10.388,
+            "role": "call"
+          },
+          {
+            "id": "avd-filing#p33s0",
+            "score": 10.347,
+            "role": "filing"
+          },
+          {
+            "id": "avd-filing#p27s0",
+            "score": 10.123,
+            "role": "filing"
+          },
+          {
+            "id": "avd-call#p63s4",
+            "score": 9.979,
+            "role": "call"
+          },
+          {
+            "id": "avd-filing#p100s0",
+            "score": 9.464,
+            "role": "filing"
+          },
+          {
+            "id": "avd-filing#p129s0",
+            "score": 9.464,
+            "role": "filing"
+          },
+          {
+            "id": "avd-filing#p130s0",
+            "score": 9.464,
+            "role": "filing"
+          },
+          {
+            "id": "avd-filing#p131s0",
+            "score": 9.464,
+            "role": "filing"
+          },
+          {
+            "id": "avd-filing#p54s0",
+            "score": 9.357,
+            "role": "filing"
+          },
+          {
+            "id": "avd-filing#p37s0",
+            "score": 9.263,
+            "role": "filing"
+          },
+          {
+            "id": "avd-filing#p58s2",
+            "score": 9.263,
+            "role": "filing"
+          },
+          {
+            "id": "avd-filing#p147s1",
+            "score": 9.247,
+            "role": "filing"
+          },
+          {
+            "id": "avd-filing#p51s0",
+            "score": 9.202,
+            "role": "filing"
+          },
+          {
+            "id": "avd-filing#p123s0",
+            "score": 9.202,
+            "role": "filing"
+          }
+        ]
+      }
+    },
+    {
+      "ticker": "AVD",
+      "question": "Did management change the gross margin outlook?",
+      "source": "general",
+      "capturedAt": "2026-12-21T17:30:52.437Z",
+      "model": "gemini-3.5-flash-lite",
+      "keySlot": "primary",
+      "attempts": [
+        {
+          "keySlot": "primary",
+          "status": 502,
+          "ms": 1246,
+          "outcome": "upstream_error"
+        },
+        {
+          "keySlot": "primary",
+          "status": 200,
+          "ms": 7932,
+          "outcome": "ok"
+        }
+      ],
+      "result": {
+        "ok": true,
+        "refused": true,
+        "answer": "The provided excerpts do not contain information on whether management changed the gross margin outlook.",
+        "refusalReason": "The excerpts discuss the outlook for the remainder of 2026, top-line and adjusted EBITDA perspectives, but do not state whether the gross margin outlook was changed.",
+        "citations": [],
+        "company": "AVD",
+        "rejected": [],
+        "model": "gemini-3.5-flash-lite",
+        "modelsTried": [
+          {
+            "model": "gemini-3.5-flash-lite",
+            "outcome": "ok",
+            "ms": 7930
+          }
+        ],
+        "usage": {
+          "total_tokens": 1994,
+          "total_input_tokens": 1911,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 1911
+            }
+          ],
+          "total_cached_tokens": 0,
+          "total_output_tokens": 83,
+          "total_tool_use_tokens": 0,
+          "total_thought_tokens": 0,
+          "initial_input_tokens": 1911
+        },
+        "retrieval": [
+          {
+            "id": "avd-press_release#p29s0",
+            "score": 12.838,
+            "role": "press_release"
+          },
+          {
+            "id": "avd-filing#p185s2",
+            "score": 12.595,
+            "role": "filing"
+          },
+          {
+            "id": "avd-filing#p192s1",
+            "score": 11.9,
+            "role": "filing"
+          },
+          {
+            "id": "avd-filing#p163s0",
+            "score": 11.401,
+            "role": "filing"
+          },
+          {
+            "id": "avd-call#p31s5",
+            "score": 10.645,
+            "role": "call"
+          },
+          {
+            "id": "avd-call#p31s2",
+            "score": 10.386,
+            "role": "call"
+          },
+          {
+            "id": "avd-press_release#p31s0",
+            "score": 10.101,
+            "role": "press_release"
+          },
+          {
+            "id": "avd-call#p27s2",
+            "score": 9.465,
+            "role": "call"
+          },
+          {
+            "id": "avd-filing#p189s0",
+            "score": 9.316,
+            "role": "filing"
+          },
+          {
+            "id": "avd-filing#p227s2",
+            "score": 9.214,
+            "role": "filing"
+          },
+          {
+            "id": "avd-call#p27s1",
+            "score": 8.521,
+            "role": "call"
+          },
+          {
+            "id": "avd-press_release#p10s0",
+            "score": 8.178,
+            "role": "press_release"
+          },
+          {
+            "id": "avd-filing#p192s0",
+            "score": 7.855,
+            "role": "filing"
+          },
+          {
+            "id": "avd-call#p39s0",
+            "score": 7.448,
+            "role": "call"
+          },
+          {
+            "id": "avd-call#p31s3",
+            "score": 7.348,
+            "role": "call"
+          },
+          {
+            "id": "avd-filing#p223s0",
+            "score": 6.881,
+            "role": "filing"
+          },
+          {
+            "id": "avd-filing#p166s0",
+            "score": 6.688,
+            "role": "filing"
+          },
+          {
+            "id": "avd-call#p23s3",
+            "score": 6.435,
+            "role": "call"
+          },
+          {
+            "id": "avd-call#p38s1",
+            "score": 6.155,
+            "role": "call"
+          },
+          {
+            "id": "avd-filing#p159s3",
+            "score": 6.09,
+            "role": "filing"
+          },
+          {
+            "id": "avd-call#p40s2",
+            "score": 5.664,
+            "role": "call"
+          },
+          {
+            "id": "avd-filing#p168s0",
+            "score": 5.519,
+            "role": "filing"
+          },
+          {
+            "id": "avd-filing#p193s0",
+            "score": 5.519,
+            "role": "filing"
+          },
+          {
+            "id": "avd-filing#p167s0",
+            "score": 5.423,
+            "role": "filing"
+          }
+        ]
+      }
+    },
+    {
+      "ticker": "AVD",
+      "question": "What did they say about operating expenses?",
+      "source": "general",
+      "capturedAt": "2026-12-21T17:30:56.113Z",
+      "model": "gemini-3.5-flash-lite",
+      "keySlot": "primary",
+      "attempts": [
+        {
+          "keySlot": "primary",
+          "status": 200,
+          "ms": 3672,
+          "outcome": "ok"
+        }
+      ],
+      "result": {
+        "ok": true,
+        "refused": false,
+        "answer": "The company reduced its operating expenses by approximately 5% for the three months ended September 30 compared to the prior year period. Within operating expenses, selling expenses increased by 1%, general and administrative expenses decreased by about 4%, and research, product development, and regulatory expenses were flat.",
+        "refusalReason": "",
+        "citations": [
+          {
+            "sentenceId": "avd-filing#p186s0",
+            "docId": "avd-filing",
+            "company": "American Vanguard Corporation",
+            "ticker": "AVD",
+            "role": "filing",
+            "roleLabel": "SEC filing",
+            "form": "10-Q",
+            "title": "American Vanguard Corporation 10-Q, filed 2026-11-09",
+            "filingDate": "2026-11-09",
+            "locator": "Results of Operations For the Three Months Ended September 30, Change % Change Net sales:",
+            "section": "Results of Operations For the Three Months Ended September 30, Change % Change Net sales:",
+            "page": null,
+            "paragraphIndex": 186,
+            "quote": "The Company reduced its operating expenses by approximately 5% and, when expressed as a percentage of net sales, improved to 30% compared to 31% during the same period a year ago.",
+            "documentUrl": "https://www.sec.gov/Archives/edgar/data/5981/000119312526453724/avd-20260930.htm",
+            "url": "https://www.sec.gov/Archives/edgar/data/5981/000119312526453724/avd-20260930.htm#:~:text=The%20Company%20reduced%20its%20operating%20expenses%20by%20approximately%205%25%20and%2C",
+            "supports": "The company reduced its operating expenses by approximately 5% for the three months ended September 30 compared to the prior year period."
+          },
+          {
+            "sentenceId": "avd-filing#p186s1",
+            "docId": "avd-filing",
+            "company": "American Vanguard Corporation",
+            "ticker": "AVD",
+            "role": "filing",
+            "roleLabel": "SEC filing",
+            "form": "10-Q",
+            "title": "American Vanguard Corporation 10-Q, filed 2026-11-09",
+            "filingDate": "2026-11-09",
+            "locator": "Results of Operations For the Three Months Ended September 30, Change % Change Net sales:",
+            "section": "Results of Operations For the Three Months Ended September 30, Change % Change Net sales:",
+            "page": null,
+            "paragraphIndex": 186,
+            "quote": "Within operating expenses, selling expenses increased by 1%, general and administrative expenses decreased by approximately 4%, and research, product development and regulatory expenses were flat.",
+            "documentUrl": "https://www.sec.gov/Archives/edgar/data/5981/000119312526453724/avd-20260930.htm",
+            "url": "https://www.sec.gov/Archives/edgar/data/5981/000119312526453724/avd-20260930.htm#:~:text=Within%20operating%20expenses%2C%20selling%20expenses%20increased%20by%201%25%2C%20general%20and",
+            "supports": "Within operating expenses, selling expenses increased by 1%, general and administrative expenses decreased by approximately 4%, and research, product development and regulatory expenses were flat."
+          }
+        ],
+        "company": "AVD",
+        "rejected": [],
+        "model": "gemini-3.5-flash-lite",
+        "modelsTried": [
+          {
+            "model": "gemini-3.5-flash-lite",
+            "outcome": "ok",
+            "ms": 3669
+          }
+        ],
+        "usage": {
+          "total_tokens": 1860,
+          "total_input_tokens": 1640,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 1640
+            }
+          ],
+          "total_cached_tokens": 0,
+          "total_output_tokens": 220,
+          "total_tool_use_tokens": 0,
+          "total_thought_tokens": 0,
+          "initial_input_tokens": 1640
+        },
+        "retrieval": [
+          {
+            "id": "avd-press_release#p14s0",
+            "score": 8.714,
+            "role": "press_release"
+          },
+          {
+            "id": "avd-press_release#p46s0",
+            "score": 8.599,
+            "role": "press_release"
+          },
+          {
+            "id": "avd-filing#p160s0",
+            "score": 8.579,
+            "role": "filing"
+          },
+          {
+            "id": "avd-filing#p186s1",
+            "score": 8.47,
+            "role": "filing"
+          },
+          {
+            "id": "avd-press_release#p50s0",
+            "score": 8.129,
+            "role": "press_release"
+          },
+          {
+            "id": "avd-press_release#p43s0",
+            "score": 7.977,
+            "role": "press_release"
+          },
+          {
+            "id": "avd-call#p59s6",
+            "score": 7.771,
+            "role": "call"
+          },
+          {
+            "id": "avd-press_release#p50s2",
+            "score": 7.607,
+            "role": "press_release"
+          },
+          {
+            "id": "avd-filing#p102s4",
+            "score": 7.607,
+            "role": "filing"
+          },
+          {
+            "id": "avd-filing#p168s0",
+            "score": 7.467,
+            "role": "filing"
+          },
+          {
+            "id": "avd-filing#p193s0",
+            "score": 7.467,
+            "role": "filing"
+          },
+          {
+            "id": "avd-press_release#p44s0",
+            "score": 7.434,
+            "role": "press_release"
+          },
+          {
+            "id": "avd-press_release#p50s1",
+            "score": 7.434,
+            "role": "press_release"
+          },
+          {
+            "id": "avd-press_release#p16s0",
+            "score": 7.32,
+            "role": "press_release"
+          },
+          {
+            "id": "avd-call#p44s2",
+            "score": 7.011,
+            "role": "call"
+          },
+          {
+            "id": "avd-call#p54s4",
+            "score": 6.51,
+            "role": "call"
+          },
+          {
+            "id": "avd-press_release#p14s2",
+            "score": 6.363,
+            "role": "press_release"
+          },
+          {
+            "id": "avd-call#p32s0",
+            "score": 6.363,
+            "role": "call"
+          },
+          {
+            "id": "avd-call#p24s1",
+            "score": 6.362,
+            "role": "call"
+          },
+          {
+            "id": "avd-call#p59s0",
+            "score": 6.362,
+            "role": "call"
+          },
+          {
+            "id": "avd-press_release#p11s0",
+            "score": 5.925,
+            "role": "press_release"
+          },
+          {
+            "id": "avd-filing#p160s1",
+            "score": 5.873,
+            "role": "filing"
+          },
+          {
+            "id": "avd-filing#p186s0",
+            "score": 5.728,
+            "role": "filing"
+          },
+          {
+            "id": "avd-press_release#p13s0",
+            "score": 5.718,
+            "role": "press_release"
+          }
+        ]
+      }
+    },
+    {
+      "ticker": "AVD",
+      "question": "What revenue range did the company guide to for next quarter?",
+      "source": "general",
+      "capturedAt": "2026-12-21T17:30:13.241Z",
+      "model": "gemini-3.5-flash-lite",
+      "keySlot": "primary",
+      "attempts": [
+        {
+          "keySlot": "primary",
+          "status": 200,
+          "ms": 4473,
+          "outcome": "ok"
+        }
+      ],
+      "result": {
+        "ok": true,
+        "refused": false,
+        "answer": "The provided excerpts do not contain the specific revenue guidance range for the next quarter. However, the company did guide to a full-year revenue range of $500 million to $530 million.",
+        "refusalReason": "",
+        "citations": [
+          {
+            "sentenceId": "avd-call#p39s2",
+            "docId": "avd-call",
+            "company": "American Vanguard Corporation",
+            "ticker": "AVD",
+            "role": "call",
+            "roleLabel": "Earnings call",
+            "form": "Earnings call transcript",
+            "title": "American Vanguard earnings call prepared remarks (8-K Exhibit 99.2)",
+            "filingDate": "2026-11-10",
+            "locator": "Earnings call",
+            "section": "Earnings call",
+            "page": null,
+            "paragraphIndex": 39,
+            "quote": "We now expect full-year revenue to be in the range of $500 million to $530 million, down from our prior range of $530 million to $550 million.",
+            "documentUrl": "https://www.sec.gov/Archives/edgar/data/5981/000119312526455384/d166645dex992.htm",
+            "url": "https://www.sec.gov/Archives/edgar/data/5981/000119312526455384/d166645dex992.htm#:~:text=We%20now%20expect%20full-year%20revenue%20to%20be%20in%20the%20range",
+            "supports": "the company did guide to a full-year revenue range of $500 million to $530 million."
+          }
+        ],
+        "company": "AVD",
+        "rejected": [],
+        "model": "gemini-3.5-flash-lite",
+        "modelsTried": [
+          {
+            "model": "gemini-3.5-flash-lite",
+            "outcome": "ok",
+            "ms": 4471
+          }
+        ],
+        "usage": {
+          "total_tokens": 1923,
+          "total_input_tokens": 1791,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 1791
+            }
+          ],
+          "total_cached_tokens": 0,
+          "total_output_tokens": 132,
+          "total_tool_use_tokens": 0,
+          "total_thought_tokens": 0,
+          "initial_input_tokens": 1791
+        },
+        "retrieval": [
+          {
+            "id": "avd-call#p39s2",
+            "score": 11.227,
+            "role": "call"
+          },
+          {
+            "id": "avd-call#p19s3",
+            "score": 7.762,
+            "role": "call"
+          },
+          {
+            "id": "avd-filing#p158s0",
+            "score": 7.189,
+            "role": "filing"
+          },
+          {
+            "id": "avd-press_release#p7s3",
+            "score": 6.731,
+            "role": "press_release"
+          },
+          {
+            "id": "avd-filing#p66s0",
+            "score": 6.691,
+            "role": "filing"
+          },
+          {
+            "id": "avd-filing#p160s0",
+            "score": 6.546,
+            "role": "filing"
+          },
+          {
+            "id": "avd-filing#p167s0",
+            "score": 6.433,
+            "role": "filing"
+          },
+          {
+            "id": "avd-call#p39s1",
+            "score": 6.193,
+            "role": "call"
+          },
+          {
+            "id": "avd-filing#p183s2",
+            "score": 6.165,
+            "role": "filing"
+          },
+          {
+            "id": "avd-filing#p232s1",
+            "score": 6.165,
+            "role": "filing"
+          },
+          {
+            "id": "avd-call#p40s0",
+            "score": 6.002,
+            "role": "call"
+          },
+          {
+            "id": "avd-filing#p124s1",
+            "score": 5.959,
+            "role": "filing"
+          },
+          {
+            "id": "avd-call#p28s4",
+            "score": 5.923,
+            "role": "call"
+          },
+          {
+            "id": "avd-filing#p226s0",
+            "score": 5.873,
+            "role": "filing"
+          },
+          {
+            "id": "avd-filing#p223s1",
+            "score": 5.864,
+            "role": "filing"
+          },
+          {
+            "id": "avd-call#p8s1",
+            "score": 5.721,
+            "role": "call"
+          },
+          {
+            "id": "avd-call#p47s0",
+            "score": 5.34,
+            "role": "call"
+          },
+          {
+            "id": "avd-filing#p118s0",
+            "score": 5.329,
+            "role": "filing"
+          },
+          {
+            "id": "avd-filing#p242s0",
+            "score": 5.232,
+            "role": "filing"
+          },
+          {
+            "id": "avd-call#p31s2",
+            "score": 5.232,
+            "role": "call"
+          },
+          {
+            "id": "avd-call#p41s2",
+            "score": 5.232,
+            "role": "call"
+          },
+          {
+            "id": "avd-filing#p158s1",
+            "score": 5.21,
+            "role": "filing"
+          },
+          {
+            "id": "avd-press_release#p4s0",
+            "score": 5.114,
+            "role": "press_release"
+          },
+          {
+            "id": "avd-call#p33s1",
+            "score": 5.074,
+            "role": "call"
+          }
+        ]
+      }
+    },
+    {
+      "ticker": "MSFT",
+      "question": "Did management change the gross margin outlook?",
+      "source": "general",
+      "capturedAt": "2026-12-21T17:31:06.563Z",
+      "model": "gemini-3.5-flash-lite",
+      "keySlot": "primary",
+      "attempts": [
+        {
+          "keySlot": "primary",
+          "status": 200,
+          "ms": 6560,
+          "outcome": "ok"
+        }
+      ],
+      "result": {
+        "ok": true,
+        "refused": true,
+        "answer": "The excerpts do not contain information about management changing the gross margin outlook.",
+        "refusalReason": "The excerpts do not contain any information regarding a change to the gross margin outlook.",
+        "citations": [],
+        "company": "MSFT",
+        "rejected": [],
+        "model": "gemini-3.5-flash-lite",
+        "modelsTried": [
+          {
+            "model": "gemini-3.5-flash-lite",
+            "outcome": "ok",
+            "ms": 6558
+          }
+        ],
+        "usage": {
+          "total_tokens": 1486,
+          "total_input_tokens": 1424,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 1424
+            }
+          ],
+          "total_cached_tokens": 0,
+          "total_output_tokens": 62,
+          "total_tool_use_tokens": 0,
+          "total_thought_tokens": 0,
+          "initial_input_tokens": 1424
+        },
+        "retrieval": [
+          {
+            "id": "msft-filing#p259s0",
+            "score": 11.261,
+            "role": "filing"
+          },
+          {
+            "id": "msft-call#p146s1",
+            "score": 11.189,
+            "role": "call"
+          },
+          {
+            "id": "msft-filing#p232s0",
+            "score": 10.706,
+            "role": "filing"
+          },
+          {
+            "id": "msft-filing#p237s0",
+            "score": 10.67,
+            "role": "filing"
+          },
+          {
+            "id": "msft-filing#p251s0",
+            "score": 10.67,
+            "role": "filing"
+          },
+          {
+            "id": "msft-call#p137s0",
+            "score": 10.386,
+            "role": "call"
+          },
+          {
+            "id": "msft-call#p141s0",
+            "score": 10.386,
+            "role": "call"
+          },
+          {
+            "id": "msft-call#p146s0",
+            "score": 10.386,
+            "role": "call"
+          },
+          {
+            "id": "msft-call#p146s3",
+            "score": 9.68,
+            "role": "call"
+          },
+          {
+            "id": "msft-call#p141s1",
+            "score": 9.465,
+            "role": "call"
+          },
+          {
+            "id": "msft-filing#p238s0",
+            "score": 9.455,
+            "role": "filing"
+          },
+          {
+            "id": "msft-call#p119s1",
+            "score": 8.875,
+            "role": "call"
+          },
+          {
+            "id": "msft-call#p137s3",
+            "score": 8.875,
+            "role": "call"
+          },
+          {
+            "id": "msft-call#p155s0",
+            "score": 8.695,
+            "role": "call"
+          },
+          {
+            "id": "msft-filing#p477s1",
+            "score": 8.44,
+            "role": "filing"
+          },
+          {
+            "id": "msft-call#p120s0",
+            "score": 8.04,
+            "role": "call"
+          },
+          {
+            "id": "msft-call#p129s1",
+            "score": 8.04,
+            "role": "call"
+          },
+          {
+            "id": "msft-call#p137s1",
+            "score": 8.04,
+            "role": "call"
+          },
+          {
+            "id": "msft-filing#p182s2",
+            "score": 7.657,
+            "role": "filing"
+          },
+          {
+            "id": "msft-filing#p158s1",
+            "score": 7.346,
+            "role": "filing"
+          },
+          {
+            "id": "msft-call#p1s1",
+            "score": 7.076,
+            "role": "call"
+          },
+          {
+            "id": "msft-filing#p227s0",
+            "score": 6.995,
+            "role": "filing"
+          },
+          {
+            "id": "msft-call#p150s2",
+            "score": 6.904,
+            "role": "call"
+          },
+          {
+            "id": "msft-call#p147s0",
+            "score": 6.74,
+            "role": "call"
+          }
+        ]
+      }
+    },
+    {
+      "ticker": "MSFT",
+      "question": "What Azure revenue growth does Microsoft expect for fiscal 2028?",
+      "source": "eval/questions.json#msft-unans-01",
+      "capturedAt": "2026-12-21T17:28:05.296Z",
+      "model": "gemini-3.5-flash-lite",
+      "keySlot": "primary",
+      "attempts": [
+        {
+          "keySlot": "primary",
+          "status": 200,
+          "ms": 8732,
+          "outcome": "ok"
+        }
+      ],
+      "result": {
+        "ok": true,
+        "refused": true,
+        "answer": "The provided excerpts do not contain information regarding Microsoft's expected Azure revenue growth for fiscal 2028.",
+        "refusalReason": "The excerpts do not contain any information about expected Azure revenue growth for fiscal 2028.",
+        "citations": [],
+        "company": "MSFT",
+        "rejected": [],
+        "model": "gemini-3.5-flash-lite",
+        "modelsTried": [
+          {
+            "model": "gemini-3.5-flash-lite",
+            "outcome": "ok",
+            "ms": 8729
+          }
+        ],
+        "usage": {
+          "total_tokens": 1972,
+          "total_input_tokens": 1897,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 1897
+            }
+          ],
+          "total_cached_tokens": 0,
+          "total_output_tokens": 75,
+          "total_tool_use_tokens": 0,
+          "total_thought_tokens": 0,
+          "initial_input_tokens": 1897
+        },
+        "retrieval": [
+          {
+            "id": "msft-call#p164s0",
+            "score": 17.049,
+            "role": "call"
+          },
+          {
+            "id": "msft-filing#p227s0",
+            "score": 16.262,
+            "role": "filing"
+          },
+          {
+            "id": "msft-filing#p245s3",
+            "score": 14.43,
+            "role": "filing"
+          },
+          {
+            "id": "msft-filing#p225s2",
+            "score": 14.055,
+            "role": "filing"
+          },
+          {
+            "id": "msft-call#p161s0",
+            "score": 13.902,
+            "role": "call"
+          },
+          {
+            "id": "msft-press_release#p32s0",
+            "score": 13.523,
+            "role": "press_release"
+          },
+          {
+            "id": "msft-filing#p228s0",
+            "score": 13.328,
+            "role": "filing"
+          },
+          {
+            "id": "msft-call#p162s0",
+            "score": 13.327,
+            "role": "call"
+          },
+          {
+            "id": "msft-call#p149s1",
+            "score": 13.209,
+            "role": "call"
+          },
+          {
+            "id": "msft-press_release#p3s0",
+            "score": 12.881,
+            "role": "press_release"
+          },
+          {
+            "id": "msft-call#p148s0",
+            "score": 12.581,
+            "role": "call"
+          },
+          {
+            "id": "msft-call#p163s0",
+            "score": 12.581,
+            "role": "call"
+          },
+          {
+            "id": "msft-press_release#p17s1",
+            "score": 12.471,
+            "role": "press_release"
+          },
+          {
+            "id": "msft-call#p157s0",
+            "score": 12.289,
+            "role": "call"
+          },
+          {
+            "id": "msft-filing#p244s0",
+            "score": 12.172,
+            "role": "filing"
+          },
+          {
+            "id": "msft-press_release#p11s0",
+            "score": 12.15,
+            "role": "press_release"
+          },
+          {
+            "id": "msft-press_release#p65s0",
+            "score": 12.09,
+            "role": "press_release"
+          },
+          {
+            "id": "msft-filing#p250s0",
+            "score": 11.822,
+            "role": "filing"
+          },
+          {
+            "id": "msft-filing#p188s0",
+            "score": 11.258,
+            "role": "filing"
+          },
+          {
+            "id": "msft-press_release#p14s0",
+            "score": 11.067,
+            "role": "press_release"
+          },
+          {
+            "id": "msft-call#p148s1",
+            "score": 11.012,
+            "role": "call"
+          },
+          {
+            "id": "msft-filing#p204s0",
+            "score": 10.961,
+            "role": "filing"
+          },
+          {
+            "id": "msft-filing#p78s2",
+            "score": 10.771,
+            "role": "filing"
+          },
+          {
+            "id": "msft-call#p139s2",
+            "score": 10.627,
+            "role": "call"
+          }
+        ]
+      }
+    },
+    {
+      "ticker": "MSFT",
+      "question": "What did they say about operating expenses?",
+      "source": "general",
+      "capturedAt": "2026-12-21T17:31:10.490Z",
+      "model": "gemini-3.5-flash-lite",
+      "keySlot": "primary",
+      "attempts": [
+        {
+          "keySlot": "primary",
+          "status": 200,
+          "ms": 3923,
+          "outcome": "ok"
+        }
+      ],
+      "result": {
+        "ok": true,
+        "refused": false,
+        "answer": "Operating expenses increased 5% and 4% in constant currency, driven by investments in cloud and AI engineering, including compute capacity and AI talent. Other disclosures also noted various increases and segment-specific changes in operating expenses driven by research and development and talent.",
+        "refusalReason": "",
+        "citations": [
+          {
+            "sentenceId": "msft-call#p121s0",
+            "docId": "msft-call",
+            "company": "Microsoft Corporation",
+            "ticker": "MSFT",
+            "role": "call",
+            "roleLabel": "Earnings call",
+            "form": "Earnings call transcript",
+            "title": "Microsoft FY26 Q1 earnings call transcript (microsoft.com/investor)",
+            "filingDate": "2026-10-28",
+            "locator": "Earnings call",
+            "section": "Earnings call",
+            "page": null,
+            "paragraphIndex": 121,
+            "quote": "Operating expenses increased 5% and 4% in constant currency driven by investments in cloud and AI engineering, including compute capacity and AI talent to support product development across the portfolio.",
+            "documentUrl": "https://www.microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q1",
+            "url": "https://www.microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q1#:~:text=Operating%20expenses%20increased%205%25%20and%204%25%20in%20constant%20currency%20driven",
+            "supports": "Operating expenses increased 5% and 4% in constant currency driven by investments in cloud and AI engineering, including compute capacity and AI talent to support product development across the portfolio."
+          },
+          {
+            "sentenceId": "msft-filing#p239s0",
+            "docId": "msft-filing",
+            "company": "Microsoft Corporation",
+            "ticker": "MSFT",
+            "role": "filing",
+            "roleLabel": "SEC filing",
+            "form": "10-Q",
+            "title": "Microsoft Corporation 10-Q, filed 2026-10-28",
+            "filingDate": "2026-10-28",
+            "locator": "PART I Item 2",
+            "section": "PART I Item 2",
+            "page": null,
+            "paragraphIndex": 239,
+            "quote": "Operating expenses increased $975 million or 6% driven by continued investments in research and development compute capacity and talent.",
+            "documentUrl": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm",
+            "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm#:~:text=Operating%20expenses%20increased%20%24975%20million%20or%206%25%20driven%20by%20continued",
+            "supports": "Operating expenses increased $975 million or 6% driven by continued investments in research and development compute capacity and talent."
+          }
+        ],
+        "company": "MSFT",
+        "rejected": [],
+        "model": "gemini-3.5-flash-lite",
+        "modelsTried": [
+          {
+            "model": "gemini-3.5-flash-lite",
+            "outcome": "ok",
+            "ms": 3920
+          }
+        ],
+        "usage": {
+          "total_tokens": 1937,
+          "total_input_tokens": 1724,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 1724
+            }
+          ],
+          "total_cached_tokens": 0,
+          "total_output_tokens": 213,
+          "total_tool_use_tokens": 0,
+          "total_thought_tokens": 0,
+          "initial_input_tokens": 1724
+        },
+        "retrieval": [
+          {
+            "id": "msft-call#p141s2",
+            "score": 9.597,
+            "role": "call"
+          },
+          {
+            "id": "msft-filing#p184s0",
+            "score": 8.665,
+            "role": "filing"
+          },
+          {
+            "id": "msft-press_release#p63s0",
+            "score": 8.609,
+            "role": "press_release"
+          },
+          {
+            "id": "msft-call#p137s2",
+            "score": 8.557,
+            "role": "call"
+          },
+          {
+            "id": "msft-call#p146s2",
+            "score": 8.557,
+            "role": "call"
+          },
+          {
+            "id": "msft-filing#p243s0",
+            "score": 8.396,
+            "role": "filing"
+          },
+          {
+            "id": "msft-filing#p261s0",
+            "score": 8.385,
+            "role": "filing"
+          },
+          {
+            "id": "msft-filing#p183s0",
+            "score": 7.479,
+            "role": "filing"
+          },
+          {
+            "id": "msft-filing#p239s0",
+            "score": 7.112,
+            "role": "filing"
+          },
+          {
+            "id": "msft-call#p216s0",
+            "score": 6.918,
+            "role": "call"
+          },
+          {
+            "id": "msft-filing#p252s0",
+            "score": 6.816,
+            "role": "filing"
+          },
+          {
+            "id": "msft-filing#p260s0",
+            "score": 6.677,
+            "role": "filing"
+          },
+          {
+            "id": "msft-call#p248s3",
+            "score": 6.663,
+            "role": "call"
+          },
+          {
+            "id": "msft-call#p178s1",
+            "score": 6.419,
+            "role": "call"
+          },
+          {
+            "id": "msft-call#p121s0",
+            "score": 6.363,
+            "role": "call"
+          },
+          {
+            "id": "msft-call#p184s0",
+            "score": 6.347,
+            "role": "call"
+          },
+          {
+            "id": "msft-call#p193s0",
+            "score": 6.347,
+            "role": "call"
+          },
+          {
+            "id": "msft-call#p259s1",
+            "score": 6.347,
+            "role": "call"
+          },
+          {
+            "id": "msft-call#p261s1",
+            "score": 6.059,
+            "role": "call"
+          },
+          {
+            "id": "msft-call#p212s1",
+            "score": 5.925,
+            "role": "call"
+          },
+          {
+            "id": "msft-call#p259s3",
+            "score": 5.925,
+            "role": "call"
+          },
+          {
+            "id": "msft-filing#p181s4",
+            "score": 5.548,
+            "role": "filing"
+          },
+          {
+            "id": "msft-call#p215s3",
+            "score": 5.334,
+            "role": "call"
+          },
+          {
+            "id": "msft-call#p240s1",
+            "score": 5.334,
+            "role": "call"
+          }
+        ]
+      }
+    },
+    {
+      "ticker": "MSFT",
+      "question": "What revenue range did Microsoft guide to for the second quarter of fiscal 2027?",
+      "source": "eval/questions.json#msft-fact-01",
+      "capturedAt": "2026-12-21T17:27:56.561Z",
+      "model": "gemini-3.5-flash-lite",
+      "keySlot": "primary",
+      "attempts": [
+        {
+          "keySlot": "primary",
+          "status": 200,
+          "ms": 7886,
+          "outcome": "ok"
+        }
+      ],
+      "result": {
+        "ok": true,
+        "refused": true,
+        "answer": "",
+        "refusalReason": "The provided excerpts do not contain any information regarding the revenue guidance for the second quarter of fiscal 2027.",
+        "citations": [],
+        "company": "MSFT",
+        "rejected": [],
+        "model": "gemini-3.5-flash-lite",
+        "modelsTried": [
+          {
+            "model": "gemini-3.5-flash-lite",
+            "outcome": "ok",
+            "ms": 7876
+          }
+        ],
+        "usage": {
+          "total_tokens": 1964,
+          "total_input_tokens": 1908,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 1908
+            }
+          ],
+          "total_cached_tokens": 0,
+          "total_output_tokens": 56,
+          "total_tool_use_tokens": 0,
+          "total_thought_tokens": 0,
+          "initial_input_tokens": 1908
+        },
+        "retrieval": [
+          {
+            "id": "msft-filing#p201s0",
+            "score": 16.134,
+            "role": "filing"
+          },
+          {
+            "id": "msft-filing#p127s0",
+            "score": 14.412,
+            "role": "filing"
+          },
+          {
+            "id": "msft-press_release#p14s0",
+            "score": 14.233,
+            "role": "press_release"
+          },
+          {
+            "id": "msft-filing#p225s0",
+            "score": 13.454,
+            "role": "filing"
+          },
+          {
+            "id": "msft-press_release#p0s0",
+            "score": 12.404,
+            "role": "press_release"
+          },
+          {
+            "id": "msft-filing#p510s0",
+            "score": 12.358,
+            "role": "filing"
+          },
+          {
+            "id": "msft-filing#p220s0",
+            "score": 12.146,
+            "role": "filing"
+          },
+          {
+            "id": "msft-filing#p507s0",
+            "score": 12.111,
+            "role": "filing"
+          },
+          {
+            "id": "msft-press_release#p63s0",
+            "score": 11.969,
+            "role": "press_release"
+          },
+          {
+            "id": "msft-press_release#p65s0",
+            "score": 11.708,
+            "role": "press_release"
+          },
+          {
+            "id": "msft-press_release#p19s1",
+            "score": 10.781,
+            "role": "press_release"
+          },
+          {
+            "id": "msft-press_release#p32s0",
+            "score": 10.648,
+            "role": "press_release"
+          },
+          {
+            "id": "msft-filing#p217s3",
+            "score": 10.008,
+            "role": "filing"
+          },
+          {
+            "id": "msft-press_release#p44s0",
+            "score": 9.89,
+            "role": "press_release"
+          },
+          {
+            "id": "msft-filing#p227s0",
+            "score": 9.875,
+            "role": "filing"
+          },
+          {
+            "id": "msft-filing#p156s1",
+            "score": 9.855,
+            "role": "filing"
+          },
+          {
+            "id": "msft-press_release#p3s0",
+            "score": 9.778,
+            "role": "press_release"
+          },
+          {
+            "id": "msft-filing#p228s0",
+            "score": 9.639,
+            "role": "filing"
+          },
+          {
+            "id": "msft-filing#p245s3",
+            "score": 9.516,
+            "role": "filing"
+          },
+          {
+            "id": "msft-filing#p211s2",
+            "score": 9.21,
+            "role": "filing"
+          },
+          {
+            "id": "msft-filing#p245s0",
+            "score": 9.108,
+            "role": "filing"
+          },
+          {
+            "id": "msft-press_release#p43s0",
+            "score": 9.023,
+            "role": "press_release"
+          },
+          {
+            "id": "msft-press_release#p64s0",
+            "score": 9.023,
+            "role": "press_release"
+          },
+          {
+            "id": "msft-filing#p9s0",
+            "score": 8.965,
+            "role": "filing"
+          }
+        ]
+      }
+    },
+    {
+      "ticker": "MSFT",
+      "question": "What revenue range did the company guide to for next quarter?",
+      "source": "general",
+      "capturedAt": "2026-12-21T17:30:59.999Z",
+      "model": "gemini-3.5-flash-lite",
+      "keySlot": "primary",
+      "attempts": [
+        {
+          "keySlot": "primary",
+          "status": 200,
+          "ms": 3882,
+          "outcome": "ok"
+        }
+      ],
+      "result": {
+        "ok": true,
+        "refused": true,
+        "answer": "The provided excerpts do not contain guidance for the company's total revenue range for the next quarter.",
+        "refusalReason": "The excerpts do not provide the total revenue range guidance for next quarter.",
+        "citations": [],
+        "company": "MSFT",
+        "rejected": [],
+        "model": "gemini-3.5-flash-lite",
+        "modelsTried": [
+          {
+            "model": "gemini-3.5-flash-lite",
+            "outcome": "ok",
+            "ms": 3878
+          }
+        ],
+        "usage": {
+          "total_tokens": 1406,
+          "total_input_tokens": 1340,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 1340
+            }
+          ],
+          "total_cached_tokens": 0,
+          "total_output_tokens": 66,
+          "total_tool_use_tokens": 0,
+          "total_thought_tokens": 0,
+          "initial_input_tokens": 1340
+        },
+        "retrieval": [
+          {
+            "id": "msft-filing#p146s2",
+            "score": 8.807,
+            "role": "filing"
+          },
+          {
+            "id": "msft-call#p22s0",
+            "score": 8.502,
+            "role": "call"
+          },
+          {
+            "id": "msft-call#p119s0",
+            "score": 7.737,
+            "role": "call"
+          },
+          {
+            "id": "msft-call#p167s3",
+            "score": 7.734,
+            "role": "call"
+          },
+          {
+            "id": "msft-filing#p200s0",
+            "score": 7.287,
+            "role": "filing"
+          },
+          {
+            "id": "msft-filing#p220s0",
+            "score": 7.019,
+            "role": "filing"
+          },
+          {
+            "id": "msft-press_release#p18s2",
+            "score": 6.863,
+            "role": "press_release"
+          },
+          {
+            "id": "msft-call#p152s0",
+            "score": 6.861,
+            "role": "call"
+          },
+          {
+            "id": "msft-call#p153s0",
+            "score": 6.861,
+            "role": "call"
+          },
+          {
+            "id": "msft-filing#p220s1",
+            "score": 6.856,
+            "role": "filing"
+          },
+          {
+            "id": "msft-call#p138s0",
+            "score": 6.671,
+            "role": "call"
+          },
+          {
+            "id": "msft-filing#p337s1",
+            "score": 6.364,
+            "role": "filing"
+          },
+          {
+            "id": "msft-call#p158s0",
+            "score": 6.193,
+            "role": "call"
+          },
+          {
+            "id": "msft-call#p2s2",
+            "score": 6.042,
+            "role": "call"
+          },
+          {
+            "id": "msft-press_release#p14s0",
+            "score": 5.843,
+            "role": "press_release"
+          },
+          {
+            "id": "msft-filing#p217s3",
+            "score": 5.783,
+            "role": "filing"
+          },
+          {
+            "id": "msft-call#p117s1",
+            "score": 5.721,
+            "role": "call"
+          },
+          {
+            "id": "msft-call#p189s1",
+            "score": 5.72,
+            "role": "call"
+          },
+          {
+            "id": "msft-call#p197s1",
+            "score": 5.72,
+            "role": "call"
+          },
+          {
+            "id": "msft-call#p221s1",
+            "score": 5.72,
+            "role": "call"
+          },
+          {
+            "id": "msft-call#p228s1",
+            "score": 5.72,
+            "role": "call"
+          },
+          {
+            "id": "msft-call#p242s1",
+            "score": 5.72,
+            "role": "call"
+          },
+          {
+            "id": "msft-filing#p304s2",
+            "score": 5.387,
+            "role": "filing"
+          },
+          {
+            "id": "msft-filing#p211s2",
+            "score": 5.285,
+            "role": "filing"
+          }
+        ]
+      }
+    },
+    {
+      "ticker": "PUMP",
+      "question": "Did management change the gross margin outlook?",
+      "source": "general",
+      "capturedAt": "2026-12-21T17:31:17.559Z",
+      "model": "gemini-3.5-flash-lite",
+      "keySlot": "primary",
+      "attempts": [
+        {
+          "keySlot": "primary",
+          "status": 200,
+          "ms": 3821,
+          "outcome": "ok"
+        }
+      ],
+      "result": {
+        "ok": true,
+        "refused": true,
+        "answer": "",
+        "refusalReason": "The provided excerpts do not contain information regarding whether management changed the gross margin outlook.",
+        "citations": [],
+        "company": "PUMP",
+        "rejected": [],
+        "model": "gemini-3.5-flash-lite",
+        "modelsTried": [
+          {
+            "model": "gemini-3.5-flash-lite",
+            "outcome": "ok",
+            "ms": 3818
+          }
+        ],
+        "usage": {
+          "total_tokens": 1643,
+          "total_input_tokens": 1595,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 1595
+            }
+          ],
+          "total_cached_tokens": 0,
+          "total_output_tokens": 48,
+          "total_tool_use_tokens": 0,
+          "total_thought_tokens": 0,
+          "initial_input_tokens": 1595
+        },
+        "retrieval": [
+          {
+            "id": "pump-filing#p459s0",
+            "score": 7.942,
+            "role": "filing"
+          },
+          {
+            "id": "pump-call#p23s0",
+            "score": 6.584,
+            "role": "call"
+          },
+          {
+            "id": "pump-call#p29s0",
+            "score": 6.292,
+            "role": "call"
+          },
+          {
+            "id": "pump-filing#p461s0",
+            "score": 6.031,
+            "role": "filing"
+          },
+          {
+            "id": "pump-press_release#p32s2",
+            "score": 5.664,
+            "role": "press_release"
+          },
+          {
+            "id": "pump-filing#p460s0",
+            "score": 5.481,
+            "role": "filing"
+          },
+          {
+            "id": "pump-filing#p123s1",
+            "score": 5.289,
+            "role": "filing"
+          },
+          {
+            "id": "pump-filing#p487s0",
+            "score": 5.074,
+            "role": "filing"
+          },
+          {
+            "id": "pump-filing#p513s0",
+            "score": 5.074,
+            "role": "filing"
+          },
+          {
+            "id": "pump-filing#p488s0",
+            "score": 4.951,
+            "role": "filing"
+          },
+          {
+            "id": "pump-call#p41s2",
+            "score": 4.895,
+            "role": "call"
+          },
+          {
+            "id": "pump-filing#p13s0",
+            "score": 4.768,
+            "role": "filing"
+          },
+          {
+            "id": "pump-filing#p491s0",
+            "score": 4.721,
+            "role": "filing"
+          },
+          {
+            "id": "pump-filing#p517s0",
+            "score": 4.721,
+            "role": "filing"
+          },
+          {
+            "id": "pump-filing#p460s3",
+            "score": 4.512,
+            "role": "filing"
+          },
+          {
+            "id": "pump-filing#p405s2",
+            "score": 4.464,
+            "role": "filing"
+          },
+          {
+            "id": "pump-filing#p517s2",
+            "score": 4.46,
+            "role": "filing"
+          },
+          {
+            "id": "pump-press_release#p15s2",
+            "score": 4.442,
+            "role": "press_release"
+          },
+          {
+            "id": "pump-call#p4s2",
+            "score": 4.442,
+            "role": "call"
+          },
+          {
+            "id": "pump-filing#p491s2",
+            "score": 4.364,
+            "role": "filing"
+          },
+          {
+            "id": "pump-filing#p408s0",
+            "score": 4.197,
+            "role": "filing"
+          },
+          {
+            "id": "pump-filing#p465s0",
+            "score": 4.145,
+            "role": "filing"
+          },
+          {
+            "id": "pump-filing#p102s0",
+            "score": 4.115,
+            "role": "filing"
+          },
+          {
+            "id": "pump-filing#p465s2",
+            "score": 4.062,
+            "role": "filing"
+          }
+        ]
+      }
+    },
+    {
+      "ticker": "PUMP",
+      "question": "What did they say about operating expenses?",
+      "source": "general",
+      "capturedAt": "2026-12-21T17:31:21.738Z",
+      "model": "gemini-3.5-flash-lite",
+      "keySlot": "primary",
+      "attempts": [
+        {
+          "keySlot": "primary",
+          "status": 200,
+          "ms": 4175,
+          "outcome": "ok"
+        }
+      ],
+      "result": {
+        "ok": true,
+        "refused": false,
+        "answer": "Total costs and expenses were $344,367 thousand for the three months ended September 30, 2026. This included cost of services of $269,745 thousand and general and administrative expenses of $30,842 thousand.",
+        "refusalReason": "",
+        "citations": [
+          {
+            "sentenceId": "pump-press_release#p44s0",
+            "docId": "pump-press_release",
+            "company": "ProPetro Holding Corp.",
+            "ticker": "PUMP",
+            "role": "press_release",
+            "roleLabel": "Earnings press release",
+            "form": "8-K (Exhibit 99.1)",
+            "title": "ProPetro Holding Corp. earnings press release, filed 2026-10-28",
+            "filingDate": "2026-10-28",
+            "locator": "Earnings press release",
+            "section": "Earnings press release",
+            "page": null,
+            "paragraphIndex": 44,
+            "quote": "CONDENSED CONSOLIDATED STATEMENTS OF OPERATIONS (In thousands, except per share data) (Unaudited) Three Months Ended September 30, 2026 June 30, 2026 September 30, 2025 REVENUE - Service revenue $ 355,384 $ 305,811 $ 293,916 COSTS AND EXPENSES Cost of services (exclusive of depreciation and amortization) 269,745 233,993 236,500 General and administrative expenses (inclusive of stock-based compensation) 30,842 33,129 22,496 Depreciation and amortization 44,391 43,463 41,660 Gain on disposal of assets (611) (1,590) (674) Total costs and expenses 344,367 308,995 299,982 OPERATING INCOME (LOSS)...",
+            "documentUrl": "https://www.sec.gov/Archives/edgar/data/1680247/000168024726000122/exhibit991-earningsrelea.htm",
+            "url": "https://www.sec.gov/Archives/edgar/data/1680247/000168024726000122/exhibit991-earningsrelea.htm#:~:text=CONDENSED%20CONSOLIDATED%20STATEMENTS%20OF%20OPERATIONS%20(In%20thousands%2C%20except%20per%20share",
+            "supports": "Total costs and expenses were $344,367 thousand for the three months ended September 30, 2026, including cost of services of $269,745 thousand and general and administrative expenses of $30,842 thousand."
+          }
+        ],
+        "company": "PUMP",
+        "rejected": [],
+        "model": "gemini-3.5-flash-lite",
+        "modelsTried": [
+          {
+            "model": "gemini-3.5-flash-lite",
+            "outcome": "ok",
+            "ms": 4172
+          }
+        ],
+        "usage": {
+          "total_tokens": 3083,
+          "total_input_tokens": 2897,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 2897
+            }
+          ],
+          "total_cached_tokens": 0,
+          "total_output_tokens": 186,
+          "total_tool_use_tokens": 0,
+          "total_thought_tokens": 0,
+          "initial_input_tokens": 2897
+        },
+        "retrieval": [
+          {
+            "id": "pump-filing#p47s0",
+            "score": 4.973,
+            "role": "filing"
+          },
+          {
+            "id": "pump-press_release#p44s0",
+            "score": 4.898,
+            "role": "press_release"
+          },
+          {
+            "id": "pump-filing#p535s0",
+            "score": 4.58,
+            "role": "filing"
+          },
+          {
+            "id": "pump-filing#p266s1",
+            "score": 4.516,
+            "role": "filing"
+          },
+          {
+            "id": "pump-filing#p445s1",
+            "score": 4.516,
+            "role": "filing"
+          },
+          {
+            "id": "pump-filing#p464s0",
+            "score": 4.309,
+            "role": "filing"
+          },
+          {
+            "id": "pump-filing#p261s1",
+            "score": 3.942,
+            "role": "filing"
+          },
+          {
+            "id": "pump-press_release#p53s0",
+            "score": 3.882,
+            "role": "press_release"
+          },
+          {
+            "id": "pump-press_release#p54s0",
+            "score": 3.874,
+            "role": "press_release"
+          },
+          {
+            "id": "pump-filing#p353s0",
+            "score": 3.753,
+            "role": "filing"
+          },
+          {
+            "id": "pump-filing#p368s0",
+            "score": 3.721,
+            "role": "filing"
+          },
+          {
+            "id": "pump-filing#p461s0",
+            "score": 3.68,
+            "role": "filing"
+          },
+          {
+            "id": "pump-call#p13s2",
+            "score": 3.601,
+            "role": "call"
+          },
+          {
+            "id": "pump-filing#p460s2",
+            "score": 3.52,
+            "role": "filing"
+          },
+          {
+            "id": "pump-filing#p283s0",
+            "score": 3.519,
+            "role": "filing"
+          },
+          {
+            "id": "pump-press_release#p23s3",
+            "score": 3.517,
+            "role": "press_release"
+          },
+          {
+            "id": "pump-filing#p78s0",
+            "score": 3.513,
+            "role": "filing"
+          },
+          {
+            "id": "pump-filing#p346s0",
+            "score": 3.511,
+            "role": "filing"
+          },
+          {
+            "id": "pump-filing#p404s3",
+            "score": 3.455,
+            "role": "filing"
+          },
+          {
+            "id": "pump-filing#p503s0",
+            "score": 3.454,
+            "role": "filing"
+          },
+          {
+            "id": "pump-filing#p529s0",
+            "score": 3.454,
+            "role": "filing"
+          },
+          {
+            "id": "pump-call#p26s3",
+            "score": 3.438,
+            "role": "call"
+          },
+          {
+            "id": "pump-filing#p572s0",
+            "score": 3.427,
+            "role": "filing"
+          },
+          {
+            "id": "pump-press_release#p11s1",
+            "score": 3.361,
+            "role": "press_release"
+          }
+        ]
+      }
+    },
+    {
+      "ticker": "PUMP",
+      "question": "What free cash flow guidance did ProPetro give for 2027?",
+      "source": "eval/questions.json#pump-unans-01",
+      "capturedAt": "2026-12-21T17:29:50.242Z",
+      "model": "gemini-3.5-flash-lite",
+      "keySlot": "primary",
+      "attempts": [
+        {
+          "keySlot": "primary",
+          "status": 200,
+          "ms": 8969,
+          "outcome": "ok"
+        }
+      ],
+      "result": {
+        "ok": true,
+        "refused": true,
+        "answer": "The provided excerpts do not contain any free cash flow guidance for the year 2027.",
+        "refusalReason": "The excerpts do not provide free cash flow guidance for 2027.",
+        "citations": [],
+        "company": "PUMP",
+        "rejected": [],
+        "model": "gemini-3.5-flash-lite",
+        "modelsTried": [
+          {
+            "model": "gemini-3.5-flash-lite",
+            "outcome": "ok",
+            "ms": 8965
+          }
+        ],
+        "usage": {
+          "total_tokens": 1979,
+          "total_input_tokens": 1911,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 1911
+            }
+          ],
+          "total_cached_tokens": 0,
+          "total_output_tokens": 68,
+          "total_tool_use_tokens": 0,
+          "total_thought_tokens": 0,
+          "initial_input_tokens": 1911
+        },
+        "retrieval": [
+          {
+            "id": "pump-press_release#p52s1",
+            "score": 16.937,
+            "role": "press_release"
+          },
+          {
+            "id": "pump-press_release#p56s0",
+            "score": 16.937,
+            "role": "press_release"
+          },
+          {
+            "id": "pump-press_release#p55s0",
+            "score": 16.116,
+            "role": "press_release"
+          },
+          {
+            "id": "pump-press_release#p53s1",
+            "score": 14.775,
+            "role": "press_release"
+          },
+          {
+            "id": "pump-press_release#p56s1",
+            "score": 14.752,
+            "role": "press_release"
+          },
+          {
+            "id": "pump-filing#p315s1",
+            "score": 14.422,
+            "role": "filing"
+          },
+          {
+            "id": "pump-filing#p543s1",
+            "score": 14.422,
+            "role": "filing"
+          },
+          {
+            "id": "pump-call#p15s4",
+            "score": 14.259,
+            "role": "call"
+          },
+          {
+            "id": "pump-press_release#p59s0",
+            "score": 12.87,
+            "role": "press_release"
+          },
+          {
+            "id": "pump-call#p35s0",
+            "score": 12.774,
+            "role": "call"
+          },
+          {
+            "id": "pump-filing#p366s0",
+            "score": 11.98,
+            "role": "filing"
+          },
+          {
+            "id": "pump-press_release#p54s0",
+            "score": 11.64,
+            "role": "press_release"
+          },
+          {
+            "id": "pump-call#p21s0",
+            "score": 9.66,
+            "role": "call"
+          },
+          {
+            "id": "pump-filing#p162s1",
+            "score": 7.701,
+            "role": "filing"
+          },
+          {
+            "id": "pump-call#p14s0",
+            "score": 7.195,
+            "role": "call"
+          },
+          {
+            "id": "pump-filing#p412s1",
+            "score": 6.994,
+            "role": "filing"
+          },
+          {
+            "id": "pump-filing#p462s0",
+            "score": 6.444,
+            "role": "filing"
+          },
+          {
+            "id": "pump-filing#p162s2",
+            "score": 6.268,
+            "role": "filing"
+          },
+          {
+            "id": "pump-filing#p166s5",
+            "score": 6.268,
+            "role": "filing"
+          },
+          {
+            "id": "pump-filing#p401s2",
+            "score": 6.268,
+            "role": "filing"
+          },
+          {
+            "id": "pump-filing#p235s0",
+            "score": 6.255,
+            "role": "filing"
+          },
+          {
+            "id": "pump-filing#p345s0",
+            "score": 6.255,
+            "role": "filing"
+          },
+          {
+            "id": "pump-filing#p599s4",
+            "score": 6.255,
+            "role": "filing"
+          },
+          {
+            "id": "pump-filing#p115s0",
+            "score": 6.239,
+            "role": "filing"
+          }
+        ]
+      }
+    },
+    {
+      "ticker": "PUMP",
+      "question": "What revenue range did the company guide to for next quarter?",
+      "source": "general",
+      "capturedAt": "2026-12-21T17:31:13.734Z",
+      "model": "gemini-3.5-flash-lite",
+      "keySlot": "primary",
+      "attempts": [
+        {
+          "keySlot": "primary",
+          "status": 200,
+          "ms": 3238,
+          "outcome": "ok"
+        }
+      ],
+      "result": {
+        "ok": true,
+        "refused": true,
+        "answer": "",
+        "refusalReason": "The provided excerpts do not contain information regarding a revenue range guidance for the next quarter.",
+        "citations": [],
+        "company": "PUMP",
+        "rejected": [],
+        "model": "gemini-3.5-flash-lite",
+        "modelsTried": [
+          {
+            "model": "gemini-3.5-flash-lite",
+            "outcome": "ok",
+            "ms": 3232
+          }
+        ],
+        "usage": {
+          "total_tokens": 1761,
+          "total_input_tokens": 1712,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 1712
+            }
+          ],
+          "total_cached_tokens": 0,
+          "total_output_tokens": 49,
+          "total_tool_use_tokens": 0,
+          "total_thought_tokens": 0,
+          "initial_input_tokens": 1712
+        },
+        "retrieval": [
+          {
+            "id": "pump-call#p25s5",
+            "score": 6.73,
+            "role": "call"
+          },
+          {
+            "id": "pump-call#p3s1",
+            "score": 6.588,
+            "role": "call"
+          },
+          {
+            "id": "pump-call#p42s0",
+            "score": 6.321,
+            "role": "call"
+          },
+          {
+            "id": "pump-filing#p380s2",
+            "score": 6.255,
+            "role": "filing"
+          },
+          {
+            "id": "pump-press_release#p8s1",
+            "score": 6.233,
+            "role": "press_release"
+          },
+          {
+            "id": "pump-filing#p116s0",
+            "score": 6.169,
+            "role": "filing"
+          },
+          {
+            "id": "pump-filing#p425s1",
+            "score": 6.12,
+            "role": "filing"
+          },
+          {
+            "id": "pump-press_release#p0s0",
+            "score": 6.031,
+            "role": "press_release"
+          },
+          {
+            "id": "pump-press_release#p29s0",
+            "score": 5.877,
+            "role": "press_release"
+          },
+          {
+            "id": "pump-press_release#p0s1",
+            "score": 5.772,
+            "role": "press_release"
+          },
+          {
+            "id": "pump-filing#p104s0",
+            "score": 5.718,
+            "role": "filing"
+          },
+          {
+            "id": "pump-filing#p130s3",
+            "score": 5.718,
+            "role": "filing"
+          },
+          {
+            "id": "pump-filing#p104s1",
+            "score": 5.48,
+            "role": "filing"
+          },
+          {
+            "id": "pump-call#p35s8",
+            "score": 5.461,
+            "role": "call"
+          },
+          {
+            "id": "pump-call#p36s3",
+            "score": 5.461,
+            "role": "call"
+          },
+          {
+            "id": "pump-call#p25s4",
+            "score": 5.438,
+            "role": "call"
+          },
+          {
+            "id": "pump-filing#p111s0",
+            "score": 5.369,
+            "role": "filing"
+          },
+          {
+            "id": "pump-filing#p166s2",
+            "score": 5.285,
+            "role": "filing"
+          },
+          {
+            "id": "pump-filing#p433s0",
+            "score": 5.285,
+            "role": "filing"
+          },
+          {
+            "id": "pump-press_release#p14s0",
+            "score": 4.874,
+            "role": "press_release"
+          },
+          {
+            "id": "pump-press_release#p31s0",
+            "score": 4.847,
+            "role": "press_release"
+          },
+          {
+            "id": "pump-call#p30s4",
+            "score": 4.807,
+            "role": "call"
+          },
+          {
+            "id": "pump-press_release#p27s0",
+            "score": 4.713,
+            "role": "press_release"
+          },
+          {
+            "id": "pump-filing#p115s0",
+            "score": 4.699,
+            "role": "filing"
+          }
+        ]
+      }
+    },
+    {
+      "ticker": "PUMP",
+      "question": "What was ProPetro's third-quarter revenue, and what full-year 2026 capital expenditure does it now expect?",
+      "source": "eval/questions.json#pump-cross-01",
+      "capturedAt": "2026-12-21T17:29:41.269Z",
+      "model": "gemini-3.5-flash-lite",
+      "keySlot": "primary",
+      "attempts": [
+        {
+          "keySlot": "primary",
+          "status": 502,
+          "ms": 1449,
+          "outcome": "upstream_error"
+        },
+        {
+          "keySlot": "primary",
+          "status": 200,
+          "ms": 3693,
+          "outcome": "ok"
+        }
+      ],
+      "result": {
+        "ok": true,
+        "refused": false,
+        "answer": "ProPetro's third-quarter 2026 revenue was $355 million. The company now expects full-year 2026 capital expenditures incurred to be between $525 million and $575 million.",
+        "refusalReason": "",
+        "citations": [
+          {
+            "sentenceId": "pump-press_release#p8s1",
+            "docId": "pump-press_release",
+            "company": "ProPetro Holding Corp.",
+            "ticker": "PUMP",
+            "role": "press_release",
+            "roleLabel": "Earnings press release",
+            "form": "8-K (Exhibit 99.1)",
+            "title": "ProPetro Holding Corp. earnings press release, filed 2026-10-28",
+            "filingDate": "2026-10-28",
+            "locator": "Earnings press release",
+            "section": "Earnings press release",
+            "page": null,
+            "paragraphIndex": 8,
+            "quote": "Together with a strong balance sheet, thoughtful capital allocation and a world-class team, we are confident in our ability to create long-term value for our shareholders.” Third Quarter 2026 Financial Summary Revenue was $355 million, compared to $306 million for the second quarter of 2026.",
+            "documentUrl": "https://www.sec.gov/Archives/edgar/data/1680247/000168024726000122/exhibit991-earningsrelea.htm",
+            "url": "https://www.sec.gov/Archives/edgar/data/1680247/000168024726000122/exhibit991-earningsrelea.htm#:~:text=Together%20with%20a%20strong%20balance%20sheet%2C%20thoughtful%20capital%20allocation%20and",
+            "supports": "ProPetro's third-quarter 2026 revenue was $355 million."
+          },
+          {
+            "sentenceId": "pump-press_release#p24s0",
+            "docId": "pump-press_release",
+            "company": "ProPetro Holding Corp.",
+            "ticker": "PUMP",
+            "role": "press_release",
+            "roleLabel": "Earnings press release",
+            "form": "8-K (Exhibit 99.1)",
+            "title": "ProPetro Holding Corp. earnings press release, filed 2026-10-28",
+            "filingDate": "2026-10-28",
+            "locator": "Earnings press release",
+            "section": "Earnings press release",
+            "page": null,
+            "paragraphIndex": 24,
+            "quote": "We are one of the very few behind-the-meter power providers live on a data center site today, and we believe this operating track record validates our strategy and has helped accelerate our broader commercial efforts.\" Guidance The Company anticipates full-year 2026 capital expenditures incurred to be between $525 million and $575 million.",
+            "documentUrl": "https://www.sec.gov/Archives/edgar/data/1680247/000168024726000122/exhibit991-earningsrelea.htm",
+            "url": "https://www.sec.gov/Archives/edgar/data/1680247/000168024726000122/exhibit991-earningsrelea.htm#:~:text=We%20are%20one%20of%20the%20very%20few%20behind-the-meter%20power%20providers",
+            "supports": "The company now expects full-year 2026 capital expenditures incurred to be between $525 million and $575 million."
+          }
+        ],
+        "company": "PUMP",
+        "rejected": [],
+        "model": "gemini-3.5-flash-lite",
+        "modelsTried": [
+          {
+            "model": "gemini-3.5-flash-lite",
+            "outcome": "ok",
+            "ms": 3689
+          }
+        ],
+        "usage": {
+          "total_tokens": 2341,
+          "total_input_tokens": 2141,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 2141
+            }
+          ],
+          "total_cached_tokens": 0,
+          "total_output_tokens": 200,
+          "total_tool_use_tokens": 0,
+          "total_thought_tokens": 0,
+          "initial_input_tokens": 2141
+        },
+        "retrieval": [
+          {
+            "id": "pump-filing#p552s1",
+            "score": 18.904,
+            "role": "filing"
+          },
+          {
+            "id": "pump-call#p29s0",
+            "score": 14.462,
+            "role": "call"
+          },
+          {
+            "id": "pump-call#p30s2",
+            "score": 11.692,
+            "role": "call"
+          },
+          {
+            "id": "pump-press_release#p26s0",
+            "score": 10.966,
+            "role": "press_release"
+          },
+          {
+            "id": "pump-press_release#p24s0",
+            "score": 9.721,
+            "role": "press_release"
+          },
+          {
+            "id": "pump-filing#p553s1",
+            "score": 9.425,
+            "role": "filing"
+          },
+          {
+            "id": "pump-call#p31s1",
+            "score": 9.411,
+            "role": "call"
+          },
+          {
+            "id": "pump-call#p14s1",
+            "score": 9.388,
+            "role": "call"
+          },
+          {
+            "id": "pump-call#p31s0",
+            "score": 9.365,
+            "role": "call"
+          },
+          {
+            "id": "pump-filing#p393s0",
+            "score": 7.898,
+            "role": "filing"
+          },
+          {
+            "id": "pump-filing#p557s0",
+            "score": 7.898,
+            "role": "filing"
+          },
+          {
+            "id": "pump-press_release#p27s1",
+            "score": 7.586,
+            "role": "press_release"
+          },
+          {
+            "id": "pump-filing#p469s0",
+            "score": 7.328,
+            "role": "filing"
+          },
+          {
+            "id": "pump-filing#p473s0",
+            "score": 7.328,
+            "role": "filing"
+          },
+          {
+            "id": "pump-call#p0s2",
+            "score": 7.31,
+            "role": "call"
+          },
+          {
+            "id": "pump-press_release#p8s1",
+            "score": 7.25,
+            "role": "press_release"
+          },
+          {
+            "id": "pump-press_release#p49s1",
+            "score": 7.198,
+            "role": "press_release"
+          },
+          {
+            "id": "pump-filing#p394s1",
+            "score": 7.182,
+            "role": "filing"
+          },
+          {
+            "id": "pump-filing#p558s1",
+            "score": 7.182,
+            "role": "filing"
+          },
+          {
+            "id": "pump-filing#p548s0",
+            "score": 7.141,
+            "role": "filing"
+          },
+          {
+            "id": "pump-filing#p574s0",
+            "score": 7.069,
+            "role": "filing"
+          },
+          {
+            "id": "pump-filing#p341s0",
+            "score": 6.998,
+            "role": "filing"
+          },
+          {
+            "id": "pump-filing#p548s1",
+            "score": 6.965,
+            "role": "filing"
+          },
+          {
+            "id": "pump-filing#p549s1",
+            "score": 6.965,
+            "role": "filing"
+          }
+        ]
+      }
+    },
+    {
+      "ticker": "TXN",
+      "question": "Did management change the gross margin outlook?",
+      "source": "general",
+      "capturedAt": "2026-12-21T17:31:35.219Z",
+      "model": "gemini-3.5-flash-lite",
+      "keySlot": "primary",
+      "attempts": [
+        {
+          "keySlot": "primary",
+          "status": 200,
+          "ms": 9575,
+          "outcome": "ok"
+        }
+      ],
+      "result": {
+        "ok": true,
+        "refused": true,
+        "answer": "",
+        "refusalReason": "The provided excerpts do not contain information regarding whether management changed the gross margin outlook.",
+        "citations": [],
+        "company": "TXN",
+        "rejected": [],
+        "model": "gemini-3.5-flash-lite",
+        "modelsTried": [
+          {
+            "model": "gemini-3.5-flash-lite",
+            "outcome": "ok",
+            "ms": 9573
+          }
+        ],
+        "usage": {
+          "total_tokens": 1334,
+          "total_input_tokens": 1194,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 1194
+            }
+          ],
+          "total_cached_tokens": 0,
+          "total_output_tokens": 48,
+          "total_tool_use_tokens": 0,
+          "total_thought_tokens": 92,
+          "initial_input_tokens": 1194
+        },
+        "retrieval": [
+          {
+            "id": "txn-call#p93s0",
+            "score": 10.67,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p22s2",
+            "score": 10.138,
+            "role": "call"
+          },
+          {
+            "id": "txn-filing#p175s1",
+            "score": 8.88,
+            "role": "filing"
+          },
+          {
+            "id": "txn-filing#p192s1",
+            "score": 8.88,
+            "role": "filing"
+          },
+          {
+            "id": "txn-call#p58s2",
+            "score": 6.912,
+            "role": "call"
+          },
+          {
+            "id": "txn-press_release#p45s2",
+            "score": 6.025,
+            "role": "press_release"
+          },
+          {
+            "id": "txn-call#p85s6",
+            "score": 5.967,
+            "role": "call"
+          },
+          {
+            "id": "txn-press_release#p5s0",
+            "score": 5.9,
+            "role": "press_release"
+          },
+          {
+            "id": "txn-filing#p230s2",
+            "score": 5.738,
+            "role": "filing"
+          },
+          {
+            "id": "txn-call#p36s2",
+            "score": 5.621,
+            "role": "call"
+          },
+          {
+            "id": "txn-filing#p91s1",
+            "score": 5.193,
+            "role": "filing"
+          },
+          {
+            "id": "txn-call#p22s1",
+            "score": 5.193,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p39s1",
+            "score": 5.193,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p37s2",
+            "score": 5.074,
+            "role": "call"
+          },
+          {
+            "id": "txn-filing#p171s1",
+            "score": 5.064,
+            "role": "filing"
+          },
+          {
+            "id": "txn-filing#p188s1",
+            "score": 5.064,
+            "role": "filing"
+          },
+          {
+            "id": "txn-call#p26s0",
+            "score": 4.994,
+            "role": "call"
+          },
+          {
+            "id": "txn-filing#p182s1",
+            "score": 4.712,
+            "role": "filing"
+          },
+          {
+            "id": "txn-filing#p184s1",
+            "score": 4.712,
+            "role": "filing"
+          },
+          {
+            "id": "txn-filing#p198s1",
+            "score": 4.712,
+            "role": "filing"
+          },
+          {
+            "id": "txn-filing#p199s1",
+            "score": 4.712,
+            "role": "filing"
+          },
+          {
+            "id": "txn-call#p95s2",
+            "score": 4.712,
+            "role": "call"
+          },
+          {
+            "id": "txn-press_release#p46s0",
+            "score": 4.687,
+            "role": "press_release"
+          },
+          {
+            "id": "txn-filing#p171s0",
+            "score": 4.605,
+            "role": "filing"
+          }
+        ]
+      }
+    },
+    {
+      "ticker": "TXN",
+      "question": "What did they say about operating expenses?",
+      "source": "general",
+      "capturedAt": "2026-12-21T17:31:44.516Z",
+      "model": "gemini-3.5-flash-lite",
+      "keySlot": "primary",
+      "attempts": [
+        {
+          "keySlot": "primary",
+          "status": 200,
+          "ms": 9293,
+          "outcome": "ok"
+        }
+      ],
+      "result": {
+        "ok": true,
+        "refused": false,
+        "answer": "Operating expenses in the quarter were $1 billion. On a trailing 12-month basis, operating expenses were $4 billion, or 19% of revenue.",
+        "refusalReason": "",
+        "citations": [
+          {
+            "sentenceId": "txn-call#p23s0",
+            "docId": "txn-call",
+            "company": "Texas Instruments Incorporated",
+            "ticker": "TXN",
+            "role": "call",
+            "roleLabel": "Earnings call",
+            "form": "Earnings call transcript",
+            "title": "Texas Instruments Q3 2026 earnings call transcript (investor.ti.com)",
+            "filingDate": "2026-10-21",
+            "locator": "p. 3",
+            "section": "LSEG STREETEVENTS",
+            "page": 3,
+            "paragraphIndex": 23,
+            "quote": "Operating expenses in the quarter were $1 billion.",
+            "documentUrl": "https://investor.ti.com/static-files/b012c095-ee25-4280-970f-728ceed4af7b",
+            "url": "https://investor.ti.com/static-files/b012c095-ee25-4280-970f-728ceed4af7b#page=3",
+            "supports": "Operating expenses in the quarter were $1 billion."
+          },
+          {
+            "sentenceId": "txn-call#p23s1",
+            "docId": "txn-call",
+            "company": "Texas Instruments Incorporated",
+            "ticker": "TXN",
+            "role": "call",
+            "roleLabel": "Earnings call",
+            "form": "Earnings call transcript",
+            "title": "Texas Instruments Q3 2026 earnings call transcript (investor.ti.com)",
+            "filingDate": "2026-10-21",
+            "locator": "p. 3",
+            "section": "LSEG STREETEVENTS",
+            "page": 3,
+            "paragraphIndex": 23,
+            "quote": "On a trailing 12-month basis, operating expenses were $4 billion, or 19% of revenue.",
+            "documentUrl": "https://investor.ti.com/static-files/b012c095-ee25-4280-970f-728ceed4af7b",
+            "url": "https://investor.ti.com/static-files/b012c095-ee25-4280-970f-728ceed4af7b#page=3",
+            "supports": "On a trailing 12-month basis, operating expenses were $4 billion, or 19% of revenue."
+          }
+        ],
+        "company": "TXN",
+        "rejected": [],
+        "model": "gemini-3.5-flash-lite",
+        "modelsTried": [
+          {
+            "model": "gemini-3.5-flash-lite",
+            "outcome": "ok",
+            "ms": 9292
+          }
+        ],
+        "usage": {
+          "total_tokens": 1904,
+          "total_input_tokens": 1739,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 1739
+            }
+          ],
+          "total_cached_tokens": 0,
+          "total_output_tokens": 165,
+          "total_tool_use_tokens": 0,
+          "total_thought_tokens": 0,
+          "initial_input_tokens": 1739
+        },
+        "retrieval": [
+          {
+            "id": "txn-filing#p53s2",
+            "score": 9.202,
+            "role": "filing"
+          },
+          {
+            "id": "txn-call#p23s0",
+            "score": 8.837,
+            "role": "call"
+          },
+          {
+            "id": "txn-filing#p189s0",
+            "score": 8.176,
+            "role": "filing"
+          },
+          {
+            "id": "txn-filing#p172s0",
+            "score": 7.977,
+            "role": "filing"
+          },
+          {
+            "id": "txn-call#p23s1",
+            "score": 7.977,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p72s0",
+            "score": 7.202,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p147s0",
+            "score": 6.501,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p46s1",
+            "score": 6.347,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p148s0",
+            "score": 6.2,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p123s3",
+            "score": 6.059,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p54s1",
+            "score": 5.925,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p130s0",
+            "score": 5.925,
+            "role": "call"
+          },
+          {
+            "id": "txn-press_release#p28s0",
+            "score": 5.874,
+            "role": "press_release"
+          },
+          {
+            "id": "txn-call#p71s0",
+            "score": 5.673,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p119s2",
+            "score": 5.673,
+            "role": "call"
+          },
+          {
+            "id": "txn-filing#p36s0",
+            "score": 5.223,
+            "role": "filing"
+          },
+          {
+            "id": "txn-call#p129s2",
+            "score": 4.939,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p131s0",
+            "score": 4.85,
+            "role": "call"
+          },
+          {
+            "id": "txn-filing#p52s1",
+            "score": 3.996,
+            "role": "filing"
+          },
+          {
+            "id": "txn-filing#p55s0",
+            "score": 3.996,
+            "role": "filing"
+          },
+          {
+            "id": "txn-filing#p100s1",
+            "score": 3.98,
+            "role": "filing"
+          },
+          {
+            "id": "txn-filing#p186s0",
+            "score": 3.888,
+            "role": "filing"
+          },
+          {
+            "id": "txn-filing#p200s0",
+            "score": 3.888,
+            "role": "filing"
+          },
+          {
+            "id": "txn-call#p133s0",
+            "score": 3.812,
+            "role": "call"
+          }
+        ]
+      }
+    },
+    {
+      "ticker": "TXN",
+      "question": "What effective tax rate does Texas Instruments expect for the fourth quarter of 2026, and what does it expect for 2027?",
+      "source": "eval/questions.json#txn-fact-01",
+      "capturedAt": "2026-12-21T17:28:43.000Z",
+      "model": "gemini-3.5-flash-lite",
+      "keySlot": "primary",
+      "attempts": [
+        {
+          "keySlot": "primary",
+          "status": 502,
+          "ms": 963,
+          "outcome": "upstream_error"
+        },
+        {
+          "keySlot": "primary",
+          "status": 200,
+          "ms": 6712,
+          "outcome": "ok"
+        }
+      ],
+      "result": {
+        "ok": true,
+        "refused": false,
+        "answer": "Texas Instruments expects its effective tax rate to be about 13% in the fourth quarter of 2026. For the full year 2027, the company expects the effective tax rate to be about 13% to 14%.",
+        "refusalReason": "",
+        "citations": [
+          {
+            "sentenceId": "txn-call#p31s1",
+            "docId": "txn-call",
+            "company": "Texas Instruments Incorporated",
+            "ticker": "TXN",
+            "role": "call",
+            "roleLabel": "Earnings call",
+            "form": "Earnings call transcript",
+            "title": "Texas Instruments Q3 2026 earnings call transcript (investor.ti.com)",
+            "filingDate": "2026-10-21",
+            "locator": "p. 4",
+            "section": "LSEG STREETEVENTS",
+            "page": 4,
+            "paragraphIndex": 31,
+            "quote": "We expect our effective tax rate to be about 13% in the fourth quarter.",
+            "documentUrl": "https://investor.ti.com/static-files/b012c095-ee25-4280-970f-728ceed4af7b",
+            "url": "https://investor.ti.com/static-files/b012c095-ee25-4280-970f-728ceed4af7b#page=4",
+            "supports": "We expect our effective tax rate to be about 13% in the fourth quarter."
+          },
+          {
+            "sentenceId": "txn-call#p31s2",
+            "docId": "txn-call",
+            "company": "Texas Instruments Incorporated",
+            "ticker": "TXN",
+            "role": "call",
+            "roleLabel": "Earnings call",
+            "form": "Earnings call transcript",
+            "title": "Texas Instruments Q3 2026 earnings call transcript (investor.ti.com)",
+            "filingDate": "2026-10-21",
+            "locator": "p. 4",
+            "section": "LSEG STREETEVENTS",
+            "page": 4,
+            "paragraphIndex": 31,
+            "quote": "And for 2027, we expect it to be about 13% to 14%.",
+            "documentUrl": "https://investor.ti.com/static-files/b012c095-ee25-4280-970f-728ceed4af7b",
+            "url": "https://investor.ti.com/static-files/b012c095-ee25-4280-970f-728ceed4af7b#page=4",
+            "supports": "And for 2027, we expect it to be about 13% to 14%."
+          }
+        ],
+        "company": "TXN",
+        "rejected": [],
+        "model": "gemini-3.5-flash-lite",
+        "modelsTried": [
+          {
+            "model": "gemini-3.5-flash-lite",
+            "outcome": "ok",
+            "ms": 6708
+          }
+        ],
+        "usage": {
+          "total_tokens": 2104,
+          "total_input_tokens": 1912,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 1912
+            }
+          ],
+          "total_cached_tokens": 0,
+          "total_output_tokens": 192,
+          "total_tool_use_tokens": 0,
+          "total_thought_tokens": 0,
+          "initial_input_tokens": 1912
+        },
+        "retrieval": [
+          {
+            "id": "txn-call#p31s1",
+            "score": 25.927,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p31s0",
+            "score": 19.169,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p42s0",
+            "score": 18.009,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p5s0",
+            "score": 16.501,
+            "role": "call"
+          },
+          {
+            "id": "txn-filing#p83s0",
+            "score": 15.787,
+            "role": "filing"
+          },
+          {
+            "id": "txn-filing#p178s2",
+            "score": 14.815,
+            "role": "filing"
+          },
+          {
+            "id": "txn-filing#p195s2",
+            "score": 14.815,
+            "role": "filing"
+          },
+          {
+            "id": "txn-press_release#p13s0",
+            "score": 13.868,
+            "role": "press_release"
+          },
+          {
+            "id": "txn-call#p13s0",
+            "score": 13.426,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p53s0",
+            "score": 13.018,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p2s0",
+            "score": 12.906,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p75s0",
+            "score": 12.906,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p112s0",
+            "score": 12.906,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p164s0",
+            "score": 12.906,
+            "role": "call"
+          },
+          {
+            "id": "txn-press_release#p44s0",
+            "score": 12.127,
+            "role": "press_release"
+          },
+          {
+            "id": "txn-call#p143s0",
+            "score": 11.92,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p154s0",
+            "score": 11.92,
+            "role": "call"
+          },
+          {
+            "id": "txn-press_release#p0s1",
+            "score": 11.76,
+            "role": "press_release"
+          },
+          {
+            "id": "txn-call#p87s0",
+            "score": 11.735,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p31s2",
+            "score": 11.697,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p100s0",
+            "score": 11.607,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p3s0",
+            "score": 11.497,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p0s0",
+            "score": 11.276,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p132s0",
+            "score": 11.276,
+            "role": "call"
+          }
+        ]
+      }
+    },
+    {
+      "ticker": "TXN",
+      "question": "What full-year 2026 adjusted EBITDA guidance did Texas Instruments give?",
+      "source": "eval/questions.json#avd-near-company-01",
+      "capturedAt": "2026-12-21T17:29:06.118Z",
+      "model": "gemini-3.5-flash-lite",
+      "keySlot": "primary",
+      "attempts": [
+        {
+          "keySlot": "primary",
+          "status": 200,
+          "ms": 8791,
+          "outcome": "ok"
+        }
+      ],
+      "result": {
+        "ok": true,
+        "refused": true,
+        "answer": "",
+        "refusalReason": "The provided excerpts do not contain any information about full-year 2026 adjusted EBITDA guidance for Texas Instruments.",
+        "citations": [],
+        "company": "TXN",
+        "rejected": [],
+        "model": "gemini-3.5-flash-lite",
+        "modelsTried": [
+          {
+            "model": "gemini-3.5-flash-lite",
+            "outcome": "ok",
+            "ms": 8790
+          }
+        ],
+        "usage": {
+          "total_tokens": 1787,
+          "total_input_tokens": 1731,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 1731
+            }
+          ],
+          "total_cached_tokens": 0,
+          "total_output_tokens": 56,
+          "total_tool_use_tokens": 0,
+          "total_thought_tokens": 0,
+          "initial_input_tokens": 1731
+        },
+        "retrieval": [
+          {
+            "id": "txn-call#p5s0",
+            "score": 13.428,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p53s0",
+            "score": 13.018,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p2s0",
+            "score": 12.906,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p75s0",
+            "score": 12.906,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p112s0",
+            "score": 12.906,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p164s0",
+            "score": 12.906,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p143s0",
+            "score": 11.92,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p154s0",
+            "score": 11.92,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p87s0",
+            "score": 11.735,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p100s0",
+            "score": 11.607,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p3s0",
+            "score": 11.497,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p8s3",
+            "score": 11.398,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p0s0",
+            "score": 11.276,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p132s0",
+            "score": 11.276,
+            "role": "call"
+          },
+          {
+            "id": "txn-filing#p84s0",
+            "score": 11.206,
+            "role": "filing"
+          },
+          {
+            "id": "txn-filing#p100s0",
+            "score": 11.206,
+            "role": "filing"
+          },
+          {
+            "id": "txn-filing#p110s0",
+            "score": 11.206,
+            "role": "filing"
+          },
+          {
+            "id": "txn-press_release#p17s0",
+            "score": 11.002,
+            "role": "press_release"
+          },
+          {
+            "id": "txn-press_release#p52s0",
+            "score": 10.901,
+            "role": "press_release"
+          },
+          {
+            "id": "txn-call#p42s0",
+            "score": 10.7,
+            "role": "call"
+          },
+          {
+            "id": "txn-filing#p238s0",
+            "score": 10.687,
+            "role": "filing"
+          },
+          {
+            "id": "txn-filing#p3s0",
+            "score": 10.647,
+            "role": "filing"
+          },
+          {
+            "id": "txn-call#p13s0",
+            "score": 10.521,
+            "role": "call"
+          },
+          {
+            "id": "txn-filing#p106s0",
+            "score": 10.388,
+            "role": "filing"
+          }
+        ]
+      }
+    },
+    {
+      "ticker": "TXN",
+      "question": "What is Texas Instruments' fourth-quarter revenue outlook, and how much capital expenditure does it expect for 2026?",
+      "source": "eval/questions.json#txn-cross-01",
+      "capturedAt": "2026-12-21T17:28:47.513Z",
+      "model": "gemini-3.5-flash-lite",
+      "keySlot": "primary",
+      "attempts": [
+        {
+          "keySlot": "primary",
+          "status": 200,
+          "ms": 4510,
+          "outcome": "ok"
+        }
+      ],
+      "result": {
+        "ok": true,
+        "refused": false,
+        "answer": "Texas Instruments expects fourth-quarter revenue in the range of $5.8 billion to $6.3 billion. The provided excerpts do not contain information regarding the capital expenditure expected for 2026.",
+        "refusalReason": "",
+        "citations": [
+          {
+            "sentenceId": "txn-call#p31s0",
+            "docId": "txn-call",
+            "company": "Texas Instruments Incorporated",
+            "ticker": "TXN",
+            "role": "call",
+            "roleLabel": "Earnings call",
+            "form": "Earnings call transcript",
+            "title": "Texas Instruments Q3 2026 earnings call transcript (investor.ti.com)",
+            "filingDate": "2026-10-21",
+            "locator": "p. 4",
+            "section": "LSEG STREETEVENTS",
+            "page": 4,
+            "paragraphIndex": 31,
+            "quote": "OCTOBER 21, 2026 / 8:30PM, TXN.OQ - Q3 2026 Texas Instruments Inc Earnings Call Turning to our outlook for the fourth quarter, we expect TI's revenue in the range of $5.8 billion to $6.3 billion and earnings per share to be in the range of $2.45 to $2.79.",
+            "documentUrl": "https://investor.ti.com/static-files/b012c095-ee25-4280-970f-728ceed4af7b",
+            "url": "https://investor.ti.com/static-files/b012c095-ee25-4280-970f-728ceed4af7b#page=4",
+            "supports": "Texas Instruments expects fourth-quarter revenue in the range of $5.8 billion to $6.3 billion."
+          }
+        ],
+        "company": "TXN",
+        "rejected": [],
+        "model": "gemini-3.5-flash-lite",
+        "modelsTried": [
+          {
+            "model": "gemini-3.5-flash-lite",
+            "outcome": "ok",
+            "ms": 4508
+          }
+        ],
+        "usage": {
+          "total_tokens": 1976,
+          "total_input_tokens": 1846,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 1846
+            }
+          ],
+          "total_cached_tokens": 0,
+          "total_output_tokens": 130,
+          "total_tool_use_tokens": 0,
+          "total_thought_tokens": 0,
+          "initial_input_tokens": 1846
+        },
+        "retrieval": [
+          {
+            "id": "txn-call#p31s0",
+            "score": 19.337,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p5s0",
+            "score": 13.428,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p53s0",
+            "score": 13.018,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p13s0",
+            "score": 12.978,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p2s0",
+            "score": 12.906,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p75s0",
+            "score": 12.906,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p112s0",
+            "score": 12.906,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p164s0",
+            "score": 12.906,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p143s0",
+            "score": 11.92,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p154s0",
+            "score": 11.92,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p87s0",
+            "score": 11.735,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p100s0",
+            "score": 11.607,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p3s0",
+            "score": 11.497,
+            "role": "call"
+          },
+          {
+            "id": "txn-press_release#p0s1",
+            "score": 11.343,
+            "role": "press_release"
+          },
+          {
+            "id": "txn-call#p0s0",
+            "score": 11.276,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p132s0",
+            "score": 11.276,
+            "role": "call"
+          },
+          {
+            "id": "txn-filing#p84s0",
+            "score": 11.206,
+            "role": "filing"
+          },
+          {
+            "id": "txn-filing#p100s0",
+            "score": 11.206,
+            "role": "filing"
+          },
+          {
+            "id": "txn-filing#p110s0",
+            "score": 11.206,
+            "role": "filing"
+          },
+          {
+            "id": "txn-press_release#p17s0",
+            "score": 11.002,
+            "role": "press_release"
+          },
+          {
+            "id": "txn-press_release#p52s0",
+            "score": 10.901,
+            "role": "press_release"
+          },
+          {
+            "id": "txn-call#p42s0",
+            "score": 10.7,
+            "role": "call"
+          },
+          {
+            "id": "txn-filing#p238s0",
+            "score": 10.687,
+            "role": "filing"
+          },
+          {
+            "id": "txn-filing#p3s0",
+            "score": 10.647,
+            "role": "filing"
+          }
+        ]
+      }
+    },
+    {
+      "ticker": "TXN",
+      "question": "What revenue range did the company guide to for next quarter?",
+      "source": "general",
+      "capturedAt": "2026-12-21T17:31:25.638Z",
+      "model": "gemini-3.5-flash-lite",
+      "keySlot": "primary",
+      "attempts": [
+        {
+          "keySlot": "primary",
+          "status": 200,
+          "ms": 3895,
+          "outcome": "ok"
+        }
+      ],
+      "result": {
+        "ok": true,
+        "refused": false,
+        "answer": "Texas Instruments guided for fourth quarter revenue to be in the range of $5.80 billion to $6.30 billion. Earnings per share are expected to be between $2.45 and $2.79.",
+        "refusalReason": "",
+        "citations": [
+          {
+            "sentenceId": "txn-press_release#p5s0",
+            "docId": "txn-press_release",
+            "company": "Texas Instruments Incorporated",
+            "ticker": "TXN",
+            "role": "press_release",
+            "roleLabel": "Earnings press release",
+            "form": "8-K (Exhibit 99.1)",
+            "title": "Texas Instruments Incorporated earnings press release, filed 2026-10-21",
+            "filingDate": "2026-10-21",
+            "locator": "Earnings press release",
+            "section": "Earnings press release",
+            "page": null,
+            "paragraphIndex": 5,
+            "quote": "•\"TI's fourth quarter outlook is for revenue in the range of $5.80 billion to $6.30 billion and earnings per share between $2.45 and $2.79.\"",
+            "documentUrl": "https://www.sec.gov/Archives/edgar/data/97476/000009747626000165/q32026txnex99-eredgar.htm",
+            "url": "https://www.sec.gov/Archives/edgar/data/97476/000009747626000165/q32026txnex99-eredgar.htm#:~:text=%E2%80%A2TIs%20fourth%20quarter%20outlook%20is%20for%20revenue%20in%20the%20range",
+            "supports": "TI's fourth quarter outlook is for revenue in the range of $5.80 billion to $6.30 billion and earnings per share between $2.45 and $2.79."
+          }
+        ],
+        "company": "TXN",
+        "rejected": [],
+        "model": "gemini-3.5-flash-lite",
+        "modelsTried": [
+          {
+            "model": "gemini-3.5-flash-lite",
+            "outcome": "ok",
+            "ms": 3894
+          }
+        ],
+        "usage": {
+          "total_tokens": 1507,
+          "total_input_tokens": 1351,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 1351
+            }
+          ],
+          "total_cached_tokens": 0,
+          "total_output_tokens": 156,
+          "total_tool_use_tokens": 0,
+          "total_thought_tokens": 0,
+          "initial_input_tokens": 1351
+        },
+        "retrieval": [
+          {
+            "id": "txn-press_release#p5s0",
+            "score": 12.577,
+            "role": "press_release"
+          },
+          {
+            "id": "txn-call#p8s2",
+            "score": 11.902,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p31s0",
+            "score": 11.499,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p59s1",
+            "score": 9.337,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p65s2",
+            "score": 8.976,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p53s5",
+            "score": 8.831,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p51s1",
+            "score": 8.269,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p135s1",
+            "score": 8.269,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p22s0",
+            "score": 7.557,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p14s0",
+            "score": 7.019,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p24s0",
+            "score": 7.019,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p63s0",
+            "score": 6.606,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p85s5",
+            "score": 6.534,
+            "role": "call"
+          },
+          {
+            "id": "txn-filing#p165s0",
+            "score": 6.41,
+            "role": "filing"
+          },
+          {
+            "id": "txn-call#p43s1",
+            "score": 6.353,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p73s2",
+            "score": 6.353,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p96s1",
+            "score": 6.353,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p110s2",
+            "score": 6.353,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p125s1",
+            "score": 6.353,
+            "role": "call"
+          },
+          {
+            "id": "txn-call#p138s0",
+            "score": 6.353,
+            "role": "call"
+          },
+          {
+            "id": "txn-press_release#p2s0",
+            "score": 6.319,
+            "role": "press_release"
+          },
+          {
+            "id": "txn-filing#p152s3",
+            "score": 6.223,
+            "role": "filing"
+          },
+          {
+            "id": "txn-call#p56s2",
+            "score": 6.182,
+            "role": "call"
+          },
+          {
+            "id": "txn-filing#p166s0",
+            "score": 6.144,
+            "role": "filing"
+          }
+        ]
+      }
+    }
+  ]
+}
