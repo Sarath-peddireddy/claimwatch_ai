@@ -5,3 +5,6 @@ node_modules/
 
 # eval run state: transient, never commit
 eval/results/run-state.json
+
+# local secrets: never commit
+.env
