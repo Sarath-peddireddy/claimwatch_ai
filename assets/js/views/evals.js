@@ -88,7 +88,7 @@ function companyTable(latest, recorded) {
       <td>${row.matched}</td>
       <td>${row.correct}</td>
       <td>${row.missed?.length ?? '—'}</td>
-      <td class="muted">${r ? `${r.matched} / ${r.correct}` : '—'}</td>
+      <td class="muted">${r && r.status === 'done' ? `${r.matched} / ${r.correct}` : '—'}</td>
     </tr>`;
   }).join('');
 

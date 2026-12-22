@@ -1,0 +1,6 @@
+{
+  "note": "Which companies the model-scored numbers cover. A company whose documents or labels changed after its last model run is listed here and left out, so no number mixes a run with labels it was not scored against. Filter recall needs no model, so it covers every company.",
+  "notRerun": {
+    "MSFT": "On 2026-12-22 the Microsoft call was replaced with the FY27 Q1 transcript (the stored one was FY26 Q1) and the 12 Microsoft labels and 2 questions were redrafted from the new documents. No model run has been made on them yet."
+  }
+}

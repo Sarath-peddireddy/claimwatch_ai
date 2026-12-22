@@ -2,7 +2,105 @@
 
 This is the measurement side of guidance drift. It exists to answer one question with numbers instead of adjectives: **when this tool reports a change in forward guidance, or answers a question from a filing, is it right, and can you tell how often it is wrong?**
 
-Everything here runs against a fixed corpus, with no network dependency except the model call itself. Every rate below is a count over its denominator with a 95% Wilson interval, and every number comes from one of three files: `eval/results/latest.json` (the live run), `eval/results/recorded-score-2026-12-17.json` (the comparisons recorded through the deployed app on 17 December) or `eval/results/recorded-score.json` (the comparisons recorded on 21 December, which the app now serves). All three are scored by the same code.
+Everything here runs against a fixed corpus, with no network dependency except the model call itself. Every rate below is a count over its denominator with a 95% Wilson interval, and every number comes from a results file:
+- `eval/results/report.json`: the headline, 0 calls;
+- `eval/results/latest.json`: the 21 December eval run;
+- `eval/results/recorded-score-2026-12-21-before-msft-fix.json` and `eval/results/recorded-score-2026-12-17.json`: the recorded comparisons, scored against the labels of the time;
+- `eval/results/recorded-score.json`: the served recordings, scored against today's labels.
+
+All are scored by the same code.
+
+---
+
+## 22 December 2026: the headline, and the Microsoft fix
+
+### The headline
+
+**Headline run: 21 December 2026, `gemini-3.5-flash-lite`.**
+- **Movements:** the comparisons recorded that day for AMD, Texas Instruments, American Vanguard and ProPetro (`recorded/<TICKER>.json`, the ones the app serves).
+- **Questions:** that day's eval run (`eval/results/latest.json`), the 9 questions outside Microsoft.
+
+Microsoft is left out of every model-scored number (`eval/scope.json`), because its transcript and labels changed after those runs. Filter recall needs no model, so it covers all five companies. `npm run eval:report` writes `eval/results/report.json` with 0 model calls.
+
+| Metric | Definition | Result |
+| --- | --- | --- |
+| Filter recall | Labels whose evidence, on every side the label says the guidance is on, includes at least one sentence among the candidates `compare.js` sends the model (40 filed, 42 call) | 28/33 (84.8%, 95% CI 69.1-93.3); all five companies 36/45 (80.0%, 66.2-89.1); Microsoft 8/12 |
+| Movement recall | Labels matched by a reported movement (shared scorer) | 14/33 (42.4%, 27.2-59.2) |
+| Strict recall | Matched, with the right direction and evidence on exactly the labelled sides | 14/33 (42.4%, 27.2-59.2) |
+| Movement precision | Reported movements that match a label | 14/14 (100%, 78.5-100) |
+| Strict precision | | 14/14 (100%, 78.5-100) |
+| Direction accuracy | On matched movements | 14/14 (100%, 78.5-100) |
+| Evidence-side accuracy | On matched movements | 14/14 (100%, 78.5-100) |
+| Citation precision | Sentence ids cited by reported movements that are evidence of the label they matched; an unmatched movement's ids count as wrong | 22/24 (91.7%, 74.2-97.7) |
+| Citation recall | Required sides (filing, call) of every label backed by one of that label's evidence ids on that side; counted per side, because a movement cites one sentence a side | 22/51 (43.1%, 30.5-56.7) |
+| Question accuracy | Answerable questions with every expected figure and no refusal | 4/5 (80%, 37.6-96.4) |
+| Correct refusal | Wrong-period, wrong-company and unanswerable questions refused | 3/3 (100%, 43.8-100) |
+| Misattribution | Near-miss answers containing the trap number | 0/2 (0%, 0-65.8) |
+| Task completion, questions | Questions passing every check (facts, anchor sentence, refusal; workflow checks for the workflow question) | 7/9 (77.8%, 45.3-93.7); failed `txn-cross-01`, `pump-cross-01` |
+| Task completion, companies | Companies with every label strictly correct | 0/4 (0%, 0-49.0): AMD 2/10, TXN 4/6, AVD 4/8, PUMP 4/9 |
+
+**The two citation-precision mismatches.** Both state the label's figure; the label records a different sentence.
+- **TXN capex.** It cites `txn-call#p70s0`, "you should expect somewhere between $2 to $3 billion this year, and maybe on the higher end". The label's evidence is `txn-call#p68s0`, which the filter does not pass.
+- **ProPetro cost per megawatt.** It cites `pump-call#p14s1`, "We continue to expect capital costs of approximately $1.4 million to $1.5 million per megawatt". The label's evidence is `pump-call#p30s1`.
+
+**Funnel.** Of 33 labels, 28 reach the model and 14 are reported, all strictly correct.
+- **Shown but not reported (15):** `amd-q4-opex`, `amd-q4-tax-rate`, `amd-q4-sequential`, `amd-fy26-data-center`, `amd-2027-server-dc`, `amd-2027-embedded`, `txn-2027-tax-rate`, `avd-q4-prepayments`, `avd-2028-run-rate`, `avd-new-product-revenue`, `avd-axis-savings`, `pump-completions-capex`, `pump-megawatts`, `pump-2027-capex`, `pump-frac-fleets`.
+- **Never reached the model (5).** The scores are `guidanceScore` values against a cutoff of 5:
+
+| Label | Evidence not shown | Why |
+| --- | --- | --- |
+| `amd-q4-gross-margin` | `amd-press_release#p27s2` | "is expected", short sentence (score 2) |
+| `amd-2027-pc-market` | `amd-call#p33s2` | "planning" (score 3) |
+| `txn-2026-capex` | `txn-call#p68s0` | "aiming" (score 3). The movement was still reported through `txn-call#p70s0`. |
+| `txn-q4-opex` | `txn-call#p42s0` | "we're expecting" (score 2) |
+| `pump-2027-weighting` | `pump-press_release#p30s1` | scores 5, but outside the 40 filed candidates |
+
+On Microsoft's new call, four labels are never shown: `msft-q2-revenue`, `msft-q2-cloud-gross-margin` and `msft-cy26-capex` ("should be", score 4), and `msft-q2-opex` (a sentence beginning "And operating expense of…", no forward marker, score 4).
+
+### The Microsoft transcript bug
+
+**What was wrong.** The stored `msft-call` was the FY26 Q1 transcript: "This quarter, revenue was $77.7 billion". The press release and 10-Q are FY27 Q1, "Revenue was $92.3 billion", quarter ended September 30, 2026. `scripts/build-corpus.mjs` pointed at `events/fy-2026/earnings-fy-2026-q1`. The Microsoft labels had been written from that transcript, so they called its FY26 Q2 outlook ($79.5-80.6 billion) "Q2 FY27".
+
+**Why nothing caught it.** Each check compared a label or a question with the same company's documents, and the labels agreed with the wrong transcript:
+- `eval:validate` checks that every evidence id resolves and every anchor exists;
+- the recording validators check that every quote is the stored sentence.
+
+No check compared the three documents with each other.
+
+**The fix, 22 December, 0 model calls:**
+1. **Transcript.** `node scripts/build-corpus.mjs --only msft-call` rebuilt only the call, from `events/fy-2027/earnings-fy-2027-q1`. It says "revenue was $92.3 billion" (`msft-call#p121s0`) and "revenue should be between $96 and $97.1 billion" (`msft-call#p165s0`). The other 14 documents, and their bundle and manifest entries, are byte-identical.
+2. **Same-quarter check.** `eval/lib/periods.js`, run by `scripts/check-periods.mjs` in `npm test` and as a data error in `eval:validate`:
+   - the 10-Q's period end (SEC `periodOfReport`) must appear in the press release;
+   - the call must restate at least 2 of the press release's headline dollar figures (the billion and million amounts in its first 12 paragraphs). Calls do not name their own quarter in a parseable way; Microsoft's says "this quarter" and "Q1" without a year.
+
+   Results: AMD 7/10, MSFT 4/7, TXN 4/9, AVD 8/13 and PUMP 9/17 pass. The old Microsoft call fails with 0/7 (`node scripts/check-periods.mjs --call <old file>`).
+3. **Microsoft labels and questions.** They were redrafted from the new documents before any model call: 12 labels, all `introduced` and call-only, because the press release defers guidance to the call (`msft-press_release#p15s0`, now recorded as `filedGuidanceEvidence` rather than as item evidence). The `msft-fact-01` question now expects $96 and $97.1 billion. The other four companies' labels and questions are unchanged.
+4. **Recordings.** The Microsoft recording and its 5 recorded answers cited ids from the old transcript, so they were removed. The app shows Microsoft as not cached until it is recorded again (6 calls).
+
+| | Wrong-year call (runs of 21 Dec) | FY27 Q1 call |
+| --- | --- | --- |
+| Microsoft labels | 10 | 12 |
+| Microsoft filter recall (0 calls) | 10/10 | 8/12 |
+| Microsoft strict recall | 6/10, eval run and recordings | not run |
+| Strict recall, all labels in scope | 19/43 eval run, 20/43 recordings | 14/33 recordings, four companies |
+| Questions passing every check | 9/12 | 7/9, four companies |
+
+**Rerunning after a corpus change.** Retrieval statistics (BM25 IDF and average length) are computed over the whole corpus, so a new Microsoft transcript changes what other companies' questions retrieve. Compared with the old corpus:
+- five non-Microsoft questions change order within the 24 passages shown, from rank 13 to 19, and in two of them one passage is swapped;
+- the comparison inputs of the other four companies are identical.
+
+The runner now records an input hash per unit (the prompt code plus every sentence the prompt shows) and reuses a checkpointed unit only when that hash is unchanged. `node eval/run-eval.js --plan` lists what would run. Today that is 10 units (3 Microsoft and 7 whose retrieval moved); 8 carry over. A carried-over unit is marked in `latest.json` (`carriedOver`).
+
+### The release gate
+
+`npm run eval:gate` (`eval/gate.mjs`, 0 calls) fails on any of three things:
+- a fabricated quote: any citation in a recording, a recorded answer or the eval run that is not the stored sentence;
+- a failed refusal: a question that must be refused but was answered, in the eval run or in a recorded answer;
+- strict recall below `eval/gate-baseline.json` (14/33, saved 22 December).
+
+It passes, having checked 51 recorded quotes and 9 eval questions. `--selftest` tampers with in-memory copies (an altered quote, an answered near-miss, one movement dropped per company) and each check fails as it should.
+
+The sections below are the full record of the 21 December runs, on the corpus and labels before this fix: 43 labels, including the wrong-year Microsoft call. Their Microsoft numbers describe the wrong transcript.
 
 ---
 
@@ -10,7 +108,7 @@ Everything here runs against a fixed corpus, with no network dependency except t
 
 The tool makes three claims. Each one gets its own measurement.
 
-1. **It finds guidance movements that a human analyst would find.** Not "summarises the quarter" but "flags that this range was narrowed, that one was cut, and this one was restated unchanged". Measured as precision and recall against a hand-labelled ground truth.
+1. **It finds guidance movements that a human analyst would find.** Not "summarises the quarter" but "flags that this range was narrowed, that one was cut, and this one was restated unchanged". Measured as precision and recall against a ground truth labelled from the source documents.
 2. **Every claim it makes is traceable to a sentence in a filed document.** Measured as citation precision, plus a comparison against a version of the same system that is allowed to write its own quotations.
 3. **When the documents do not support an answer, it refuses.** Measured against questions whose answers are deliberately absent, including questions where a nearby wrong number is sitting in the same document.
 
@@ -24,7 +122,7 @@ Twelve scored questions, five companies, fifteen documents, 6,541 citable senten
 
 The size is set by the model quota, not by ambition: the free tier allows 20 model calls a day, and one complete run is 18 units. See [Cost and reproducibility](#cost-and-reproducibility).
 
-There are six question types, each built around one way an answer can be wrong. (`eval/questions.json` describes them as "four failure modes" in its `meta.description`; the six types below are what the file actually contains. The file is not edited after a run, so the wording stays and this note corrects it.)
+There are six question types, each built around one way an answer can be wrong. (`eval/questions.json` describes them as "four failure modes" in its `meta.description`; the six types below are what the file actually contains. The description is left as written and this note corrects it.)
 
 | Type | Count | What it is | The failure it catches |
 | --- | --- | --- | --- |
@@ -47,19 +145,19 @@ An expected answer the documents do not contain is reported as a **data error** 
 
 ## Movement detection: the headline
 
-This is the product's actual claim, so it gets the strongest measurement. Five model calls, one per company, scored against 43 hand-labelled movements.
+This is the product's actual claim, so it gets the strongest measurement. Five model calls, one per company, scored against movements labelled from the source documents: 45 today, 43 at the 21 December runs.
 
-**43 movements across the corpus, labelled by reading the documents:**
+**45 movements across the corpus, labelled by reading the documents:**
 
 | Company | Movements | Examples |
 | --- | --- | --- |
 | AMD | 10 | Q4 revenue and gross margin restated unchanged; 2027 revenue growth above 80% stated on the call only |
-| MSFT | 10 | Every quantitative item is call-only by the company's own design; the one explicit raise is the FY26 capex growth rate |
+| MSFT | 12 | Q2 FY27 guidance from the FY27 Q1 call, every item call-only by the company's own design (redrafted 22 December; the 21 December runs used 10 labels from the wrong-year call) |
 | TXN | 6 | Q4 revenue and EPS unchanged on both sides; Q4 and 2027 tax rates appear on the call only |
 | AVD | 8 | Full-year revenue cut to $500-530m from $530-550m; adjusted EBITDA cut to $36-40m from $44-48m |
 | PUMP | 9 | PROPWR capex narrowed to $400-430m; cost per megawatt explicitly unchanged |
 
-Each label records the metric, the direction (`reaffirmed`, `raised`, `lowered`, `narrowed`, `widened`, `introduced`, `dropped`), which sides state it (filed documents, the call, or both), the prior and current figures, and the sentence ids that prove it. The labels were written from the documents, not from the tool's output, and none has been changed since a model run.
+Each label records the metric, the direction (`reaffirmed`, `raised`, `lowered`, `narrowed`, `widened`, `introduced`, `dropped`), which sides state it (filed documents, the call, or both), the prior and current figures, and the sentence ids that prove it. The labels were written from the documents, not from the tool's output. The AMD, Texas Instruments, American Vanguard and ProPetro labels have not changed since a model run. The Microsoft labels were redrafted on 22 December, after the corpus fix and before any model run on them.
 
 Scoring is deliberately strict. A predicted item is matched to a ground-truth item by metric, then scored twice:
 
@@ -68,7 +166,7 @@ Scoring is deliberately strict. A predicted item is matched to a ground-truth it
 
 Strict is the number that matters. A tool that says "revenue guidance narrowed" when the range was unchanged has produced a confident, cited, wrong answer, and only the strict measure counts that as a miss.
 
-Both are reported with denominators and Wilson intervals. At 43 labels an interval around 50% is still about ±14 points wide, so these numbers separate "finds about half" from "finds most", and no finer than that.
+Both are reported with denominators and Wilson intervals. At 33 to 45 labels an interval around 50% is still about ±14 points wide, so these numbers separate "finds about half" from "finds most", and no finer than that.
 
 **Two labelling judgment calls, scored as labelled:**
 
@@ -99,7 +197,7 @@ What arm C does **not** guarantee: the answer prose is written by the model and 
 
 ---
 
-## Results
+## Results: the 21 December runs (before the Microsoft fix)
 
 ### The run
 
@@ -235,7 +333,7 @@ None of these is fixed in the measured code; the run measures the code as shippe
 - **Question retrieval misses.** BM25 over the top 24 sentences missed the answer sentence for two of six answerable questions (msft-fact-01, txn-cross-01).
 - **Direction semantics.** The prompt does not say whether direction is measured between the filed documents and the call or against prior guidance; the PROPWR and frac-fleet results turn on that.
 - **Fallback chain order.** In production the first two models spent most of the time budget and never answered. Putting the model that answers first is a product change, not made here.
-- **Loose metric patterns.** Some label `metricPattern`s are broad (an unanchored `pc`; a Q2 revenue pattern that also matches segment revenue). Matching is greedy, so a broad pattern could credit the wrong prediction. No such mis-credit occurred in either run; every matched pair was checked by hand.
+- **Loose metric patterns.** Some label `metricPattern`s are broad (an unanchored `pc`). Matching is greedy, so a broad pattern could credit the wrong prediction. No such mis-credit occurred in either run; every matched pair was checked by hand.
 
 ---
 
@@ -246,7 +344,10 @@ npm run eval:validate    # 0 calls: every anchor and every near-miss checked aga
 npm run eval:plan        # 0 calls: the exact call plan and the budget
 npm run eval:baseline    # 0 calls: the retrieval baseline
 npm run eval:stub        # 0 calls: offline model stub, proves the harness end to end
-node eval/score-recorded.mjs   # 0 calls: scores recorded/*.json against the 43 labels
+node eval/score-recorded.mjs   # 0 calls: scores recorded/*.json against the labels
+npm run eval:report            # 0 calls: the headline metrics, eval/results/report.json
+npm run eval:gate              # 0 calls: the release gate
+node eval/run-eval.js --plan   # 0 calls: which units would run and which carry over by input hash
 
 # the real run: 18 units. The harness does not read .env itself, so load it with Node.
 GEMINI_MODEL=gemini-3.5-flash-lite EVAL_KEY_SLOT=primary node --env-file=.env eval/run-eval.js
@@ -260,6 +361,7 @@ The harness treats the quota as a budget rather than an obstacle:
 - **every request counts against the budget, retries included**, and the results report succeeded, failed and attempted requests separately
 - a **503 is retried** after 30 seconds, then 60; a unit that still fails stays pending
 - it **checkpoints every completed unit** to `eval/results/run-state.json` and resumes from the checkpoint, so a failure at unit 14 costs nothing already paid for
+- when the suite changes, a checkpointed unit is **carried over only if its input hash** (prompt code plus every sentence shown to the model) is unchanged; `latest.json` marks it `carriedOver`
 - an incomplete run is written with `runComplete: false` and a line such as `run incomplete: 16 succeeded, 9 failed, 25 attempted; 16 of 18 units done`, so a partial run can never be mistaken for a result
 - overall movement recall counts only labels from companies whose comparison actually ran, and the results say how many companies that was
 - `EVAL_KEY_SLOT` labels which key a process ran with (`primary`, `fb1`, `fb2`); the label is recorded per attempt, the key never is
@@ -289,7 +391,7 @@ Every results file records the corpus hash, the suite hash, the model that actua
 | `perQuestion[]` | one row per question: answer text, citations, every scoring flag, `anchorsRetrieved`, and `modelRaw` (the model's own refusal flag and answer before any server rule) where it was captured |
 | `perQuestionPlain[]` | the same for arm A, with each quote's verification result in `quoteChecks` |
 
-`eval/results/recorded-score.json` holds the recorded comparisons the app serves (captured 2026-12-21), and `eval/results/recorded-score-2026-12-17.json` the earlier ones captured through the deployed app, both scored by the same code (`eval/lib/score-movements.js`), stamped with each recording's model, capture time and file hash, plus `labelCoverage`: for every label, whether its evidence is among the candidates the model is shown. `eval/results/diagnostic-*.json` files are unscored single samples and are never merged into a metric.
+`eval/results/report.json` holds the headline metrics (`npm run eval:report`). `eval/results/recorded-score.json` holds the recorded comparisons the app serves (captured 2026-12-21) scored against today's labels; `eval/results/recorded-score-2026-12-21-before-msft-fix.json` is the same recordings, with Microsoft, scored against the 43 labels of the time; `eval/results/recorded-score-2026-12-17.json` the earlier ones captured through the deployed app. All are scored by the same code (`eval/lib/score-movements.js`), stamped with each recording's model, capture time and file hash, plus `labelCoverage`: for every label, whether its evidence is among the candidates the model is shown. `eval/results/diagnostic-*.json` files are unscored single samples and are never merged into a metric.
 
 `{k, n, pct, low, high}` is a count, its denominator, the rate, and the 95% Wilson interval. Any table in the README is a direct rendering of those fields.
 
@@ -297,7 +399,7 @@ Every results file records the corpus hash, the suite hash, the model that actua
 
 ## Method notes
 
-- **The ground truth is hand-labelled from the documents.** It is not generated by the pipeline and it was not adjusted after seeing the pipeline's output.
+- **The ground truth is labelled from the source documents.** It is not generated by the pipeline and it was not adjusted after seeing the pipeline's output. Drafted once, with no second labeller and no agreement check.
 - **One scorer.** Live runs and recordings are scored by the same function, `eval/lib/score-movements.js`.
 - **Matching is greedy and documented.** A prediction is credited to the first unmatched ground-truth item whose metric pattern it matches, so a prediction that names two metrics is credited once. Ground-truth items the pipeline never mentions count as misses; predictions that match nothing count as false positives.
 - **Strict scoring checks sides, not sentences.** A matched item is right when its evidence is on exactly the labelled sides; the cited sentence need not be the one in the label (Texas Instruments' capex call evidence, for example, is a different sentence stating the same range).

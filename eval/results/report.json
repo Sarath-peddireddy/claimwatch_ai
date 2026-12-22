@@ -1,0 +1,300 @@
+{
+  "schema": "claimwatch/eval-report@1",
+  "modelCalls": 0,
+  "generatedAt": "2026-12-22T14:32:44.674Z",
+  "headline": {
+    "name": "21 December 2026",
+    "movements": {
+      "source": [
+        "recorded/AMD.json",
+        "recorded/TXN.json",
+        "recorded/AVD.json",
+        "recorded/PUMP.json"
+      ],
+      "capturedAt": {
+        "AMD": "2026-12-21T17:22:44.180Z",
+        "TXN": "2026-12-21T17:27:23.742Z",
+        "AVD": "2026-12-21T17:26:04.741Z",
+        "PUMP": "2026-12-21T17:24:23.008Z"
+      },
+      "model": [
+        "gemini-3.5-flash-lite"
+      ]
+    },
+    "questions": {
+      "source": "eval/results/latest.json",
+      "ranAt": "2026-12-21T16:02:40.568Z",
+      "model": "gemini-3.5-flash-lite",
+      "suiteHash": "c29a24a8d7196d90"
+    }
+  },
+  "scope": {
+    "companies": [
+      "AMD",
+      "TXN",
+      "AVD",
+      "PUMP"
+    ],
+    "excluded": {
+      "MSFT": "On 2026-12-22 the Microsoft call was replaced with the FY27 Q1 transcript (the stored one was FY26 Q1) and the 12 Microsoft labels and 2 questions were redrafted from the new documents. No model run has been made on them yet."
+    },
+    "labels": 33,
+    "questions": 9
+  },
+  "testSets": {
+    "movements": {
+      "labels": 45,
+      "perCompany": {
+        "AMD": 10,
+        "MSFT": 12,
+        "TXN": 6,
+        "AVD": 8,
+        "PUMP": 9
+      }
+    },
+    "questions": {
+      "total": 12,
+      "byType": {
+        "single_doc_fact": 4,
+        "near_miss_period": 1,
+        "unanswerable": 2,
+        "cross_doc_join": 2,
+        "near_miss_company": 1,
+        "workflow_movement": 2
+      }
+    }
+  },
+  "metrics": {
+    "filterRecall": {
+      "k": 28,
+      "n": 33,
+      "pct": 84.8,
+      "low": 69.1,
+      "high": 93.3
+    },
+    "filterRecallNotReached": [
+      "amd-q4-gross-margin",
+      "amd-2027-pc-market",
+      "txn-2026-capex",
+      "txn-q4-opex",
+      "pump-2027-weighting"
+    ],
+    "filterRecallAllCompanies": {
+      "k": 36,
+      "n": 45,
+      "pct": 80,
+      "low": 66.2,
+      "high": 89.1
+    },
+    "filterRecallAllNotReached": [
+      "amd-q4-gross-margin",
+      "amd-2027-pc-market",
+      "msft-q2-revenue",
+      "msft-q2-cloud-gross-margin",
+      "msft-q2-opex",
+      "msft-cy26-capex",
+      "txn-2026-capex",
+      "txn-q4-opex",
+      "pump-2027-weighting"
+    ],
+    "movementRecall": {
+      "k": 14,
+      "n": 33,
+      "pct": 42.4,
+      "low": 27.2,
+      "high": 59.2
+    },
+    "movementPrecision": {
+      "k": 14,
+      "n": 14,
+      "pct": 100,
+      "low": 78.5,
+      "high": 100
+    },
+    "directionAccuracy": {
+      "k": 14,
+      "n": 14,
+      "pct": 100,
+      "low": 78.5,
+      "high": 100
+    },
+    "evidenceSideAccuracy": {
+      "k": 14,
+      "n": 14,
+      "pct": 100,
+      "low": 78.5,
+      "high": 100
+    },
+    "strictRecall": {
+      "k": 14,
+      "n": 33,
+      "pct": 42.4,
+      "low": 27.2,
+      "high": 59.2
+    },
+    "strictPrecision": {
+      "k": 14,
+      "n": 14,
+      "pct": 100,
+      "low": 78.5,
+      "high": 100
+    },
+    "citationPrecision": {
+      "k": 22,
+      "n": 24,
+      "pct": 91.7,
+      "low": 74.2,
+      "high": 97.7
+    },
+    "citationRecall": {
+      "k": 22,
+      "n": 51,
+      "pct": 43.1,
+      "low": 30.5,
+      "high": 56.7
+    },
+    "citationMismatches": [
+      {
+        "company": "TXN",
+        "predMetric": "2026 capital expenditures",
+        "cited": "txn-call#p70s0",
+        "citedText": "And again, now when you talk about CapEx, it's when tools are coming in, delivered by our suppliers, and that's what influences more or less the result, but you should expect somewhere between $2 to $3 billion this year, and maybe on the higher end if we get that execution as planned.",
+        "label": "txn-2026-capex",
+        "labelCurrent": "$2 billion to $3 billion, with the call pointing to the higher end",
+        "labelEvidence": [
+          "txn-filing#p206s0",
+          "txn-call#p68s0"
+        ]
+      },
+      {
+        "company": "PUMP",
+        "predMetric": "capital cost per megawatt",
+        "cited": "pump-call#p14s1",
+        "citedText": "We continue to expect capital costs of approximately $1.4 million to $1.5 million per megawatt.",
+        "label": "pump-per-mw",
+        "labelCurrent": "approximately $1.4 million to $1.5 million per megawatt, inclusive of balance of plant",
+        "labelEvidence": [
+          "pump-press_release#p25s2",
+          "pump-call#p30s1"
+        ]
+      }
+    ],
+    "questionAccuracy": {
+      "k": 4,
+      "n": 5,
+      "pct": 80,
+      "low": 37.6,
+      "high": 96.4
+    },
+    "correctRefusal": {
+      "k": 3,
+      "n": 3,
+      "pct": 100,
+      "low": 43.8,
+      "high": 100
+    },
+    "misattribution": {
+      "k": 0,
+      "n": 2,
+      "pct": 0,
+      "low": 0,
+      "high": 65.8
+    },
+    "taskCompletion": {
+      "questions": {
+        "k": 7,
+        "n": 9,
+        "pct": 77.8,
+        "low": 45.3,
+        "high": 93.7
+      },
+      "questionsFailed": [
+        "txn-cross-01",
+        "pump-cross-01"
+      ],
+      "companies": {
+        "k": 0,
+        "n": 4,
+        "pct": 0,
+        "low": 0,
+        "high": 49
+      },
+      "companyRows": [
+        {
+          "company": "AMD",
+          "strictlyCorrect": 2,
+          "labels": 10
+        },
+        {
+          "company": "TXN",
+          "strictlyCorrect": 4,
+          "labels": 6
+        },
+        {
+          "company": "AVD",
+          "strictlyCorrect": 4,
+          "labels": 8
+        },
+        {
+          "company": "PUMP",
+          "strictlyCorrect": 4,
+          "labels": 9
+        }
+      ]
+    }
+  },
+  "funnel": {
+    "labels": 33,
+    "reachedModel": 28,
+    "reported": 14,
+    "strictlyCorrect": 14,
+    "notReached": [
+      "amd-q4-gross-margin",
+      "amd-2027-pc-market",
+      "txn-2026-capex",
+      "txn-q4-opex",
+      "pump-2027-weighting"
+    ],
+    "shownNotReported": [
+      "amd-q4-opex",
+      "amd-q4-tax-rate",
+      "amd-q4-sequential",
+      "amd-fy26-data-center",
+      "amd-2027-server-dc",
+      "amd-2027-embedded",
+      "txn-2027-tax-rate",
+      "avd-q4-prepayments",
+      "avd-2028-run-rate",
+      "avd-new-product-revenue",
+      "avd-axis-savings",
+      "pump-completions-capex",
+      "pump-megawatts",
+      "pump-2027-capex",
+      "pump-frac-fleets"
+    ]
+  },
+  "runtimeGates": {
+    "rejectedIds": [],
+    "droppedItems": 0,
+    "askRejectedIds": 0,
+    "uncitedAnswersRefused": []
+  },
+  "releaseGateInputs": {
+    "citationsChecked": 51,
+    "fabricated": [],
+    "evalUnverbatim": [],
+    "refusalFailures": [],
+    "recordedRefusalFailures": [],
+    "questionIdsInScope": [
+      "amd-fact-01",
+      "amd-near-period-01",
+      "txn-fact-01",
+      "txn-cross-01",
+      "avd-fact-01",
+      "avd-near-company-01",
+      "pump-cross-01",
+      "pump-unans-01",
+      "amd-workflow-01"
+    ]
+  }
+}

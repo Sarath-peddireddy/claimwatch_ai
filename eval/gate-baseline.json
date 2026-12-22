@@ -1,0 +1,15 @@
+{
+  "note": "Floor for npm run eval:gate. Saved deliberately, never by a failing run.",
+  "savedAt": "2026-12-22T14:33:23.036Z",
+  "headline": "21 December 2026",
+  "companies": [
+    "AMD",
+    "TXN",
+    "AVD",
+    "PUMP"
+  ],
+  "strictRecall": {
+    "k": 14,
+    "n": 33
+  }
+}

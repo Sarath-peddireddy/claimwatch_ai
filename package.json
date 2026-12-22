@@ -10,7 +10,8 @@
   "scripts": {
     "start": "node src/node/server.js",
     "dev": "node --watch src/node/server.js",
-    "test": "node scripts/smoke-test.mjs && node scripts/recorded-cache-test.mjs",
+    "test": "node scripts/smoke-test.mjs && node scripts/recorded-cache-test.mjs && node scripts/check-periods.mjs",
+    "check:periods": "node scripts/check-periods.mjs",
     "preview:stub": "node scripts/preview-with-stub.mjs",
     "build:corpus": "node scripts/build-corpus.mjs",
     "inspect": "node scripts/inspect.mjs",
@@ -19,6 +20,8 @@
     "eval:stub": "node eval/run-eval.js --stub",
     "eval:plan": "node eval/run-eval.js --plan",
     "eval:validate": "node eval/run-eval.js --validate",
+    "eval:report": "node eval/report.mjs",
+    "eval:gate": "node eval/gate.mjs",
     "record": "node scripts/record-compares.mjs",
     "record:validate": "node scripts/record-compares.mjs --validate",
     "measure:render": "node scripts/measure-render.mjs",

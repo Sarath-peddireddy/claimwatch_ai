@@ -45,13 +45,13 @@ export function scoreMovements(movementsDoc, compareById) {
       const idx = preds.findIndex((p, i) => !used.has(i) && re.test(`${p.metric || ''} ${p.guidanceStated || ''}`));
       if (idx >= 0) {
         used.add(idx);
-        pairs.push({ gt: g, pred: preds[idx] });
+        pairs.push({ gt: g, pred: preds[idx], predIndex: idx });
       }
     }
     let dirs = 0;
     let sides = 0;
     let correct = 0;
-    for (const { gt, pred } of pairs) {
+    for (const { gt, pred, predIndex } of pairs) {
       const d = directionOk(EQ, gt.direction, pred.direction);
       const s = sidesOk(gt.sides, pred);
       if (d) dirs += 1;
@@ -67,6 +67,12 @@ export function scoreMovements(movementsDoc, compareById) {
         directionCorrect: d,
         sidesCorrect: s,
         correct: d && s,
+        // The ids the prediction cited, beside the label's evidence, for the
+        // citation metrics in eval/lib/report-metrics.js.
+        predIndex,
+        predFilingId: pred.filing?.sentenceId || null,
+        predCallId: pred.call?.sentenceId || null,
+        gtEvidence: gt.evidence,
       });
     }
     const missed = spec.items.filter((g) => !pairs.some((p) => p.gt.id === g.id)).map((g) => g.id);

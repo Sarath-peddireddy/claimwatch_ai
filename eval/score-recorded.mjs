@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Scores the checked-in recorded comparisons (recorded/<TICKER>.json) against
-// the 43 hand-labelled movements in eval/movements.json. 0 model calls.
+// the movement labels in eval/movements.json. 0 model calls.
 //
 //   node eval/score-recorded.mjs
 //
