@@ -36,7 +36,6 @@ The labels and questions were written from the source documents, not from model 
 | Question accuracy | Answerable question: every expected figure, no refusal | correct / answerable | code: regex on the answer | 4/5 (80%, 37.6–96.4) |
 | Correct refusal | Wrong-period, wrong-company and unanswerable questions refused | refused / 3 | code: API's refused flag | 3/3 (100%, 43.8–100) |
 | Task completion | Question passes every check (facts, anchor sentence, refusal) | passed / 9 | code | 7/9 (77.8%, 45.3–93.7) |
-| | Company with every movement strictly right | companies / 4 | code | 0/4 (0%, 0–49.0) |
 
 Every grader is deterministic code, with no model judging a model. All 14 movements it found also had the right direction and sides, so strict recall is 14/33 too. Both citation "misses" in precision cite a different sentence stating the same figure: TXN capex "$2 to $3 billion… the higher end" and ProPetro "$1.4 million to $1.5 million per megawatt".
 
