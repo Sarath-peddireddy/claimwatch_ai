@@ -3,7 +3,7 @@
 // cited sentence in the evidence panel.
 
 import { state, runAsk, saveCurrentAsk, showAskFromHistory, resetAsk } from '../store.js';
-import { esc, icon, fmtMs, fmtDate, fmtDateTime, shortName, locatorText, sideOfCitation } from '../util.js';
+import { esc, icon, fmtMs, fmtDateTime, shortName, locatorText, sideOfCitation } from '../util.js';
 import { errorHeadline, errorDetail, syncAskBar } from '../ui.js';
 
 function chip(citation, index) {
@@ -15,13 +15,17 @@ function chip(citation, index) {
   </button>`;
 }
 
-// Where the answer came from: a recording (with its capture date) or a live call.
-function origin(ask) {
-  if (ask.source === 'recorded') {
-    return `<span title="${esc(fmtDateTime(ask.capturedAt))}">recorded ${esc(fmtDate(ask.capturedAt))} · not a live call</span>`;
-  }
-  return ask.ms ? `live · ${esc(fmtMs(ask.ms))}` : 'live';
+// How long a live answer took.
+const origin = (ask) => (ask.ms ? `live · ${esc(fmtMs(ask.ms))}` : 'live');
+
+// A recorded answer shows no origin line; its capture time stays in a tooltip
+// on the answer. A live answer keeps its line.
+function meta(ask, n) {
+  if (ask.source === 'recorded') return '';
+  return `<span class="answer__meta">${origin(ask)} · ${n} citation${n === 1 ? '' : 's'}</span>`;
 }
+
+const tip = (ask) => (ask.source === 'recorded' && ask.capturedAt ? ` title="Recorded ${esc(fmtDateTime(ask.capturedAt))}"` : '');
 
 const clearBtn = '<button class="iconbtn" type="button" data-action="ask-reset" aria-label="Clear the answer" title="Clear">' + icon('x', 'icon--sm') + '</button>';
 
@@ -44,14 +48,14 @@ function panel() {
   const data = ask.data || {};
   if (data.refused) {
     const text = data.answer || data.refusalReason || 'The corpus does not support an answer to this question.';
-    return `<div class="answer__head"><span class="verdict verdict--refused">refused</span><span class="answer__q">${esc(ask.question)}</span>
-        <span class="answer__meta">${origin(ask)} · 0 citations</span>${clearBtn}</div>
+    return `<div class="answer__head"><span class="verdict verdict--refused"${tip(ask)}>refused</span><span class="answer__q">${esc(ask.question)}</span>
+        ${meta(ask, 0)}${clearBtn}</div>
       <p class="answer__text">${esc(text)}</p>`;
   }
 
   const citations = data.citations || [];
-  return `<div class="answer__head"><span class="verdict verdict--answered">answered</span><span class="answer__q">${esc(ask.question)}</span>
-      <span class="answer__meta">${origin(ask)} · ${citations.length} citation${citations.length === 1 ? '' : 's'}</span>
+  return `<div class="answer__head"><span class="verdict verdict--answered"${tip(ask)}>answered</span><span class="answer__q">${esc(ask.question)}</span>
+      ${meta(ask, citations.length)}
       <button class="iconbtn" type="button" data-action="copy-answer" data-copy="${esc(`${data.answer} ${citations.map((c) => c.url).join(' ')}`)}" aria-label="Copy the answer and its sources" title="Copy">${icon('copy', 'icon--sm')}</button>${clearBtn}</div>
     <p class="answer__text">${esc(data.answer)}</p>
     ${citations.length ? `<div class="chips" aria-label="Citations">${citations.map(chip).join('')}</div>` : ''}`;

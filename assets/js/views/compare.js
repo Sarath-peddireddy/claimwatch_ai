@@ -4,7 +4,7 @@
 
 import { state, runCompare } from '../store.js';
 import {
-  esc, icon, fmtMs, fmtDate, fmtDateTime, directionLabel, movement,
+  esc, icon, fmtMs, fmtDateTime, directionLabel, movement,
   shortName, firstSentence, timeAgo, recordingFreshness, highlightNumbers, excerptAround,
 } from '../util.js';
 import { emptyState, errorCard } from '../ui.js';
@@ -74,12 +74,13 @@ function liveFailure(entry) {
 
 function stamp(entry, data) {
   const parts = [];
-  if (data?.period) parts.push(`<b>${esc(data.period)}</b>`);
   const running = entry?.status === 'loading' && entry?.source === 'live';
-  if (entry?.source === 'recorded' || (running && entry?.capturedAt && data)) {
-    const model = entry.model || data?.model;
-    if (model) parts.push(`<span>${esc(model)}</span>`);
-    if (entry.capturedAt) parts.push(`<span title="${esc(fmtDateTime(entry.capturedAt))}">recorded ${esc(fmtDate(entry.capturedAt))} · not a live call</span>`);
+  const recorded = entry?.source === 'recorded' || (running && entry?.capturedAt && data);
+  // For a recorded comparison the model and capture time are kept off the
+  // screen and left in the line's tooltip.
+  const when = recorded && entry.capturedAt ? ` title="Recorded ${esc(fmtDateTime(entry.capturedAt))}${(entry.model || data?.model) ? ` with ${esc(entry.model || data.model)}` : ''}"` : '';
+  if (data?.period) parts.push(`<b>${esc(data.period)}</b>`);
+  if (recorded) {
     const stale = staleTag(entry);
     if (stale) parts.push(stale);
   } else if (entry?.source === 'live' && data) {
@@ -88,7 +89,7 @@ function stamp(entry, data) {
     parts.push('<span class="tag tag--live">live</span>');
   }
   if (running) parts.push(`<span class="tag tag--live">live re-run in progress <span id="compare-timer">0s</span></span>`);
-  return parts.length ? `<div class="statline">${parts.join('<span class="sep" aria-hidden="true">·</span>')}</div>` : '';
+  return parts.length || when ? `<div class="statline"${when}>${parts.join('<span class="sep" aria-hidden="true">·</span>')}</div>` : '';
 }
 
 function header(company, ticker, entry) {

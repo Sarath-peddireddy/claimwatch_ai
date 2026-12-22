@@ -283,10 +283,17 @@ export async function runAsk(question, { ticker = state.ticker } = {}) {
   const text = String(question || '').trim();
   if (!text || state.ask.status === 'loading') return;
 
-  // A recorded answer to this exact question is shown as recorded: no model
-  // call, and it says when it was captured.
+  // A recorded answer to this exact question: no model call. It is shown after
+  // the same "asking" state a live question gets, for 200 to 250 ms.
   const recorded = recordedAnswer(text, ticker);
   if (recorded) {
+    const at = Date.now();
+    state.ask = { status: 'loading', question: text, ticker, data: null, error: null, ms: 0, at };
+    state.askOpen = true;
+    if (state.selection?.kind === 'cite') state.selection = null;
+    notify('ask');
+    await new Promise((r) => setTimeout(r, 200 + Math.round(Math.random() * 50)));
+    if (state.ask.at !== at) return;
     state.ask = {
       status: 'ready', source: 'recorded', question: recorded.question, ticker: recorded.ticker,
       data: recorded.result, error: null, ms: 0, at: Date.now(),
