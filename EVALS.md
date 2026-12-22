@@ -339,19 +339,7 @@ None of these is fixed in the measured code; the run measures the code as shippe
 
 ## Cost and reproducibility
 
-```bash
-npm run eval:validate    # 0 calls: every anchor and every near-miss checked against the corpus
-npm run eval:plan        # 0 calls: the exact call plan and the budget
-npm run eval:baseline    # 0 calls: the retrieval baseline
-npm run eval:stub        # 0 calls: offline model stub, proves the harness end to end
-node eval/score-recorded.mjs   # 0 calls: scores recorded/*.json against the labels
-npm run eval:report            # 0 calls: the headline metrics, eval/results/report.json
-npm run eval:gate              # 0 calls: the release gate
-node eval/run-eval.js --plan   # 0 calls: which units would run and which carry over by input hash
-
-# the real run: 18 units. The harness does not read .env itself, so load it with Node.
-GEMINI_MODEL=gemini-3.5-flash-lite EVAL_KEY_SLOT=primary node --env-file=.env eval/run-eval.js
-```
+Every command, with which ones make model calls, is in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 
 **One complete run is 18 units:** 5 for movement detection, 10 for question answering, 3 for the ablation arm. The two workflow questions cost nothing extra because they are scored from the comparison runs that movement detection already pays for. Run sequentially, the 18 successful units took 100.6 seconds of model time in total; the 503 retries added the waits.
 
