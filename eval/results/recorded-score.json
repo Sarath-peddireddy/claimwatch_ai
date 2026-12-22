@@ -3,15 +3,14 @@
   "mode": "recorded",
   "modelCalls": 0,
   "note": "Scores of the checked-in recordings, not a fresh run. Each recording is one model answer captured at the time shown.",
-  "scoredAt": "2026-12-21T17:28:17.761Z",
-  "corpusHash": "6f0d79db16e20792",
-  "corpusHashLF": "6f0d79db16e20792",
+  "scoredAt": "2026-12-22T14:34:17.989Z",
+  "corpusHash": "4e8e4adb7bdb1be9",
+  "corpusHashLF": "4e8e4adb7bdb1be9",
   "corpusHashNote": "corpusHash uses run-eval.js's method (raw bytes of corpus/bundle.js on this checkout); corpusHashLF is the same file with CRLF normalised to LF, which matches the committed blob.",
-  "labelsHash": "7c1654d11f8df094",
+  "labelsHash": "34b11d75fd5368ad",
   "model": "gemini-3.5-flash-lite",
   "capturedAt": {
     "AMD": "2026-12-21T17:22:44.180Z",
-    "MSFT": "2026-12-21T17:22:56.832Z",
     "TXN": "2026-12-21T17:27:23.742Z",
     "AVD": "2026-12-21T17:26:04.741Z",
     "PUMP": "2026-12-21T17:24:23.008Z"
@@ -38,22 +37,7 @@
     },
     {
       "company": "MSFT",
-      "status": "scored",
-      "file": "recorded/MSFT.json",
-      "fileHash": "f7fd620e489fedfc",
-      "capturedAt": "2026-12-21T17:22:56.832Z",
-      "capturedVia": "local pipeline",
-      "model": "gemini-3.5-flash-lite",
-      "thinking": "low",
-      "elapsedMs": 10998,
-      "modelsTried": [
-        {
-          "model": "gemini-3.5-flash-lite",
-          "outcome": "ok",
-          "status": null,
-          "ms": 10997
-        }
-      ]
+      "status": "missing"
     },
     {
       "company": "TXN",
@@ -243,58 +227,32 @@
     {
       "company": "MSFT",
       "id": "msft-q2-revenue",
-      "offered": "some",
+      "offered": "none",
       "evidence": [
         {
-          "id": "msft-call#p149s1",
-          "offered": true
-        },
-        {
-          "id": "msft-press_release#p15s0",
+          "id": "msft-call#p165s0",
           "offered": false
         }
       ]
     },
     {
       "company": "MSFT",
-      "id": "msft-q2-cogs",
+      "id": "msft-q2-agents-infra",
       "offered": "all",
       "evidence": [
         {
-          "id": "msft-call#p149s2",
+          "id": "msft-call#p152s0",
           "offered": true
         }
       ]
     },
     {
       "company": "MSFT",
-      "id": "msft-q2-tax-rate",
+      "id": "msft-q2-devices-consumer",
       "offered": "all",
       "evidence": [
         {
-          "id": "msft-call#p151s0",
-          "offered": true
-        }
-      ]
-    },
-    {
-      "company": "MSFT",
-      "id": "msft-q2-pbp",
-      "offered": "all",
-      "evidence": [
-        {
-          "id": "msft-call#p157s0",
-          "offered": true
-        }
-      ]
-    },
-    {
-      "company": "MSFT",
-      "id": "msft-q2-intelligent-cloud",
-      "offered": "all",
-      "evidence": [
-        {
-          "id": "msft-call#p163s0",
+          "id": "msft-call#p161s0",
           "offered": true
         }
       ]
@@ -305,14 +263,36 @@
       "offered": "all",
       "evidence": [
         {
-          "id": "msft-call#p164s0",
+          "id": "msft-call#p154s0",
           "offered": true
         }
       ]
     },
     {
       "company": "MSFT",
-      "id": "msft-q2-mpc",
+      "id": "msft-q2-m365-commercial",
+      "offered": "all",
+      "evidence": [
+        {
+          "id": "msft-call#p155s0",
+          "offered": true
+        }
+      ]
+    },
+    {
+      "company": "MSFT",
+      "id": "msft-q2-cloud-gross-margin",
+      "offered": "none",
+      "evidence": [
+        {
+          "id": "msft-call#p160s0",
+          "offered": false
+        }
+      ]
+    },
+    {
+      "company": "MSFT",
+      "id": "msft-q2-cogs",
       "offered": "all",
       "evidence": [
         {
@@ -323,33 +303,55 @@
     },
     {
       "company": "MSFT",
-      "id": "msft-fy26-capex",
+      "id": "msft-q2-opex",
+      "offered": "none",
+      "evidence": [
+        {
+          "id": "msft-call#p166s1",
+          "offered": false
+        }
+      ]
+    },
+    {
+      "company": "MSFT",
+      "id": "msft-q2-other-income",
       "offered": "all",
       "evidence": [
         {
-          "id": "msft-call#p152s2",
+          "id": "msft-call#p167s0",
           "offered": true
         }
       ]
     },
     {
       "company": "MSFT",
-      "id": "msft-capacity",
+      "id": "msft-q2-tax-rate",
       "offered": "all",
       "evidence": [
         {
-          "id": "msft-call#p164s2",
+          "id": "msft-call#p168s0",
           "offered": true
         }
       ]
     },
     {
       "company": "MSFT",
-      "id": "msft-m365-cloud",
+      "id": "msft-cy26-capex",
+      "offered": "none",
+      "evidence": [
+        {
+          "id": "msft-call#p170s1",
+          "offered": false
+        }
+      ]
+    },
+    {
+      "company": "MSFT",
+      "id": "msft-q2-capex",
       "offered": "all",
       "evidence": [
         {
-          "id": "msft-call#p158s0",
+          "id": "msft-call#p170s0",
           "offered": true
         }
       ]
@@ -673,75 +675,78 @@
     }
   ],
   "labelCoverageSummary": {
-    "all": 37,
-    "some": 4,
-    "none": 2,
+    "all": 36,
+    "some": 3,
+    "none": 6,
     "noneIds": [
       "amd-2027-pc-market",
+      "msft-q2-revenue",
+      "msft-q2-cloud-gross-margin",
+      "msft-q2-opex",
+      "msft-cy26-capex",
       "txn-q4-opex"
     ],
     "someIds": [
       "amd-q4-gross-margin",
-      "msft-q2-revenue",
       "txn-2026-capex",
       "pump-2027-weighting"
     ]
   },
   "movements": {
-    "labelCount": 43,
+    "labelCount": 45,
     "overall": {
-      "gtItems": 43,
-      "gtItemsRun": 43,
+      "gtItems": 45,
+      "gtItemsRun": 33,
       "companies": 5,
-      "companiesRun": 5,
-      "predicted": 20,
-      "matched": 20,
-      "correct": 20,
-      "pendingItems": 0,
+      "companiesRun": 4,
+      "predicted": 14,
+      "matched": 14,
+      "correct": 14,
+      "pendingItems": 12,
       "precision": {
-        "k": 20,
-        "n": 20,
+        "k": 14,
+        "n": 14,
         "pct": 100,
-        "low": 83.9,
+        "low": 78.5,
         "high": 100
       },
       "recall": {
-        "k": 20,
-        "n": 43,
-        "pct": 46.5,
-        "low": 32.5,
-        "high": 61.1
+        "k": 14,
+        "n": 33,
+        "pct": 42.4,
+        "low": 27.2,
+        "high": 59.2
       },
       "directionAccuracy": {
-        "k": 20,
-        "n": 20,
+        "k": 14,
+        "n": 14,
         "pct": 100,
-        "low": 83.9,
+        "low": 78.5,
         "high": 100
       },
       "evidenceSideAccuracy": {
-        "k": 20,
-        "n": 20,
+        "k": 14,
+        "n": 14,
         "pct": 100,
-        "low": 83.9,
+        "low": 78.5,
         "high": 100
       },
       "strictPrecision": {
-        "k": 20,
-        "n": 20,
+        "k": 14,
+        "n": 14,
         "pct": 100,
-        "low": 83.9,
+        "low": 78.5,
         "high": 100
       },
       "strictRecall": {
-        "k": 20,
-        "n": 43,
-        "pct": 46.5,
-        "low": 32.5,
-        "high": 61.1
+        "k": 14,
+        "n": 33,
+        "pct": 42.4,
+        "low": 27.2,
+        "high": 59.2
       },
-      "matchF1": 63.5,
-      "strictF1": 63.5
+      "matchF1": 59.6,
+      "strictF1": 59.6
     },
     "perCompany": [
       {
@@ -894,107 +899,8 @@
       },
       {
         "company": "MSFT",
-        "status": "done",
-        "gt": 10,
-        "predicted": 6,
-        "matched": 6,
-        "correct": 6,
-        "directionCorrect": 6,
-        "sidesCorrect": 6,
-        "rejectedIds": 0,
-        "precision": {
-          "k": 6,
-          "n": 6,
-          "pct": 100,
-          "low": 61,
-          "high": 100
-        },
-        "recall": {
-          "k": 6,
-          "n": 10,
-          "pct": 60,
-          "low": 31.3,
-          "high": 83.2
-        },
-        "directionAccuracy": {
-          "k": 6,
-          "n": 6,
-          "pct": 100,
-          "low": 61,
-          "high": 100
-        },
-        "strictPrecision": {
-          "k": 6,
-          "n": 6,
-          "pct": 100,
-          "low": 61,
-          "high": 100
-        },
-        "strictRecall": {
-          "k": 6,
-          "n": 10,
-          "pct": 60,
-          "low": 31.3,
-          "high": 83.2
-        },
-        "missed": [
-          "msft-q2-azure",
-          "msft-fy26-capex",
-          "msft-capacity",
-          "msft-m365-cloud"
-        ],
-        "spurious": [],
-        "evidenceSideAccuracy": {
-          "k": 6,
-          "n": 6,
-          "pct": 100,
-          "low": 61,
-          "high": 100
-        },
-        "missedDetail": [
-          {
-            "id": "msft-q2-azure",
-            "metric": "Q2 FY27 Azure revenue growth",
-            "direction": "introduced",
-            "sides": {
-              "filing": false,
-              "call": true
-            },
-            "current": "approximately 37% in constant currency"
-          },
-          {
-            "id": "msft-fy26-capex",
-            "metric": "FY2026 capital spending growth",
-            "direction": "raised",
-            "sides": {
-              "filing": false,
-              "call": true
-            },
-            "current": "total spend to increase sequentially, with the FY26 growth rate now higher than FY25"
-          },
-          {
-            "id": "msft-capacity",
-            "metric": "Azure capacity constraint",
-            "direction": "introduced",
-            "sides": {
-              "filing": false,
-              "call": true
-            },
-            "current": "capacity constrained through at least the end of the fiscal year"
-          },
-          {
-            "id": "msft-m365-cloud",
-            "metric": "Q2 FY27 M365 commercial cloud growth",
-            "direction": "introduced",
-            "sides": {
-              "filing": false,
-              "call": true
-            },
-            "current": "13% to 14% in constant currency"
-          }
-        ],
-        "falsePositiveDetail": [],
-        "wrongOnMatched": []
+        "status": "pending",
+        "gt": 12
       },
       {
         "company": "TXN",
@@ -1308,7 +1214,14 @@
         "predMetric": "Q4 2026 revenue",
         "directionCorrect": true,
         "sidesCorrect": true,
-        "correct": true
+        "correct": true,
+        "predIndex": 0,
+        "predFilingId": "amd-press_release#p27s0",
+        "predCallId": "amd-call#p56s1",
+        "gtEvidence": [
+          "amd-press_release#p27s0",
+          "amd-call#p56s1"
+        ]
       },
       {
         "company": "AMD",
@@ -1319,73 +1232,13 @@
         "predMetric": "2027 total revenue growth",
         "directionCorrect": true,
         "sidesCorrect": true,
-        "correct": true
-      },
-      {
-        "company": "MSFT",
-        "gt": "msft-q2-revenue",
-        "metric": "Q2 FY27 total revenue",
-        "gtDirection": "introduced",
-        "predDirection": "only_in_call",
-        "predMetric": "Q2 total revenue",
-        "directionCorrect": true,
-        "sidesCorrect": true,
-        "correct": true
-      },
-      {
-        "company": "MSFT",
-        "gt": "msft-q2-cogs",
-        "metric": "Q2 FY27 cost of revenue",
-        "gtDirection": "introduced",
-        "predDirection": "only_in_call",
-        "predMetric": "Q2 COGS",
-        "directionCorrect": true,
-        "sidesCorrect": true,
-        "correct": true
-      },
-      {
-        "company": "MSFT",
-        "gt": "msft-q2-tax-rate",
-        "metric": "Q2 FY27 effective tax rate",
-        "gtDirection": "introduced",
-        "predDirection": "only_in_call",
-        "predMetric": "Q2 effective tax rate",
-        "directionCorrect": true,
-        "sidesCorrect": true,
-        "correct": true
-      },
-      {
-        "company": "MSFT",
-        "gt": "msft-q2-pbp",
-        "metric": "Q2 FY27 Productivity and Business Processes revenue",
-        "gtDirection": "introduced",
-        "predDirection": "only_in_call",
-        "predMetric": "Q2 Productivity and Business Processes revenue",
-        "directionCorrect": true,
-        "sidesCorrect": true,
-        "correct": true
-      },
-      {
-        "company": "MSFT",
-        "gt": "msft-q2-intelligent-cloud",
-        "metric": "Q2 FY27 Intelligent Cloud revenue",
-        "gtDirection": "introduced",
-        "predDirection": "only_in_call",
-        "predMetric": "Q2 Intelligent Cloud revenue",
-        "directionCorrect": true,
-        "sidesCorrect": true,
-        "correct": true
-      },
-      {
-        "company": "MSFT",
-        "gt": "msft-q2-mpc",
-        "metric": "Q2 FY27 More Personal Computing revenue",
-        "gtDirection": "introduced",
-        "predDirection": "only_in_call",
-        "predMetric": "Q2 More Personal Computing revenue",
-        "directionCorrect": true,
-        "sidesCorrect": true,
-        "correct": true
+        "correct": true,
+        "predIndex": 1,
+        "predFilingId": null,
+        "predCallId": "amd-call#p39s0",
+        "gtEvidence": [
+          "amd-call#p39s0"
+        ]
       },
       {
         "company": "TXN",
@@ -1396,7 +1249,14 @@
         "predMetric": "Q4 2026 revenue",
         "directionCorrect": true,
         "sidesCorrect": true,
-        "correct": true
+        "correct": true,
+        "predIndex": 0,
+        "predFilingId": "txn-press_release#p5s0",
+        "predCallId": "txn-call#p31s0",
+        "gtEvidence": [
+          "txn-press_release#p5s0",
+          "txn-call#p31s0"
+        ]
       },
       {
         "company": "TXN",
@@ -1407,7 +1267,14 @@
         "predMetric": "Q4 2026 earnings per share",
         "directionCorrect": true,
         "sidesCorrect": true,
-        "correct": true
+        "correct": true,
+        "predIndex": 1,
+        "predFilingId": "txn-press_release#p5s0",
+        "predCallId": "txn-call#p31s0",
+        "gtEvidence": [
+          "txn-press_release#p5s0",
+          "txn-call#p31s0"
+        ]
       },
       {
         "company": "TXN",
@@ -1418,7 +1285,13 @@
         "predMetric": "Q4 2026 effective tax rate",
         "directionCorrect": true,
         "sidesCorrect": true,
-        "correct": true
+        "correct": true,
+        "predIndex": 3,
+        "predFilingId": null,
+        "predCallId": "txn-call#p31s1",
+        "gtEvidence": [
+          "txn-call#p31s1"
+        ]
       },
       {
         "company": "TXN",
@@ -1429,7 +1302,14 @@
         "predMetric": "2026 capital expenditures",
         "directionCorrect": true,
         "sidesCorrect": true,
-        "correct": true
+        "correct": true,
+        "predIndex": 2,
+        "predFilingId": "txn-filing#p206s0",
+        "predCallId": "txn-call#p70s0",
+        "gtEvidence": [
+          "txn-filing#p206s0",
+          "txn-call#p68s0"
+        ]
       },
       {
         "company": "AVD",
@@ -1440,7 +1320,14 @@
         "predMetric": "full-year revenue",
         "directionCorrect": true,
         "sidesCorrect": true,
-        "correct": true
+        "correct": true,
+        "predIndex": 0,
+        "predFilingId": "avd-press_release#p3s0",
+        "predCallId": "avd-call#p39s2",
+        "gtEvidence": [
+          "avd-press_release#p3s0",
+          "avd-call#p39s2"
+        ]
       },
       {
         "company": "AVD",
@@ -1451,7 +1338,14 @@
         "predMetric": "full-year adjusted EBITDA",
         "directionCorrect": true,
         "sidesCorrect": true,
-        "correct": true
+        "correct": true,
+        "predIndex": 1,
+        "predFilingId": "avd-press_release#p3s0",
+        "predCallId": "avd-call#p40s0",
+        "gtEvidence": [
+          "avd-press_release#p3s0",
+          "avd-call#p40s0"
+        ]
       },
       {
         "company": "AVD",
@@ -1462,7 +1356,13 @@
         "predMetric": "Q4 net sales",
         "directionCorrect": true,
         "sidesCorrect": true,
-        "correct": true
+        "correct": true,
+        "predIndex": 2,
+        "predFilingId": null,
+        "predCallId": "avd-call#p41s1",
+        "gtEvidence": [
+          "avd-call#p41s1"
+        ]
       },
       {
         "company": "AVD",
@@ -1473,7 +1373,13 @@
         "predMetric": "Q4 adjusted EBITDA",
         "directionCorrect": true,
         "sidesCorrect": true,
-        "correct": true
+        "correct": true,
+        "predIndex": 3,
+        "predFilingId": null,
+        "predCallId": "avd-call#p41s1",
+        "gtEvidence": [
+          "avd-call#p41s1"
+        ]
       },
       {
         "company": "PUMP",
@@ -1484,7 +1390,15 @@
         "predMetric": "full-year 2026 capital expenditures",
         "directionCorrect": true,
         "sidesCorrect": true,
-        "correct": true
+        "correct": true,
+        "predIndex": 0,
+        "predFilingId": "pump-filing#p552s1",
+        "predCallId": "pump-call#p29s0",
+        "gtEvidence": [
+          "pump-press_release#p24s0",
+          "pump-filing#p552s1",
+          "pump-call#p29s0"
+        ]
       },
       {
         "company": "PUMP",
@@ -1495,7 +1409,14 @@
         "predMetric": "PROPWR 2026 capital expenditures",
         "directionCorrect": true,
         "sidesCorrect": true,
-        "correct": true
+        "correct": true,
+        "predIndex": 1,
+        "predFilingId": "pump-press_release#p25s1",
+        "predCallId": "pump-call#p30s0",
+        "gtEvidence": [
+          "pump-press_release#p25s1",
+          "pump-call#p30s0"
+        ]
       },
       {
         "company": "PUMP",
@@ -1506,7 +1427,14 @@
         "predMetric": "capital cost per megawatt",
         "directionCorrect": true,
         "sidesCorrect": true,
-        "correct": true
+        "correct": true,
+        "predIndex": 3,
+        "predFilingId": "pump-press_release#p25s2",
+        "predCallId": "pump-call#p14s1",
+        "gtEvidence": [
+          "pump-press_release#p25s2",
+          "pump-call#p30s1"
+        ]
       },
       {
         "company": "PUMP",
@@ -1517,7 +1445,14 @@
         "predMetric": "FORCE electric fleet buyout costs",
         "directionCorrect": true,
         "sidesCorrect": true,
-        "correct": true
+        "correct": true,
+        "predIndex": 2,
+        "predFilingId": "pump-press_release#p25s0",
+        "predCallId": "pump-call#p29s2",
+        "gtEvidence": [
+          "pump-press_release#p25s0",
+          "pump-call#p29s2"
+        ]
       }
     ]
   }

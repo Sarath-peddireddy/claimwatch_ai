@@ -71,11 +71,11 @@
     "role": "call",
     "form": "Earnings call transcript",
     "filingDate": "2026-10-28",
-    "sourceUrl": "https://www.microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q1",
-    "title": "Microsoft FY26 Q1 earnings call transcript (microsoft.com/investor)",
-    "paragraphs": 272,
+    "sourceUrl": "https://www.microsoft.com/en-us/investor/events/fy-2027/earnings-fy-2027-q1",
+    "title": "Microsoft FY27 Q1 earnings call transcript (microsoft.com/investor)",
+    "paragraphs": 255,
     "hasPageNumbers": false,
-    "chars": 53270
+    "chars": 49759
   },
   {
     "id": "txn-press_release",

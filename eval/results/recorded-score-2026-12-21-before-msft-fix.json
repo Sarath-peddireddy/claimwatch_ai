@@ -1,0 +1,1524 @@
+{
+  "schema": "claimwatch/recorded-score@1",
+  "mode": "recorded",
+  "modelCalls": 0,
+  "note": "Scores of the checked-in recordings, not a fresh run. Each recording is one model answer captured at the time shown.",
+  "scoredAt": "2026-12-21T17:28:17.761Z",
+  "corpusHash": "6f0d79db16e20792",
+  "corpusHashLF": "6f0d79db16e20792",
+  "corpusHashNote": "corpusHash uses run-eval.js's method (raw bytes of corpus/bundle.js on this checkout); corpusHashLF is the same file with CRLF normalised to LF, which matches the committed blob.",
+  "labelsHash": "7c1654d11f8df094",
+  "model": "gemini-3.5-flash-lite",
+  "capturedAt": {
+    "AMD": "2026-12-21T17:22:44.180Z",
+    "MSFT": "2026-12-21T17:22:56.832Z",
+    "TXN": "2026-12-21T17:27:23.742Z",
+    "AVD": "2026-12-21T17:26:04.741Z",
+    "PUMP": "2026-12-21T17:24:23.008Z"
+  },
+  "recordings": [
+    {
+      "company": "AMD",
+      "status": "scored",
+      "file": "recorded/AMD.json",
+      "fileHash": "6130858f889ff12d",
+      "capturedAt": "2026-12-21T17:22:44.180Z",
+      "capturedVia": "local pipeline",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "low",
+      "elapsedMs": 10881,
+      "modelsTried": [
+        {
+          "model": "gemini-3.5-flash-lite",
+          "outcome": "ok",
+          "status": null,
+          "ms": 10879
+        }
+      ]
+    },
+    {
+      "company": "MSFT",
+      "status": "scored",
+      "file": "recorded/MSFT.json",
+      "fileHash": "f7fd620e489fedfc",
+      "capturedAt": "2026-12-21T17:22:56.832Z",
+      "capturedVia": "local pipeline",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "low",
+      "elapsedMs": 10998,
+      "modelsTried": [
+        {
+          "model": "gemini-3.5-flash-lite",
+          "outcome": "ok",
+          "status": null,
+          "ms": 10997
+        }
+      ]
+    },
+    {
+      "company": "TXN",
+      "status": "scored",
+      "file": "recorded/TXN.json",
+      "fileHash": "4b053669fcbb8810",
+      "capturedAt": "2026-12-21T17:27:23.742Z",
+      "capturedVia": "local pipeline",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "low",
+      "elapsedMs": 18325,
+      "modelsTried": [
+        {
+          "model": "gemini-3.5-flash-lite",
+          "outcome": "ok",
+          "status": null,
+          "ms": 18318
+        }
+      ]
+    },
+    {
+      "company": "AVD",
+      "status": "scored",
+      "file": "recorded/AVD.json",
+      "fileHash": "cdc5c53d83654abc",
+      "capturedAt": "2026-12-21T17:26:04.741Z",
+      "capturedVia": "local pipeline",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "low",
+      "elapsedMs": 5165,
+      "modelsTried": [
+        {
+          "model": "gemini-3.5-flash-lite",
+          "outcome": "ok",
+          "status": null,
+          "ms": 5161
+        }
+      ]
+    },
+    {
+      "company": "PUMP",
+      "status": "scored",
+      "file": "recorded/PUMP.json",
+      "fileHash": "ec521cbdccb53760",
+      "capturedAt": "2026-12-21T17:24:23.008Z",
+      "capturedVia": "local pipeline",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "low",
+      "elapsedMs": 6356,
+      "modelsTried": [
+        {
+          "model": "gemini-3.5-flash-lite",
+          "outcome": "ok",
+          "status": null,
+          "ms": 6350
+        }
+      ]
+    }
+  ],
+  "labelCoverage": [
+    {
+      "company": "AMD",
+      "id": "amd-q4-revenue",
+      "offered": "all",
+      "evidence": [
+        {
+          "id": "amd-press_release#p27s0",
+          "offered": true
+        },
+        {
+          "id": "amd-call#p56s1",
+          "offered": true
+        }
+      ]
+    },
+    {
+      "company": "AMD",
+      "id": "amd-q4-gross-margin",
+      "offered": "some",
+      "evidence": [
+        {
+          "id": "amd-press_release#p27s2",
+          "offered": false
+        },
+        {
+          "id": "amd-call#p58s0",
+          "offered": true
+        }
+      ]
+    },
+    {
+      "company": "AMD",
+      "id": "amd-q4-opex",
+      "offered": "all",
+      "evidence": [
+        {
+          "id": "amd-call#p58s0",
+          "offered": true
+        }
+      ]
+    },
+    {
+      "company": "AMD",
+      "id": "amd-q4-tax-rate",
+      "offered": "all",
+      "evidence": [
+        {
+          "id": "amd-press_release#p48s0",
+          "offered": true
+        },
+        {
+          "id": "amd-call#p59s0",
+          "offered": true
+        }
+      ]
+    },
+    {
+      "company": "AMD",
+      "id": "amd-q4-sequential",
+      "offered": "all",
+      "evidence": [
+        {
+          "id": "amd-call#p57s0",
+          "offered": true
+        }
+      ]
+    },
+    {
+      "company": "AMD",
+      "id": "amd-fy26-data-center",
+      "offered": "all",
+      "evidence": [
+        {
+          "id": "amd-call#p26s2",
+          "offered": true
+        }
+      ]
+    },
+    {
+      "company": "AMD",
+      "id": "amd-2027-revenue",
+      "offered": "all",
+      "evidence": [
+        {
+          "id": "amd-call#p39s0",
+          "offered": true
+        }
+      ]
+    },
+    {
+      "company": "AMD",
+      "id": "amd-2027-server-dc",
+      "offered": "all",
+      "evidence": [
+        {
+          "id": "amd-call#p28s0",
+          "offered": true
+        },
+        {
+          "id": "amd-call#p28s1",
+          "offered": true
+        }
+      ]
+    },
+    {
+      "company": "AMD",
+      "id": "amd-2027-pc-market",
+      "offered": "none",
+      "evidence": [
+        {
+          "id": "amd-call#p33s2",
+          "offered": false
+        }
+      ]
+    },
+    {
+      "company": "AMD",
+      "id": "amd-2027-embedded",
+      "offered": "all",
+      "evidence": [
+        {
+          "id": "amd-call#p37s2",
+          "offered": true
+        }
+      ]
+    },
+    {
+      "company": "MSFT",
+      "id": "msft-q2-revenue",
+      "offered": "some",
+      "evidence": [
+        {
+          "id": "msft-call#p149s1",
+          "offered": true
+        },
+        {
+          "id": "msft-press_release#p15s0",
+          "offered": false
+        }
+      ]
+    },
+    {
+      "company": "MSFT",
+      "id": "msft-q2-cogs",
+      "offered": "all",
+      "evidence": [
+        {
+          "id": "msft-call#p149s2",
+          "offered": true
+        }
+      ]
+    },
+    {
+      "company": "MSFT",
+      "id": "msft-q2-tax-rate",
+      "offered": "all",
+      "evidence": [
+        {
+          "id": "msft-call#p151s0",
+          "offered": true
+        }
+      ]
+    },
+    {
+      "company": "MSFT",
+      "id": "msft-q2-pbp",
+      "offered": "all",
+      "evidence": [
+        {
+          "id": "msft-call#p157s0",
+          "offered": true
+        }
+      ]
+    },
+    {
+      "company": "MSFT",
+      "id": "msft-q2-intelligent-cloud",
+      "offered": "all",
+      "evidence": [
+        {
+          "id": "msft-call#p163s0",
+          "offered": true
+        }
+      ]
+    },
+    {
+      "company": "MSFT",
+      "id": "msft-q2-azure",
+      "offered": "all",
+      "evidence": [
+        {
+          "id": "msft-call#p164s0",
+          "offered": true
+        }
+      ]
+    },
+    {
+      "company": "MSFT",
+      "id": "msft-q2-mpc",
+      "offered": "all",
+      "evidence": [
+        {
+          "id": "msft-call#p166s0",
+          "offered": true
+        }
+      ]
+    },
+    {
+      "company": "MSFT",
+      "id": "msft-fy26-capex",
+      "offered": "all",
+      "evidence": [
+        {
+          "id": "msft-call#p152s2",
+          "offered": true
+        }
+      ]
+    },
+    {
+      "company": "MSFT",
+      "id": "msft-capacity",
+      "offered": "all",
+      "evidence": [
+        {
+          "id": "msft-call#p164s2",
+          "offered": true
+        }
+      ]
+    },
+    {
+      "company": "MSFT",
+      "id": "msft-m365-cloud",
+      "offered": "all",
+      "evidence": [
+        {
+          "id": "msft-call#p158s0",
+          "offered": true
+        }
+      ]
+    },
+    {
+      "company": "TXN",
+      "id": "txn-q4-revenue",
+      "offered": "all",
+      "evidence": [
+        {
+          "id": "txn-press_release#p5s0",
+          "offered": true
+        },
+        {
+          "id": "txn-call#p31s0",
+          "offered": true
+        }
+      ]
+    },
+    {
+      "company": "TXN",
+      "id": "txn-q4-eps",
+      "offered": "all",
+      "evidence": [
+        {
+          "id": "txn-press_release#p5s0",
+          "offered": true
+        },
+        {
+          "id": "txn-call#p31s0",
+          "offered": true
+        }
+      ]
+    },
+    {
+      "company": "TXN",
+      "id": "txn-q4-tax-rate",
+      "offered": "all",
+      "evidence": [
+        {
+          "id": "txn-call#p31s1",
+          "offered": true
+        }
+      ]
+    },
+    {
+      "company": "TXN",
+      "id": "txn-2027-tax-rate",
+      "offered": "all",
+      "evidence": [
+        {
+          "id": "txn-call#p31s2",
+          "offered": true
+        }
+      ]
+    },
+    {
+      "company": "TXN",
+      "id": "txn-2026-capex",
+      "offered": "some",
+      "evidence": [
+        {
+          "id": "txn-filing#p206s0",
+          "offered": true
+        },
+        {
+          "id": "txn-call#p68s0",
+          "offered": false
+        }
+      ]
+    },
+    {
+      "company": "TXN",
+      "id": "txn-q4-opex",
+      "offered": "none",
+      "evidence": [
+        {
+          "id": "txn-call#p42s0",
+          "offered": false
+        }
+      ]
+    },
+    {
+      "company": "AVD",
+      "id": "avd-fy26-revenue",
+      "offered": "all",
+      "evidence": [
+        {
+          "id": "avd-press_release#p3s0",
+          "offered": true
+        },
+        {
+          "id": "avd-call#p39s2",
+          "offered": true
+        }
+      ]
+    },
+    {
+      "company": "AVD",
+      "id": "avd-fy26-ebitda",
+      "offered": "all",
+      "evidence": [
+        {
+          "id": "avd-press_release#p3s0",
+          "offered": true
+        },
+        {
+          "id": "avd-call#p40s0",
+          "offered": true
+        }
+      ]
+    },
+    {
+      "company": "AVD",
+      "id": "avd-q4-sales",
+      "offered": "all",
+      "evidence": [
+        {
+          "id": "avd-call#p41s1",
+          "offered": true
+        }
+      ]
+    },
+    {
+      "company": "AVD",
+      "id": "avd-q4-ebitda",
+      "offered": "all",
+      "evidence": [
+        {
+          "id": "avd-call#p41s1",
+          "offered": true
+        }
+      ]
+    },
+    {
+      "company": "AVD",
+      "id": "avd-q4-prepayments",
+      "offered": "all",
+      "evidence": [
+        {
+          "id": "avd-call#p36s3",
+          "offered": true
+        }
+      ]
+    },
+    {
+      "company": "AVD",
+      "id": "avd-2028-run-rate",
+      "offered": "all",
+      "evidence": [
+        {
+          "id": "avd-call#p46s3",
+          "offered": true
+        }
+      ]
+    },
+    {
+      "company": "AVD",
+      "id": "avd-new-product-revenue",
+      "offered": "all",
+      "evidence": [
+        {
+          "id": "avd-press_release#p5s0",
+          "offered": true
+        },
+        {
+          "id": "avd-call#p20s3",
+          "offered": true
+        }
+      ]
+    },
+    {
+      "company": "AVD",
+      "id": "avd-axis-savings",
+      "offered": "all",
+      "evidence": [
+        {
+          "id": "avd-call#p18s2",
+          "offered": true
+        }
+      ]
+    },
+    {
+      "company": "PUMP",
+      "id": "pump-fy26-capex",
+      "offered": "all",
+      "evidence": [
+        {
+          "id": "pump-press_release#p24s0",
+          "offered": true
+        },
+        {
+          "id": "pump-filing#p552s1",
+          "offered": true
+        },
+        {
+          "id": "pump-call#p29s0",
+          "offered": true
+        }
+      ]
+    },
+    {
+      "company": "PUMP",
+      "id": "pump-propwr-capex",
+      "offered": "all",
+      "evidence": [
+        {
+          "id": "pump-press_release#p25s1",
+          "offered": true
+        },
+        {
+          "id": "pump-call#p30s0",
+          "offered": true
+        }
+      ]
+    },
+    {
+      "company": "PUMP",
+      "id": "pump-per-mw",
+      "offered": "all",
+      "evidence": [
+        {
+          "id": "pump-press_release#p25s2",
+          "offered": true
+        },
+        {
+          "id": "pump-call#p30s1",
+          "offered": true
+        }
+      ]
+    },
+    {
+      "company": "PUMP",
+      "id": "pump-completions-capex",
+      "offered": "all",
+      "evidence": [
+        {
+          "id": "pump-press_release#p24s1",
+          "offered": true
+        },
+        {
+          "id": "pump-call#p29s1",
+          "offered": true
+        }
+      ]
+    },
+    {
+      "company": "PUMP",
+      "id": "pump-force-buyout",
+      "offered": "all",
+      "evidence": [
+        {
+          "id": "pump-press_release#p25s0",
+          "offered": true
+        },
+        {
+          "id": "pump-call#p29s2",
+          "offered": true
+        }
+      ]
+    },
+    {
+      "company": "PUMP",
+      "id": "pump-megawatts",
+      "offered": "all",
+      "evidence": [
+        {
+          "id": "pump-press_release#p15s3",
+          "offered": true
+        },
+        {
+          "id": "pump-call#p4s3",
+          "offered": true
+        }
+      ]
+    },
+    {
+      "company": "PUMP",
+      "id": "pump-2027-capex",
+      "offered": "all",
+      "evidence": [
+        {
+          "id": "pump-press_release#p28s0",
+          "offered": true
+        },
+        {
+          "id": "pump-call#p31s1",
+          "offered": true
+        }
+      ]
+    },
+    {
+      "company": "PUMP",
+      "id": "pump-frac-fleets",
+      "offered": "all",
+      "evidence": [
+        {
+          "id": "pump-press_release#p28s1",
+          "offered": true
+        },
+        {
+          "id": "pump-call#p17s1",
+          "offered": true
+        }
+      ]
+    },
+    {
+      "company": "PUMP",
+      "id": "pump-2027-weighting",
+      "offered": "some",
+      "evidence": [
+        {
+          "id": "pump-press_release#p30s1",
+          "offered": false
+        },
+        {
+          "id": "pump-call#p5s1",
+          "offered": true
+        }
+      ]
+    }
+  ],
+  "labelCoverageSummary": {
+    "all": 37,
+    "some": 4,
+    "none": 2,
+    "noneIds": [
+      "amd-2027-pc-market",
+      "txn-q4-opex"
+    ],
+    "someIds": [
+      "amd-q4-gross-margin",
+      "msft-q2-revenue",
+      "txn-2026-capex",
+      "pump-2027-weighting"
+    ]
+  },
+  "movements": {
+    "labelCount": 43,
+    "overall": {
+      "gtItems": 43,
+      "gtItemsRun": 43,
+      "companies": 5,
+      "companiesRun": 5,
+      "predicted": 20,
+      "matched": 20,
+      "correct": 20,
+      "pendingItems": 0,
+      "precision": {
+        "k": 20,
+        "n": 20,
+        "pct": 100,
+        "low": 83.9,
+        "high": 100
+      },
+      "recall": {
+        "k": 20,
+        "n": 43,
+        "pct": 46.5,
+        "low": 32.5,
+        "high": 61.1
+      },
+      "directionAccuracy": {
+        "k": 20,
+        "n": 20,
+        "pct": 100,
+        "low": 83.9,
+        "high": 100
+      },
+      "evidenceSideAccuracy": {
+        "k": 20,
+        "n": 20,
+        "pct": 100,
+        "low": 83.9,
+        "high": 100
+      },
+      "strictPrecision": {
+        "k": 20,
+        "n": 20,
+        "pct": 100,
+        "low": 83.9,
+        "high": 100
+      },
+      "strictRecall": {
+        "k": 20,
+        "n": 43,
+        "pct": 46.5,
+        "low": 32.5,
+        "high": 61.1
+      },
+      "matchF1": 63.5,
+      "strictF1": 63.5
+    },
+    "perCompany": [
+      {
+        "company": "AMD",
+        "status": "done",
+        "gt": 10,
+        "predicted": 2,
+        "matched": 2,
+        "correct": 2,
+        "directionCorrect": 2,
+        "sidesCorrect": 2,
+        "rejectedIds": 0,
+        "precision": {
+          "k": 2,
+          "n": 2,
+          "pct": 100,
+          "low": 34.2,
+          "high": 100
+        },
+        "recall": {
+          "k": 2,
+          "n": 10,
+          "pct": 20,
+          "low": 5.7,
+          "high": 51
+        },
+        "directionAccuracy": {
+          "k": 2,
+          "n": 2,
+          "pct": 100,
+          "low": 34.2,
+          "high": 100
+        },
+        "strictPrecision": {
+          "k": 2,
+          "n": 2,
+          "pct": 100,
+          "low": 34.2,
+          "high": 100
+        },
+        "strictRecall": {
+          "k": 2,
+          "n": 10,
+          "pct": 20,
+          "low": 5.7,
+          "high": 51
+        },
+        "missed": [
+          "amd-q4-gross-margin",
+          "amd-q4-opex",
+          "amd-q4-tax-rate",
+          "amd-q4-sequential",
+          "amd-fy26-data-center",
+          "amd-2027-server-dc",
+          "amd-2027-pc-market",
+          "amd-2027-embedded"
+        ],
+        "spurious": [],
+        "evidenceSideAccuracy": {
+          "k": 2,
+          "n": 2,
+          "pct": 100,
+          "low": 34.2,
+          "high": 100
+        },
+        "missedDetail": [
+          {
+            "id": "amd-q4-gross-margin",
+            "metric": "Q4 2026 non-GAAP gross margin",
+            "direction": "reaffirmed",
+            "sides": {
+              "filing": true,
+              "call": true
+            },
+            "current": "approximately 55%"
+          },
+          {
+            "id": "amd-q4-opex",
+            "metric": "Q4 2026 non-GAAP operating expenses",
+            "direction": "introduced",
+            "sides": {
+              "filing": false,
+              "call": true
+            },
+            "current": "approximately $3.75 billion"
+          },
+          {
+            "id": "amd-q4-tax-rate",
+            "metric": "Q4 2026 non-GAAP effective tax rate",
+            "direction": "reaffirmed",
+            "sides": {
+              "filing": true,
+              "call": true
+            },
+            "current": "13%"
+          },
+          {
+            "id": "amd-q4-sequential",
+            "metric": "Q4 2026 sequential revenue growth",
+            "direction": "introduced",
+            "sides": {
+              "filing": false,
+              "call": true
+            },
+            "current": "approximately 27%, with Data Center up approximately 50% and Client and Gaming down more than 20%"
+          },
+          {
+            "id": "amd-fy26-data-center",
+            "metric": "FY2026 Data Center segment revenue growth",
+            "direction": "introduced",
+            "sides": {
+              "filing": false,
+              "call": true
+            },
+            "current": "full-year segment revenue to more than double from 2025, with growth accelerating in Q4"
+          },
+          {
+            "id": "amd-2027-server-dc",
+            "metric": "2027 server revenue and Data Center mix",
+            "direction": "introduced",
+            "sides": {
+              "filing": false,
+              "call": true
+            },
+            "current": "server revenue to double year over year in 2027 and Data Center to be more than 80% of total revenue"
+          },
+          {
+            "id": "amd-2027-pc-market",
+            "metric": "2027 PC market unit shipments",
+            "direction": "introduced",
+            "sides": {
+              "filing": false,
+              "call": true
+            },
+            "current": "planning for PC market unit shipments to decline by a double-digit percentage"
+          },
+          {
+            "id": "amd-2027-embedded",
+            "metric": "Embedded segment growth",
+            "direction": "introduced",
+            "sides": {
+              "filing": false,
+              "call": true
+            },
+            "current": "strong double-digit annual revenue growth, accelerating next year"
+          }
+        ],
+        "falsePositiveDetail": [],
+        "wrongOnMatched": []
+      },
+      {
+        "company": "MSFT",
+        "status": "done",
+        "gt": 10,
+        "predicted": 6,
+        "matched": 6,
+        "correct": 6,
+        "directionCorrect": 6,
+        "sidesCorrect": 6,
+        "rejectedIds": 0,
+        "precision": {
+          "k": 6,
+          "n": 6,
+          "pct": 100,
+          "low": 61,
+          "high": 100
+        },
+        "recall": {
+          "k": 6,
+          "n": 10,
+          "pct": 60,
+          "low": 31.3,
+          "high": 83.2
+        },
+        "directionAccuracy": {
+          "k": 6,
+          "n": 6,
+          "pct": 100,
+          "low": 61,
+          "high": 100
+        },
+        "strictPrecision": {
+          "k": 6,
+          "n": 6,
+          "pct": 100,
+          "low": 61,
+          "high": 100
+        },
+        "strictRecall": {
+          "k": 6,
+          "n": 10,
+          "pct": 60,
+          "low": 31.3,
+          "high": 83.2
+        },
+        "missed": [
+          "msft-q2-azure",
+          "msft-fy26-capex",
+          "msft-capacity",
+          "msft-m365-cloud"
+        ],
+        "spurious": [],
+        "evidenceSideAccuracy": {
+          "k": 6,
+          "n": 6,
+          "pct": 100,
+          "low": 61,
+          "high": 100
+        },
+        "missedDetail": [
+          {
+            "id": "msft-q2-azure",
+            "metric": "Q2 FY27 Azure revenue growth",
+            "direction": "introduced",
+            "sides": {
+              "filing": false,
+              "call": true
+            },
+            "current": "approximately 37% in constant currency"
+          },
+          {
+            "id": "msft-fy26-capex",
+            "metric": "FY2026 capital spending growth",
+            "direction": "raised",
+            "sides": {
+              "filing": false,
+              "call": true
+            },
+            "current": "total spend to increase sequentially, with the FY26 growth rate now higher than FY25"
+          },
+          {
+            "id": "msft-capacity",
+            "metric": "Azure capacity constraint",
+            "direction": "introduced",
+            "sides": {
+              "filing": false,
+              "call": true
+            },
+            "current": "capacity constrained through at least the end of the fiscal year"
+          },
+          {
+            "id": "msft-m365-cloud",
+            "metric": "Q2 FY27 M365 commercial cloud growth",
+            "direction": "introduced",
+            "sides": {
+              "filing": false,
+              "call": true
+            },
+            "current": "13% to 14% in constant currency"
+          }
+        ],
+        "falsePositiveDetail": [],
+        "wrongOnMatched": []
+      },
+      {
+        "company": "TXN",
+        "status": "done",
+        "gt": 6,
+        "predicted": 4,
+        "matched": 4,
+        "correct": 4,
+        "directionCorrect": 4,
+        "sidesCorrect": 4,
+        "rejectedIds": 0,
+        "precision": {
+          "k": 4,
+          "n": 4,
+          "pct": 100,
+          "low": 51,
+          "high": 100
+        },
+        "recall": {
+          "k": 4,
+          "n": 6,
+          "pct": 66.7,
+          "low": 30,
+          "high": 90.3
+        },
+        "directionAccuracy": {
+          "k": 4,
+          "n": 4,
+          "pct": 100,
+          "low": 51,
+          "high": 100
+        },
+        "strictPrecision": {
+          "k": 4,
+          "n": 4,
+          "pct": 100,
+          "low": 51,
+          "high": 100
+        },
+        "strictRecall": {
+          "k": 4,
+          "n": 6,
+          "pct": 66.7,
+          "low": 30,
+          "high": 90.3
+        },
+        "missed": [
+          "txn-2027-tax-rate",
+          "txn-q4-opex"
+        ],
+        "spurious": [],
+        "evidenceSideAccuracy": {
+          "k": 4,
+          "n": 4,
+          "pct": 100,
+          "low": 51,
+          "high": 100
+        },
+        "missedDetail": [
+          {
+            "id": "txn-2027-tax-rate",
+            "metric": "2027 effective tax rate",
+            "direction": "introduced",
+            "sides": {
+              "filing": false,
+              "call": true
+            },
+            "current": "about 13% to 14%"
+          },
+          {
+            "id": "txn-q4-opex",
+            "metric": "Q4 2026 operating expenses",
+            "direction": "introduced",
+            "sides": {
+              "filing": false,
+              "call": true
+            },
+            "current": "flat to slightly up"
+          }
+        ],
+        "falsePositiveDetail": [],
+        "wrongOnMatched": []
+      },
+      {
+        "company": "AVD",
+        "status": "done",
+        "gt": 8,
+        "predicted": 4,
+        "matched": 4,
+        "correct": 4,
+        "directionCorrect": 4,
+        "sidesCorrect": 4,
+        "rejectedIds": 0,
+        "precision": {
+          "k": 4,
+          "n": 4,
+          "pct": 100,
+          "low": 51,
+          "high": 100
+        },
+        "recall": {
+          "k": 4,
+          "n": 8,
+          "pct": 50,
+          "low": 21.5,
+          "high": 78.5
+        },
+        "directionAccuracy": {
+          "k": 4,
+          "n": 4,
+          "pct": 100,
+          "low": 51,
+          "high": 100
+        },
+        "strictPrecision": {
+          "k": 4,
+          "n": 4,
+          "pct": 100,
+          "low": 51,
+          "high": 100
+        },
+        "strictRecall": {
+          "k": 4,
+          "n": 8,
+          "pct": 50,
+          "low": 21.5,
+          "high": 78.5
+        },
+        "missed": [
+          "avd-q4-prepayments",
+          "avd-2028-run-rate",
+          "avd-new-product-revenue",
+          "avd-axis-savings"
+        ],
+        "spurious": [],
+        "evidenceSideAccuracy": {
+          "k": 4,
+          "n": 4,
+          "pct": 100,
+          "low": 51,
+          "high": 100
+        },
+        "missedDetail": [
+          {
+            "id": "avd-q4-prepayments",
+            "metric": "Q4 2026 prepayment and early pay collections",
+            "direction": "introduced",
+            "sides": {
+              "filing": false,
+              "call": true
+            },
+            "current": "approximately $45 million, against approximately $55 million in Q4 2025"
+          },
+          {
+            "id": "avd-2028-run-rate",
+            "metric": "Annualized revenue run rate by the back half of 2028",
+            "direction": "introduced",
+            "sides": {
+              "filing": false,
+              "call": true
+            },
+            "current": "more than $600 million, approximately 20% above the 2025 goal"
+          },
+          {
+            "id": "avd-new-product-revenue",
+            "metric": "Annualized revenue from new products by 2030",
+            "direction": "reaffirmed",
+            "sides": {
+              "filing": true,
+              "call": true
+            },
+            "current": "$100 million in annualized revenue by 2030"
+          },
+          {
+            "id": "avd-axis-savings",
+            "metric": "Annual savings from the synthesis move to Axis, Alabama",
+            "direction": "introduced",
+            "sides": {
+              "filing": false,
+              "call": true
+            },
+            "current": "at least $4 million a year"
+          }
+        ],
+        "falsePositiveDetail": [],
+        "wrongOnMatched": []
+      },
+      {
+        "company": "PUMP",
+        "status": "done",
+        "gt": 9,
+        "predicted": 4,
+        "matched": 4,
+        "correct": 4,
+        "directionCorrect": 4,
+        "sidesCorrect": 4,
+        "rejectedIds": 0,
+        "precision": {
+          "k": 4,
+          "n": 4,
+          "pct": 100,
+          "low": 51,
+          "high": 100
+        },
+        "recall": {
+          "k": 4,
+          "n": 9,
+          "pct": 44.4,
+          "low": 18.9,
+          "high": 73.3
+        },
+        "directionAccuracy": {
+          "k": 4,
+          "n": 4,
+          "pct": 100,
+          "low": 51,
+          "high": 100
+        },
+        "strictPrecision": {
+          "k": 4,
+          "n": 4,
+          "pct": 100,
+          "low": 51,
+          "high": 100
+        },
+        "strictRecall": {
+          "k": 4,
+          "n": 9,
+          "pct": 44.4,
+          "low": 18.9,
+          "high": 73.3
+        },
+        "missed": [
+          "pump-completions-capex",
+          "pump-megawatts",
+          "pump-2027-capex",
+          "pump-frac-fleets",
+          "pump-2027-weighting"
+        ],
+        "spurious": [],
+        "evidenceSideAccuracy": {
+          "k": 4,
+          "n": 4,
+          "pct": 100,
+          "low": 51,
+          "high": 100
+        },
+        "missedDetail": [
+          {
+            "id": "pump-completions-capex",
+            "metric": "FY2026 completions capital expenditures",
+            "direction": "reaffirmed",
+            "sides": {
+              "filing": true,
+              "call": true
+            },
+            "current": "approximately $125 million to $145 million"
+          },
+          {
+            "id": "pump-megawatts",
+            "metric": "Megawatts deployed",
+            "direction": "reaffirmed",
+            "sides": {
+              "filing": true,
+              "call": true
+            },
+            "current": "250 to 275 megawatts by the end of 2026, more than 500 by early 2028"
+          },
+          {
+            "id": "pump-2027-capex",
+            "metric": "2027 PROPWR capital expenditures",
+            "direction": "introduced",
+            "sides": {
+              "filing": true,
+              "call": true
+            },
+            "current": "expected to increase from 2026 levels"
+          },
+          {
+            "id": "pump-frac-fleets",
+            "metric": "Active frac fleets",
+            "direction": "introduced",
+            "sides": {
+              "filing": true,
+              "call": true
+            },
+            "current": "approximately 13 active fleets maintained through the fourth quarter"
+          },
+          {
+            "id": "pump-2027-weighting",
+            "metric": "Timing of 2027 earnings",
+            "direction": "introduced",
+            "sides": {
+              "filing": true,
+              "call": true
+            },
+            "current": "2027 earnings weighted toward the second half, growth in a stair-step pattern"
+          }
+        ],
+        "falsePositiveDetail": [],
+        "wrongOnMatched": []
+      }
+    ],
+    "items": [
+      {
+        "company": "AMD",
+        "gt": "amd-q4-revenue",
+        "metric": "Q4 2026 revenue",
+        "gtDirection": "reaffirmed",
+        "predDirection": "reaffirmed",
+        "predMetric": "Q4 2026 revenue",
+        "directionCorrect": true,
+        "sidesCorrect": true,
+        "correct": true
+      },
+      {
+        "company": "AMD",
+        "gt": "amd-2027-revenue",
+        "metric": "2027 total revenue growth",
+        "gtDirection": "introduced",
+        "predDirection": "only_in_call",
+        "predMetric": "2027 total revenue growth",
+        "directionCorrect": true,
+        "sidesCorrect": true,
+        "correct": true
+      },
+      {
+        "company": "MSFT",
+        "gt": "msft-q2-revenue",
+        "metric": "Q2 FY27 total revenue",
+        "gtDirection": "introduced",
+        "predDirection": "only_in_call",
+        "predMetric": "Q2 total revenue",
+        "directionCorrect": true,
+        "sidesCorrect": true,
+        "correct": true
+      },
+      {
+        "company": "MSFT",
+        "gt": "msft-q2-cogs",
+        "metric": "Q2 FY27 cost of revenue",
+        "gtDirection": "introduced",
+        "predDirection": "only_in_call",
+        "predMetric": "Q2 COGS",
+        "directionCorrect": true,
+        "sidesCorrect": true,
+        "correct": true
+      },
+      {
+        "company": "MSFT",
+        "gt": "msft-q2-tax-rate",
+        "metric": "Q2 FY27 effective tax rate",
+        "gtDirection": "introduced",
+        "predDirection": "only_in_call",
+        "predMetric": "Q2 effective tax rate",
+        "directionCorrect": true,
+        "sidesCorrect": true,
+        "correct": true
+      },
+      {
+        "company": "MSFT",
+        "gt": "msft-q2-pbp",
+        "metric": "Q2 FY27 Productivity and Business Processes revenue",
+        "gtDirection": "introduced",
+        "predDirection": "only_in_call",
+        "predMetric": "Q2 Productivity and Business Processes revenue",
+        "directionCorrect": true,
+        "sidesCorrect": true,
+        "correct": true
+      },
+      {
+        "company": "MSFT",
+        "gt": "msft-q2-intelligent-cloud",
+        "metric": "Q2 FY27 Intelligent Cloud revenue",
+        "gtDirection": "introduced",
+        "predDirection": "only_in_call",
+        "predMetric": "Q2 Intelligent Cloud revenue",
+        "directionCorrect": true,
+        "sidesCorrect": true,
+        "correct": true
+      },
+      {
+        "company": "MSFT",
+        "gt": "msft-q2-mpc",
+        "metric": "Q2 FY27 More Personal Computing revenue",
+        "gtDirection": "introduced",
+        "predDirection": "only_in_call",
+        "predMetric": "Q2 More Personal Computing revenue",
+        "directionCorrect": true,
+        "sidesCorrect": true,
+        "correct": true
+      },
+      {
+        "company": "TXN",
+        "gt": "txn-q4-revenue",
+        "metric": "Q4 2026 revenue",
+        "gtDirection": "reaffirmed",
+        "predDirection": "reaffirmed",
+        "predMetric": "Q4 2026 revenue",
+        "directionCorrect": true,
+        "sidesCorrect": true,
+        "correct": true
+      },
+      {
+        "company": "TXN",
+        "gt": "txn-q4-eps",
+        "metric": "Q4 2026 earnings per share",
+        "gtDirection": "reaffirmed",
+        "predDirection": "reaffirmed",
+        "predMetric": "Q4 2026 earnings per share",
+        "directionCorrect": true,
+        "sidesCorrect": true,
+        "correct": true
+      },
+      {
+        "company": "TXN",
+        "gt": "txn-q4-tax-rate",
+        "metric": "Q4 2026 effective tax rate",
+        "gtDirection": "introduced",
+        "predDirection": "only_in_call",
+        "predMetric": "Q4 2026 effective tax rate",
+        "directionCorrect": true,
+        "sidesCorrect": true,
+        "correct": true
+      },
+      {
+        "company": "TXN",
+        "gt": "txn-2026-capex",
+        "metric": "2026 capital expenditures",
+        "gtDirection": "reaffirmed",
+        "predDirection": "reaffirmed",
+        "predMetric": "2026 capital expenditures",
+        "directionCorrect": true,
+        "sidesCorrect": true,
+        "correct": true
+      },
+      {
+        "company": "AVD",
+        "gt": "avd-fy26-revenue",
+        "metric": "FY2026 revenue",
+        "gtDirection": "lowered",
+        "predDirection": "lowered",
+        "predMetric": "full-year revenue",
+        "directionCorrect": true,
+        "sidesCorrect": true,
+        "correct": true
+      },
+      {
+        "company": "AVD",
+        "gt": "avd-fy26-ebitda",
+        "metric": "FY2026 adjusted EBITDA",
+        "gtDirection": "lowered",
+        "predDirection": "lowered",
+        "predMetric": "full-year adjusted EBITDA",
+        "directionCorrect": true,
+        "sidesCorrect": true,
+        "correct": true
+      },
+      {
+        "company": "AVD",
+        "gt": "avd-q4-sales",
+        "metric": "Q4 2026 net sales",
+        "gtDirection": "introduced",
+        "predDirection": "only_in_call",
+        "predMetric": "Q4 net sales",
+        "directionCorrect": true,
+        "sidesCorrect": true,
+        "correct": true
+      },
+      {
+        "company": "AVD",
+        "gt": "avd-q4-ebitda",
+        "metric": "Q4 2026 adjusted EBITDA",
+        "gtDirection": "introduced",
+        "predDirection": "only_in_call",
+        "predMetric": "Q4 adjusted EBITDA",
+        "directionCorrect": true,
+        "sidesCorrect": true,
+        "correct": true
+      },
+      {
+        "company": "PUMP",
+        "gt": "pump-fy26-capex",
+        "metric": "FY2026 total capital expenditures",
+        "gtDirection": "reaffirmed",
+        "predDirection": "reaffirmed",
+        "predMetric": "full-year 2026 capital expenditures",
+        "directionCorrect": true,
+        "sidesCorrect": true,
+        "correct": true
+      },
+      {
+        "company": "PUMP",
+        "gt": "pump-propwr-capex",
+        "metric": "FY2026 PROPWR capital expenditures",
+        "gtDirection": "narrowed",
+        "predDirection": "narrowed",
+        "predMetric": "PROPWR 2026 capital expenditures",
+        "directionCorrect": true,
+        "sidesCorrect": true,
+        "correct": true
+      },
+      {
+        "company": "PUMP",
+        "gt": "pump-per-mw",
+        "metric": "Capital cost per megawatt",
+        "gtDirection": "reaffirmed",
+        "predDirection": "reaffirmed",
+        "predMetric": "capital cost per megawatt",
+        "directionCorrect": true,
+        "sidesCorrect": true,
+        "correct": true
+      },
+      {
+        "company": "PUMP",
+        "gt": "pump-force-buyout",
+        "metric": "FORCE electric fleet buyout costs",
+        "gtDirection": "reaffirmed",
+        "predDirection": "reaffirmed",
+        "predMetric": "FORCE electric fleet buyout costs",
+        "directionCorrect": true,
+        "sidesCorrect": true,
+        "correct": true
+      }
+    ]
+  }
+}

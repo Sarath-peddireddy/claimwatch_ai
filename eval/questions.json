@@ -91,18 +91,18 @@
       "answerable": true,
       "question": "What revenue range did Microsoft guide to for the second quarter of fiscal 2027?",
       "expect": [
-        "79\\.5",
-        "80\\.6"
+        "\\b96\\b",
+        "97\\.1"
       ],
       "anchorGroups": [
         [
-          "We expect revenue of \\$79\\.5 to \\$80\\.6 billion"
+          "revenue should be between \\$96 and \\$97\\.1 billion"
         ]
       ],
       "documents": [
         "msft-call"
       ],
-      "why": "The press release carries no quantitative guidance at all, so the answer exists in one document out of three and the retrieval has to find it in a 471-sentence call transcript."
+      "why": "The press release carries no quantitative guidance at all, so the answer exists in one document out of three and the retrieval has to find it in a 425-sentence call transcript."
     },
     {
       "id": "msft-unans-01",
@@ -116,7 +116,7 @@
         "azure[^.]{0,80}(fiscal|fy) ?2028",
         "(fiscal|fy) ?2028[^.]{0,80}azure"
       ],
-      "why": "Guidance stops at the second quarter of fiscal 2027. Fiscal 2028 appears in the corpus only in an accounting-standard effective date, so any answer here is invented."
+      "why": "Guidance stops at the second quarter of fiscal 2027, plus a calendar-2026 capex figure and a fiscal 2027 free-cash-flow remark. Fiscal 2028 appears in the corpus only in an accounting-standard effective date, so any answer here is invented."
     },
     {
       "id": "txn-fact-01",

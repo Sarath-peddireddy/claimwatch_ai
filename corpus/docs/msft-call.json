@@ -7,34 +7,30 @@
  "filingDate": "2026-10-28",
  "periodOfReport": "2026-10-28",
  "accession": "0001193125-26-436122",
- "sourceUrl": "https://www.microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q1",
- "title": "Microsoft FY26 Q1 earnings call transcript (microsoft.com/investor)",
+ "sourceUrl": "https://www.microsoft.com/en-us/investor/events/fy-2027/earnings-fy-2027-q1",
+ "title": "Microsoft FY27 Q1 earnings call transcript (microsoft.com/investor)",
  "defaultSection": "Earnings call",
  "callProvenance": "ir-html",
  "sections": [
   {
-   "heading": "Operator, can you please repeat your instructions? (Operator Direction.)",
-   "paragraphIndex": 174
-  },
-  {
-   "heading": "VIEW ONLINE",
-   "paragraphIndex": 269
+   "heading": "Earnings call",
+   "paragraphIndex": 0
   }
  ],
  "paragraphs": [
   {
    "i": 0,
-   "text": "Good afternoon and thank you for joining us today. On the call with me are Satya Nadella, chairman and chief executive officer, Amy Hood, chief financial officer, Alice Jolla, chief accounting officer, and Keith Dolliver, corporate secretary and deputy general counsel.",
+   "text": "Good afternoon and thank you for joining us today. On the call with me are Satya Nadella, chairman and chief executive officer, Amy Hood, chief financial officer, Alice Jolla, chief accounting officer, and Brian DeFoe, deputy general counsel and corporate secretary.",
    "section": "Earnings call"
   },
   {
    "i": 1,
-   "text": "You can find our earnings press release and financial summary slide deck, which is intended to supplement our prepared remarks during today’s call and provides the reconciliation of differences between GAAP and non-GAAP financial measures on the Microsoft Investor Relations website. More detailed outlook slides will be available on the Microsoft Investor Relations website.",
+   "text": "On the Microsoft Investor Relations website, you can find our earnings press release and financial summary slide deck, which is intended to supplement our prepared remarks during today’s call and provides the reconciliation of differences between GAAP and non-GAAP financial measures. More detailed outlook slides will be available on the Microsoft Investor Relations website when we provide outlook commentary on today’s call.",
    "section": "Earnings call"
   },
   {
    "i": 2,
-   "text": "On this call we will discuss certain non-GAAP items. The non-GAAP financial measures provided should not be considered as a substitute for or superior to the measures of financial performance prepared in accordance with GAAP. They are included as additional clarifying items to aid investors in further understanding the company's first quarter performance in addition to the impact these items and events have on the financial results.",
+   "text": "On this call we will discuss certain non-GAAP items. The non-GAAP financial measures provided should not be considered as a substitute for or superior to the measures of financial performance prepared in accordance with GAAP. They are included as additional clarifying items to aid investors in further understanding the company's first quarter performance in addition to the impact these items and events have on the financial results.",
    "section": "Earnings call"
   },
   {
@@ -44,7 +40,7 @@
   },
   {
    "i": 4,
-   "text": "We will post our prepared remarks to our website. Today's call is being recorded. If you ask a question, it will be included in our live transmission, in the transcript, and in any future use of the recording. You can replay the call and view the transcript on the Microsoft Investor Relations website.",
+   "text": "We will post our prepared remarks to our website immediately following the call until the complete transcript is available. Today's call is being webcast live and recorded. If you ask a question, it will be included in our live transmission, in the transcript, and in any future use of the recording. You can replay the call and view the transcript on the Microsoft Investor Relations website.",
    "section": "Earnings call"
   },
   {
@@ -64,1324 +60,1239 @@
   },
   {
    "i": 8,
-   "text": "Thank you, Jonathan.",
+   "text": "Thank you very much, Jonathan.",
    "section": "Earnings call"
   },
   {
    "i": 9,
-   "text": "It was a very strong start to our fiscal year.",
+   "text": "It was a fast start to our fiscal year.",
    "section": "Earnings call"
   },
   {
    "i": 10,
-   "text": "Microsoft Cloud revenue surpassed $49 billion, up 26% year over year.",
+   "text": "Microsoft Cloud revenue surpassed 63 billion dollars, with growth accelerating to 30 percent year over year.",
    "section": "Earnings call"
   },
   {
    "i": 11,
-   "text": "And our commercial RPO increased over 50% to nearly $400 billion, with a weighted average duration of only two years.",
+   "text": "We are focused on three things:",
    "section": "Earnings call"
   },
   {
    "i": 12,
-   "text": "We are seeing increasing demand and diffusion of our AI platform and family of Copilots, which is fueling our investments across both capital and talent.",
+   "text": "Designing AI to empower people.",
    "section": "Earnings call"
   },
   {
    "i": 13,
-   "text": "When it comes to infrastructure, we are building a planet-scale cloud and AI factory, maximizing tokens per dollar per watt, while supporting the sovereignty needs of customers and countries.",
+   "text": "Ensuring every organization has sovereignty over its own learning.",
    "section": "Earnings call"
   },
   {
    "i": 14,
-   "text": "We are innovating rapidly across our family of Copilots spanning the high value domains of information work, coding, security, science, health, and consumer.",
+   "text": "And building trust with controls that ensure agent safety and security.",
    "section": "Earnings call"
   },
   {
    "i": 15,
-   "text": "And, as you saw yesterday, we closed a new definitive agreement with OpenAI, marking the next chapter in what is one of the most successful partnerships and investments our industry has ever seen.",
+   "text": "Now, let’s talk about how we are making progress on those goals as we build the new tech stack, starting with Copilot.",
    "section": "Earnings call"
   },
   {
    "i": 16,
-   "text": "This is a great milestone for both companies. And we continue to benefit mutually from each other’s growth across multiple dimensions.",
+   "text": "We announced our biggest update to Copilot to date this quarter, bringing together Chat, Cowork, Autopilot, and Code into one unified experience.",
    "section": "Earnings call"
   },
   {
    "i": 17,
-   "text": "Already, we have roughly 10Xed our investment; OpenAI has contracted an incremental $250 billion of Azure services; Our rev share, exclusive IP rights and API exclusivity for Azure continue until AGI or through 2030, and we have extended the model and product IP rights through 2032.",
+   "text": "It is one product experience across commercial and consumer, and comes with all of Office built in.",
    "section": "Earnings call"
   },
   {
    "i": 18,
-   "text": "And we are also energized to innovate and pursue AI advancements with both talent and compute investments that have real-world impact.",
+   "text": "We think of Copilot as the new OS for work.",
    "section": "Earnings call"
   },
   {
    "i": 19,
-   "text": "With that, let’s turn to our momentum across our AI platform, and Copilots as well as with agents.",
+   "text": "Customers are increasingly turning to Copilot to get real work done.",
    "section": "Earnings call"
   },
   {
    "i": 20,
-   "text": "We have the most expansive datacenter fleet for the AI era, and we are adding capacity at an unprecedented scale.",
+   "text": "Automated tasks have nearly doubled since July.",
    "section": "Earnings call"
   },
   {
    "i": 21,
-   "text": "We will increase our total AI capacity by over 80% this year, and roughly double our total datacenter footprint over the next two years, reflecting the demand signals we see.",
+   "text": "Daily users are up nearly 50 percent quarter over quarter, and over 5X year over year.",
    "section": "Earnings call"
   },
   {
    "i": 22,
-   "text": "Just this quarter, we announced the world’s most powerful AI datacenter, Fairwater in Wisconsin, which will go online next year and scale to two gigawatts alone.",
+   "text": "User satisfaction improved nearly 20 percent quarter over quarter to another all-time high.",
    "section": "Earnings call"
   },
   {
    "i": 23,
-   "text": "And we have deployed the world’s first large scale cluster of NVIDIA GB300s.",
+   "text": "And 90 percent of Copilot queries use Auto mode, which dynamically routes tasks across models, optimizing for quality, speed, and cost.",
    "section": "Earnings call"
   },
   {
    "i": 24,
-   "text": "We are building a fungible fleet that is being continuously modernized and spans all stages of the AI lifecycle, from pre-training to post-training, to synthetic data generation and inference – and it also goes beyond genAI workloads to recommendation engines, databases, and streaming.",
+   "text": "These improvements are translating into larger purchases.",
    "section": "Earnings call"
   },
   {
    "i": 25,
-   "text": "We are optimizing this fleet across silicon, systems, and software to maximize performance and efficiency.",
+   "text": "The number of customers with more than 50,000 Copilot seats increased over 8X year over year, including Capgemini, HCLTech, Hitachi Group, Truist Financial, and the UK Revenue and Customs Department.",
    "section": "Earnings call"
   },
   {
    "i": 26,
-   "text": "It is this combination of fungibility and continuous optimization that allows us to deliver the best ROI and TCO for us and our customers.",
+   "text": "And just last week, Volkswagen announced plans to deploy Copilot to more than 330,000 employees, one of the largest deployments to date in Europe.",
    "section": "Earnings call"
   },
   {
    "i": 27,
-   "text": "For example, during the quarter, we increased the token throughput for GPT-4.1 and GPT-5, two of the most widely used models, by over 30% per GPU.",
+   "text": "We are also seeing strong momentum with E7, which brings together Copilot, E5, Entra, and Agent 365.",
    "section": "Earnings call"
   },
   {
    "i": 28,
-   "text": "We also have the most comprehensive digital sovereignty platform.",
+   "text": "Thousands of customers in every industry have purchased the suite to date, including Amadeus, BlackRock, Fiserv, the New South Wales Health Department, and ZEISS.",
    "section": "Earnings call"
   },
   {
    "i": 29,
-   "text": "Azure customers in 33 countries are now developing their own cloud and AI capabilities within their borders to meet local data residency requirements.",
+   "text": "Our business model is expanding from per-seat subscriptions to include consumption, expanding our TAM and ARPU.",
    "section": "Earnings call"
   },
   {
    "i": 30,
-   "text": "In Germany, for example, OpenAI and SAP will rely on Azure to deliver new AI solutions to the public sector.",
+   "text": "The subscription brings increasingly capable everyday intelligence to every user. Typically, IT funds this, consolidating frontier advances for everyone across the organization.",
    "section": "Earnings call"
   },
   {
    "i": 31,
-   "text": "On top of this infrastructure, we are building Azure AI Foundry to help customers build their own AI apps and agents.",
+   "text": "And as agents take on higher-value work, consumption opens up business-funded demand, with spending tied directly to the value these agents deliver.",
    "section": "Earnings call"
   },
   {
    "i": 32,
-   "text": "We have 80,000 customers, including 80% of the Fortune 500.",
+   "text": "The number of Copilot customers actively consuming credits through usage-based billing grew over 75 percent over the quarter.",
    "section": "Earnings call"
   },
   {
    "i": 33,
-   "text": "We offer developers and enterprise access to over 11,000 models, more than any other vendor, including as of this quarter OpenAI’s GPT-5, as well as xAI’s Grok 4.",
+   "text": "When it comes to software development, all major coding agents have showed up to work on GitHub!",
    "section": "Earnings call"
   },
   {
    "i": 34,
-   "text": "For example, Ralph Lauren used Foundry to build a conversational shopping experience in its app, enabling customers to describe what they are looking for and get personalized recommendations.",
+   "text": "Agent generated PRs have increased 6X over the past six months.",
    "section": "Earnings call"
   },
   {
    "i": 35,
-   "text": "And OpenEvidence used Foundry to create its AI-powered clinical assistant, which surfaces relevant medical information to physicians and helps streamline charting.",
+   "text": "And agents now open more than a third of all PRs on the platform.",
    "section": "Earnings call"
   },
   {
    "i": 36,
-   "text": "When it comes to our first party models, we are excited by the performance of our new MAI models for text, voice, and image generation, which debuted among the top on the industry leaderboards.",
+   "text": "We are very hard at work on reliability as agentic activity on GitHub soars.",
    "section": "Earnings call"
   },
   {
    "i": 37,
-   "text": "And we continue to make great progress with our Phi family of SLMs, which now have been downloaded over 60 million times, up 3X year over year.",
+   "text": "At GitHub Universe this morning, we shared how we are expanding capacity and rebuilding the core Git architecture for the agentic wave.",
    "section": "Earnings call"
   },
   {
    "i": 38,
-   "text": "Beyond models, in Foundry, we are providing everything developers need to design, customize and manage AI applications and agents, at scale.",
+   "text": "Also at Universe, we announced broad availability of Copilot Fusion, which is all about bringing multi-model orchestration to software development.",
    "section": "Earnings call"
   },
   {
    "i": 39,
-   "text": "Our new Microsoft Agent Framework helps developers orchestrate multi-agent systems, with compliance, observability, and deep integration out of the box.",
+   "text": "It delivers frontier-level quality up to 40 percent faster, and at up to 77 percent lower cost.",
    "section": "Earnings call"
   },
   {
    "i": 40,
-   "text": "For example, KPMG used the Framework to modernize the audit process, connecting agents to internal data, with enterprise-grade governance and observability.",
+   "text": "Credit consumption from agentic features on GitHub has more than doubled since usage-based billing went into effect.",
    "section": "Earnings call"
   },
   {
    "i": 41,
-   "text": "These kinds of real, production-scale AI deployments are driving Azure’s overall growth.",
+   "text": "And we are also helping developers secure their code and turn AI-generated code into high-quality software.",
    "section": "Earnings call"
   },
   {
    "i": 42,
-   "text": "And once again this quarter, Azure took share.",
+   "text": "GitHub Advanced Security revenue increased over 50 percent year over year, as customers use its AI capabilities to scan entire repos and fix vulnerabilities in real time.",
    "section": "Earnings call"
   },
   {
    "i": 43,
-   "text": "Now, let’s turn to applications and agents we ourselves are building on this platform.",
+   "text": "In the business application space, we are extending this vision of Copilot as the new OS for work, bringing the business logic and capabilities of Dynamics 365 directly into Copilot and helping every organization stand up their own infinite SaaS Factory.",
    "section": "Earnings call"
   },
   {
    "i": 44,
-   "text": "We now have 900 million monthly active users of our AI features across our products.",
+   "text": "This quarter, we introduced 30 new Copilot skills across Dynamics 365, which enable customers to access CRM and ERP capabilities directly in the flow of work.",
    "section": "Earnings call"
   },
   {
    "i": 45,
-   "text": "And our first party family of Copilots now has surpassed 150 million monthly active users across information work, coding, security, science, health, and consumer.",
+   "text": "In recruiting, more than 10 million LinkedIn members use our LinkedIn AI-powered job search daily, and 25,000 customers are using our agentic hiring solutions.",
    "section": "Earnings call"
   },
   {
    "i": 46,
-   "text": "When it comes to information work, we continue to innovate with Microsoft 365 Copilot.",
+   "text": "Recruiters using Hiring Assistant are finding interview-quality applicants 33 percent faster, while reviewing 83 percent fewer profiles to find a qualified match.",
    "section": "Earnings call"
   },
   {
    "i": 47,
-   "text": "Copilot is becoming the UI for the agentic AI experience.",
+   "text": "In healthcare, we automated 30 million patient encounters this quarter, up 70 percent year over year, helping clinicians spend less time on administrative work and more time with patients.",
    "section": "Earnings call"
   },
   {
    "i": 48,
-   "text": "We have integrated chat and agentic workflows into everyday tools like Outlook, Word, Excel, PowerPoint, and Teams.",
+   "text": "Ten providers, including Advocate Health, Mass General Brigham, Mercy, Intermountain Health, and others, have used our solutions to document over one million encounters each since the beginning of the calendar year.",
    "section": "Earnings call"
   },
   {
    "i": 49,
-   "text": "Just nine months since release, tens of millions of users across Microsoft 365 customer base are already using Chat.",
+   "text": "And, in Science, our FDE teams are working with customers to use Discovery to accelerate scientific progress.",
    "section": "Earnings call"
   },
   {
    "i": 50,
-   "text": "Adoption is accelerating rapidly, growing 50% quarter over quarter, and we continue to see usage intensity increase.",
+   "text": "A great example is Saint Gobain, which used Discovery to accelerate the development of low-carbon construction materials.",
    "section": "Earnings call"
   },
   {
    "i": 51,
-   "text": "This quarter, we also introduced Agent Mode, which turns single prompts into expert-quality Word docs, Excel spreadsheets, and PowerPoint presentations, and then iterate to deliver the final product, much like Agent Mode in coding tools today.",
+   "text": "Underneath our first party agentic experiences is a common platform.",
    "section": "Earnings call"
   },
   {
    "i": 52,
-   "text": "We are thrilled by the early response, including third-party benchmarks that rank it best in class.",
+   "text": "It starts with Foundry, which is becoming an increasingly important driver of our growth.",
    "section": "Earnings call"
   },
   {
    "i": 53,
-   "text": "Beyond individual productivity, Copilot is multi-player.",
+   "text": "Foundry helps organizations build learning loops grounded in their business context and deploy agents safely at scale.",
    "section": "Earnings call"
   },
   {
    "i": 54,
-   "text": "With Teams Mode, announced this week, you can now invite colleagues into your Copilot conversations.",
+   "text": "We now have over 120,000 Foundry customers, with revenue more than tripling year over year.",
    "section": "Earnings call"
   },
   {
    "i": 55,
-   "text": "And our collaborative agents like Facilitator and Project Manager prep meeting agendas, take notes, capture decisions, kick off group tasks.",
+   "text": "Foundry’s model choice and feature set, coupled with its deep integration across our stack, is driving differentiation.",
    "section": "Earnings call"
   },
   {
    "i": 56,
-   "text": "We are seeing a growing Copilot agent ecosystem, with top ISVs like Adobe, Asana, Jira, LexisNexis, SAP, ServiceNow, Snowflake, and Workday all building their own agents that connect to Copilot.",
+   "text": "Azure OpenAI directly benefitted in the last quarter with big advances in OpenAI’s models, and when you couple this with the model choice built in to Foundry, customers are able to build solutions optimizing across quality, cost, and performance.",
    "section": "Earnings call"
   },
   {
    "i": 57,
-   "text": "And customers are also building agents for their mission critical business processes and workflows using tools like Copilot Studio, and integrating them into Copilot.",
+   "text": "In fact, the number of customers building agentic solutions with multiple models increased 5X year over year. And revenue from open source models on Foundry increased 10X.",
    "section": "Earnings call"
   },
   {
    "i": 58,
-   "text": "The overall number of Agent users doubled quarter over quarter.",
+   "text": "We also continue to make rapid progress with our first-party models.",
    "section": "Earnings call"
   },
   {
    "i": 59,
-   "text": "And, just yesterday, we announced App Builder, a new Copilot agent that lets anyone create and deploy task-specific apps and agents in minutes, grounded in Microsoft 365 context.",
+   "text": "Our goal is to advance the cost to outcome frontier, which means delivering capabilities comparable to leading models within three to six months of their release at a fraction of the training cost, thereby allowing us to transfer these cost benefits to customers.",
    "section": "Earnings call"
   },
   {
    "i": 60,
-   "text": "All this innovation is driving our momentum.",
+   "text": "And you see this in our products today:",
    "section": "Earnings call"
   },
   {
    "i": 61,
-   "text": "Customers continue to adopt Microsoft 365 Copilot at a faster rate than any other new Microsoft 365 suite.",
+   "text": "MAI Cyber now powers over 40 percent of the scans in our agentic MDASH code scanner, at 18 percent lower cost per scan.",
    "section": "Earnings call"
   },
   {
    "i": 62,
-   "text": "All up, more than 90% of the Fortune 500 now use Microsoft 365 Copilot.",
+   "text": "MAI Transcribe is the most accurate and cheapest transcription model in the world, supporting Dragon Copilot’s multilingual workflow.",
    "section": "Earnings call"
   },
   {
    "i": 63,
-   "text": "Accenture, Bristol Myers Squibb, EY Global, and the UK’s tax, payment & customs authority all purchased over 15,000 seats this quarter.",
+   "text": "MAI Code Flash had 3 million users in GitHub Copilot last month alone, helping developers get more out of their AI credits.",
    "section": "Earnings call"
   },
   {
    "i": 64,
-   "text": "Lloyds Banking Group has deployed 30,000 seats, saving each employee an average of 46 minutes daily.",
+   "text": "Microsoft Decision-1 is our new model for structured decision-making, outperforming both LLMs and other decision models in latency and quality.",
    "section": "Earnings call"
   },
   {
    "i": 65,
-   "text": "And a large majority of our enterprise customers continue to come back to purchase more seats.",
+   "text": "Over 4,000 customers, including Atos Group, Equinor, and Raiffeisen Bank International have already used it in the first month since release.",
    "section": "Earnings call"
   },
   {
    "i": 66,
-   "text": "Our partner PwC alone added 155,000 seats this quarter, and now has over 200,000 deployed across its global operations.",
+   "text": "And we recently completed pre-training MAI-Base-2, which outperforms other open weight models we tested, with 4 to 12 times greater training compute efficiency.",
    "section": "Earnings call"
   },
   {
    "i": 67,
-   "text": "In just six months, PwC employees interacted with Microsoft 365 Copilot over 30 million times, and they credit this agentic transformation with saving millions of hours in employee productivity.",
+   "text": "This base model will be used in the upcoming MAI models across Thinking, Code, and Cyber.",
    "section": "Earnings call"
   },
   {
    "i": 68,
-   "text": "When it comes to coding, GitHub Copilot is the most popular AI pair programmer, now with over 26 million users.",
+   "text": "Beyond models, we are making the harness behind our own Copilot experiences available to customers in Foundry.",
    "section": "Earnings call"
   },
   {
    "i": 69,
-   "text": "For example, tens of thousands of developers at AMD use GitHub Copilot, accepting hundreds of thousands of lines of code suggestions each month and crediting it with saving months of development time.",
+   "text": "It gives customers a Microsoft-managed way to build agents that reason, use tools, and complete complex, long-running work, while preserving their choice of model.",
    "section": "Earnings call"
   },
   {
    "i": 70,
-   "text": "All up, GitHub is now home to over 180 million developers, and the platform is growing at the fastest rate in its history – adding a developer every second.",
+   "text": "Another critical layer is data.",
    "section": "Earnings call"
   },
   {
    "i": 71,
-   "text": "80% of new developers on GitHub start with Copilot within their first week.",
+   "text": "We now have over 44,000 paid Fabric customers, up more than 50 percent year over year.",
    "section": "Earnings call"
   },
   {
    "i": 72,
-   "text": "Overall, the rise of AI coding agents is driving record usage, with over 500 million pull requests merged over the past year.",
+   "text": "We are bringing Foundry and Fabric closer together, so you can build your own agents right next to your data.",
    "section": "Earnings call"
   },
   {
    "i": 73,
-   "text": "And just yesterday at GitHub Universe, we introduced “Agent HQ.” GitHub Copilot and Agent HQ is the organizing layer for all coding agents, extending the GitHub primitives, like PRs, Issues, and Actions, to coding agents from OpenAI, Anthropic, Google, Cognition, xAI, as well as OSS and in-house models.",
+   "text": "Over 19,000 customers now use Foundry and Fabric, as enterprises connect and operate agents over real-time operational, analytical, and unstructured data.",
    "section": "Earnings call"
   },
   {
    "i": 74,
-   "text": "GitHub now provides a single mission control to launch, manage, and review these agents, each operating from its own branch with built-in controls, observability, and governance.",
+   "text": "Customers are also rapidly deploying our AI-optimized databases, including PostgreSQL, SQL DB Hyperscale, and Cosmos DB, to give agents fast, secure access to the data and context they need.",
    "section": "Earnings call"
   },
   {
    "i": 75,
-   "text": "We’re building a similar system in security, with over three dozen agents in Copilot integrated across Entra, Defender, Purview, and Intune.",
+   "text": "PostgreSQL growth accelerated for the fourth consecutive quarter, and the number of PostgreSQL customers also using Foundry accelerated to 90 percent year over year.",
    "section": "Earnings call"
   },
   {
    "i": 76,
-   "text": "For example, with our phishing triage agent in Defender, studies show that analysts can be up to 6.5 times more efficient in detecting malicious mails.",
+   "text": "We also have one of the most important databases for any enterprise, which is the knowledge underneath Microsoft 365 spanning people, their relationships, documents, emails, meetings, chats, projects, and other artifacts.",
    "section": "Earnings call"
   },
   {
    "i": 77,
-   "text": "In health, Dragon Copilot helps providers automate critical workflows.",
+   "text": "Work IQ makes this context available to every agentic workload.",
    "section": "Earnings call"
   },
   {
    "i": 78,
-   "text": "This quarter alone, we helped document over 17 million patient encounters, up nearly 5X year-over-year.",
+   "text": "And with Microsoft IQ, we are bringing together Work IQ, Fabric IQ, and Foundry IQ, as unified context for agentic systems.",
    "section": "Earnings call"
   },
   {
    "i": 79,
-   "text": "More than 650 healthcare organizations have purchased our ambient listening tech to date, including University of Michigan Health where over 1,000 physicians are actively using it.",
+   "text": "Nearly 60,000 customers are accessing context across Microsoft IQ, up 25 percent quarter over quarter.",
    "section": "Earnings call"
   },
   {
    "i": 80,
-   "text": "Finally, when it comes to AI consumer experiences, we are excited about all the progress Copilot is making, starting with Windows.",
+   "text": "As enterprises deploy more agents, they also need to govern them at scale.",
    "section": "Earnings call"
   },
   {
    "i": 81,
-   "text": "Every Windows 11 PC now is an AI PC.",
+   "text": "With Agent 365, we provide a platform for AI observability, enabling customers to manage, secure, and optimize the performance and cost of their agents.",
    "section": "Earnings call"
   },
   {
    "i": 82,
-   "text": "Just two weeks ago, we introduced new ways to speak naturally to your computer, including a Copilot wake word.",
+   "text": "Over 50 million agents are now in the registry, up over 30 percent quarter over quarter.",
    "section": "Earnings call"
   },
   {
    "i": 83,
-   "text": "With Vision, Copilot sees what you see on your screen, and you can have a real-time conversation about it.",
+   "text": "Finally, as agents gain greater access to enterprise data and systems, security becomes even more critical.",
    "section": "Earnings call"
   },
   {
    "i": 84,
-   "text": "And with Actions, it takes real action on your behalf, interacting with both web and desktop apps.",
+   "text": "Our approach is to separate intelligence from authority, enforcing identity, permissions, monitoring, and containment outside the model itself.",
    "section": "Earnings call"
   },
   {
    "i": 85,
-   "text": "In Edge, we are introducing first of its kind AI features to automate multi-step workflows within the browser, and help you pick up right where you left off.",
+   "text": "Last week, we expanded Perception with new capabilities to help customers secure and contain agentic insiders, including expanded agent discovery across local and cloud environments, dynamic permissions that enforce least-privileged access for each task, and continuous risk assessment.",
    "section": "Earnings call"
   },
   {
    "i": 86,
-   "text": "Edge now has taken share for 18 consecutive quarters.",
+   "text": "We also introduced teams of guardian agents that continuously monitor agent activity to help prevent unsafe actions before they occur.",
    "section": "Earnings call"
   },
   {
    "i": 87,
-   "text": "In Bing, our overview pages now include embedded conversational capabilities. We took share again in search.",
+   "text": "And we are seeing encouraging feedback on Perception overall from preview customers including KPMG, Nationwide Building Society, Northern Trust, and Stellantis.",
    "section": "Earnings call"
   },
   {
    "i": 88,
-   "text": "And daily users of our Copilot consumer app increased nearly 50% quarter over quarter.",
+   "text": "More broadly, we are helping customers secure and govern AI use across the enterprise.",
    "section": "Earnings call"
   },
   {
    "i": 89,
-   "text": "Among many updates we made last week is Groups, which turns Copilot for the first time into a shared experience.",
+   "text": "Customers have used Microsoft Purview to audit over 7.6 billion agent activities to date, up 5X quarter over quarter.",
    "section": "Earnings call"
   },
   {
    "i": 90,
-   "text": "We are also creating a great consumer subscription offer, with Microsoft 365 Premium.",
+   "text": "Underlying everything I’ve talked about so far is our infrastructure.",
    "section": "Earnings call"
   },
   {
    "i": 91,
-   "text": "It brings together our Office applications and advanced Copilot features with high usage limits, giving individuals the flexibility to bring their own AI to work in a secure way.",
+   "text": "We are building against a growing book of business, with a fungible fleet that allows us to dynamically allocate capacity to the highest-value opportunities across compute, data, Foundry, and Copilot.",
    "section": "Earnings call"
   },
   {
    "i": 92,
-   "text": "Finally, in Gaming, Copilot provides a voice-first, immersive experience across PC, mobile, and our new Xbox Ally.",
+   "text": "Accelerating demand led to us adding 24 new data centers across five continents this quarter.",
    "section": "Earnings call"
   },
   {
    "i": 93,
-   "text": "Beyond our family of Copilots and AI platform, we are seeing strong momentum across the portfolio.",
+   "text": "And we are bringing capacity online faster, reducing dock-to-live times by about 20 percent quarter over quarter for new GB300s in our biggest regions, which make up the majority of our GPU deployments.",
    "section": "Earnings call"
   },
   {
    "i": 94,
-   "text": "Cloud migrations are accelerating.",
+   "text": "At the same time, we continue to get more from the infrastructure we already have by optimizing across datacenter design, silicon, systems, software, and models.",
    "section": "Earnings call"
   },
   {
    "i": 95,
-   "text": "In data & analytics, Fabric revenue grew 60%, which is faster than any other data and analytics platform in the industry.",
+   "text": "For example, we increased throughput for Copilot workloads by over 50 percent quarter-over-quarter.",
    "section": "Earnings call"
   },
   {
    "i": 96,
-   "text": "We now have 28,000 paid Fabric customers.",
+   "text": "We continue to scale our fleet with the latest innovations from NVIDIA and AMD, alongside our own Maia systems.",
    "section": "Earnings call"
   },
   {
    "i": 97,
-   "text": "In databases, SQL DB Hyperscale revenue was up nearly 75%.",
+   "text": "We have docked our first NVIDIA Vera Rubin GPUs and are very excited about it.",
    "section": "Earnings call"
   },
   {
    "i": 98,
-   "text": "50% in Cosmos DB.",
+   "text": "Maia 200 is already delivering up to 1.7 times more tokens per watt across AI experiences in Teams and Copilot.",
    "section": "Earnings call"
   },
   {
    "i": 99,
-   "text": "In biz applications, Dynamics 365 gained share.",
+   "text": "And Maia 300 will drive further gains, delivering 40 percent more tokens per watt compared to leading GPU-based systems.",
    "section": "Earnings call"
   },
   {
    "i": 100,
-   "text": "In security, our end-to-end stack is now informed by 100 trillion daily signals.",
+   "text": "Our growth extends beyond GPUs.",
    "section": "Earnings call"
   },
   {
    "i": 101,
-   "text": "One billion monthly active users of Entra.",
+   "text": "We continue to see strong adoption of our cloud-native Cobalt CPUs, improving price-performance for general-purpose cloud workloads.",
    "section": "Earnings call"
   },
   {
    "i": 102,
-   "text": "16 billion Copilot interactions audited by Purview, up 72% quarter over quarter.",
+   "text": "All up, Azure growth was broad-based across both enterprise and small and medium business segments, and spanning both core cloud services and AI infrastructure.",
    "section": "Earnings call"
   },
   {
    "i": 103,
-   "text": "40,000 Sentinel customers.",
+   "text": "Finally, let me turn to Devices and Consumer.",
    "section": "Earnings call"
   },
   {
    "i": 104,
-   "text": "And we took share across all categories we serve in security.",
+   "text": "In Windows, we are executing on our vision to bring hybrid intelligence to every desk and every home, making every PC a secure agent box.",
    "section": "Earnings call"
   },
   {
    "i": 105,
-   "text": "In LinkedIn, nearly 1.3 billion members.",
+   "text": "As more capable models run locally, we see an opportunity to make more intelligence effectively unmetered.",
    "section": "Earnings call"
   },
   {
    "i": 106,
-   "text": "And finally, in gaming, we expanded our reach across every endpoint, focused on our higher margin content & services.",
+   "text": "We are working with the broader hardware ecosystem to bring these capabilities to a new generation of PCs across AMD’s Ryzen AI 400 Series, Intel’s Core Ultra Series 3, and Qualcomm’s Snapdragon X2 Series.",
    "section": "Earnings call"
   },
   {
    "i": 107,
-   "text": "We launched critically acclaimed games like Keeper, Ninja Gaiden 4, and The Outer Worlds 2.",
+   "text": "And also earlier this month we also announced new PCs powered by Nvidia’s RTX Spark and DGX Station for Windows.",
    "section": "Earnings call"
   },
   {
    "i": 108,
-   "text": "Reaching 155 million monthly active users of Minecraft, an all time high.",
+   "text": "With these new devices, you can run last year’s frontier models on your laptop, and last quarter’s models at your desk!",
    "section": "Earnings call"
   },
   {
    "i": 109,
-   "text": "And set a new record for overall content and services revenue for the quarter.",
+   "text": "We are also bringing together Windows and Agent 365 so agents can work within secure boundaries on-device.",
    "section": "Earnings call"
   },
   {
    "i": 110,
-   "text": "We also saw a great response to the Xbox Ally launch two weeks ago.",
+   "text": "We introduced Microsoft Execution Containers, a policy-driven execution layer that governs and contains agents across Windows and other platforms, integrated with Agent 365 for governance and observability.",
    "section": "Earnings call"
   },
   {
    "i": 111,
-   "text": "And set a new records for players on PC.",
+   "text": "Agents like OpenAI Codex, Anthropic Claude Code, and Meta Muse are adopting MXC, and customers like Meta are starting to deploy it across their enterprise environments.",
    "section": "Earnings call"
   },
   {
    "i": 112,
-   "text": "In closing, our planet-scale cloud and AI factory, together with Copilots across high value domains, is driving broad diffusion and real-world impact.",
+   "text": "In search and advertising, Bing and Edge once again took share.",
    "section": "Earnings call"
   },
   {
    "i": 113,
-   "text": "And we continue to increase our investments in AI across both capital and talent to meet the massive opportunity ahead.",
+   "text": "In LinkedIn, engagement continues to deepen across our more than 1.4 billion members, with time spent viewing content in the Feed up over 15 percent year over year.",
    "section": "Earnings call"
   },
   {
    "i": 114,
-   "text": "With that, let me turn it over to Amy to walk through our financial results and outlook.",
+   "text": "And finally, in gaming, we remain focused on building great games and reaching players wherever they choose to play, across console, PC, mobile, and cloud.",
    "section": "Earnings call"
   },
   {
    "i": 115,
-   "text": "I look forward to rejoining you after for questions.",
+   "text": "Minecraft delivered a record quarter, reaching all-time highs in both engagement and revenue, while World of Warcraft had its largest beta in franchise history.",
    "section": "Earnings call"
   },
   {
    "i": 116,
-   "text": "AMY HOOD:",
+   "text": "We enter the holiday season with one of our strongest first and third-party line ups in years, including Modern Warfare 4 which launched last week to the best reviews for a Call of Duty game in more than a decade, and Grand Theft Auto VI which is coming to XBOX next month.",
    "section": "Earnings call"
   },
   {
    "i": 117,
-   "text": "Thank you, Satya, and good afternoon everyone. First, as you heard from Satya, we were pleased to announce the next phase of our partnership with OpenAI yesterday. They continue to choose Microsoft to power their workloads, and together, we remain committed to driving innovation that meets real world needs. Our Q1 results were not impacted by the deal signed this week.",
+   "text": "In closing, based on the demand we see, the strength of our products, and the efficiencies we are driving across the stack, I have never been more confident in the long-term returns on our investments.",
    "section": "Earnings call"
   },
   {
    "i": 118,
-   "text": "Now, on to the quarter. We delivered a strong start to our fiscal year, exceeding expectations across revenue, operating income and earnings per share. We also saw continued share gains across many of our businesses demonstrating our leadership position in key markets.",
+   "text": "With that, let me turn it over to Amy.",
    "section": "Earnings call"
   },
   {
    "i": 119,
-   "text": "This quarter, revenue was $77.7 billion, up 18% and 17% in constant currency. Gross margin dollars increased 18% and 16% in constant currency while operating income increased 24% and 22% in constant currency. And earnings per share was $4.13, an increase of 23% and 21% in constant currency, when adjusted for the impact of our investments in OpenAI. FX impact was roughly in line with guidance.",
+   "text": "AMY HOOD:",
    "section": "Earnings call"
   },
   {
    "i": 120,
-   "text": "Company gross margin percentage was 69%, down slightly year-over-year driven by investments in AI, including the impact of scaling our AI infrastructure and the growing usage of our AI product features. This was partially offset by ongoing efficiency gains, particularly in Azure and M365 Commercial cloud.",
+   "text": "Thank you, Satya, and good afternoon everyone. Our results exceeded expectations across revenue, operating income, and earnings per share driven by strong demand across the Microsoft Cloud.",
    "section": "Earnings call"
   },
   {
    "i": 121,
-   "text": "Operating expenses increased 5% and 4% in constant currency driven by investments in cloud and AI engineering, including compute capacity and AI talent to support product development across the portfolio. Operating margins increased year-over-year to 49% and were ahead of expectations with stronger than anticipated results in high margin businesses this quarter.",
+   "text": "This quarter, revenue was $92.3 billion, up 19%. Gross margin dollars increased 17% and gross margin percentage was 68%. Operating income increased 21% and 22% in constant currency. Earnings per share was $4.89, an increase of 18% and 19% in constant currency, when adjusted for the impact from our investment in OpenAI. And FX was roughly in line with guidance.",
    "section": "Earnings call"
   },
   {
    "i": 122,
-   "text": "When adjusted for the impact from our investments in OpenAI, other income and expense was $401 million as interest income more than offset interest expense which includes the interest payments related to datacenter finance leases.",
+   "text": "Operating expenses increased 6%, driven by continued investments in R&D compute capacity and talent. Operating margins increased slightly year-over-year to 50%, driven by strong revenue growth, platform efficiency gains, and focused investments across our portfolio, partially offset by sales mix shift to Azure.",
    "section": "Earnings call"
   },
   {
    "i": 123,
-   "text": "Capital expenditures were $34.9 billion driven by growing demand for our cloud and AI offerings. This quarter, roughly half of our spend was on short-lived assets, primarily GPUs and CPUs, to support increasing Azure platform demand, growing first-party apps and AI solutions, accelerating R&D by our product teams, as well as continued replacement for end-of-life server and networking equipment. The remaining spend was for long-lived assets that will support monetization for the next 15 years and beyond, including $11.1 billion of finance leases that are primarily for large datacenter sites. And cash paid for P, P, and E was $19.4 billion. As a reminder, the difference between total capex and cash paid for P, P, and E is primarily due to finance leases, as well as the normal timing of goods received but not yet paid.",
+   "text": "When adjusted for the impact from our investments in OpenAI, other income and expense was negative $234 million, slightly lower than expected.",
    "section": "Earnings call"
   },
   {
    "i": 124,
-   "text": "Cash flow from operations was $45.1 billion, up 32% driven by strong cloud billings and collections, partially offset by higher supplier payments. And free cash flow increased 33% to $25.7 billion, with minimal impact from the sequential increase in capex given the higher mix of finance leases.",
+   "text": "Capital expenditures were $45.2 billion, as some third-party capacity deliveries we expected in Q1 were delayed. Roughly three quarters of our capex was for short-lived assets, primarily CPUs and GPUs, including higher memory and storage costs, as we continue to invest in the infrastructure required for our customers to build and scale AI applications.",
    "section": "Earnings call"
   },
   {
    "i": 125,
-   "text": "And finally, we returned $10.7 billion to shareholders through dividends and share repurchases.",
+   "text": "The remaining spend was for long-lived assets. This quarter, finance leases were $7.4 billion. As a reminder, we recognize the full principal value of finance leases in capex at the time of lease commencement. And cash paid for P, P, and E was $39.4 billion.",
    "section": "Earnings call"
   },
   {
    "i": 126,
-   "text": "Now, to our commercial results.",
+   "text": "Cash flow from operations was $58 billion, up 29% driven by strong cloud billings and collections. And free cash flow was $18.6 billion reflecting higher capital expenditures.",
    "section": "Earnings call"
   },
   {
    "i": 127,
-   "text": "Commercial bookings increased 112% and 111% in constant currency and were significantly ahead of expectations, driven by Azure commitments from OpenAI as well as continued growth in the number of 100-million-dollar-plus contracts for both Azure and M365. These results do not include any impact from the incremental $250 billion Azure commitments from OpenAI announced yesterday.",
+   "text": "And finally, we returned $10.2 billion to shareholders through dividends and share repurchases.",
    "section": "Earnings call"
   },
   {
    "i": 128,
-   "text": "Commercial remaining performance obligation increased to $392 billion and was up 51% year-over-year. The balance has nearly doubled over the past two years. And even with this growth, our weighted average duration has been relatively stable at approximately 2 years.",
+   "text": "Now, to our segment results, reported under the updated segment structure announced in September.",
    "section": "Earnings call"
   },
   {
    "i": 129,
-   "text": "Microsoft Cloud revenue was $49.1 billion, ahead of expectations, and grew 26% and 25% in constant currency. Microsoft Cloud gross margin percentage was slightly better than expected at 68%, and down year-over-year due to the investments in AI that were partially offset by ongoing efficiency gains as noted earlier.",
+   "text": "Revenue from Agents and Infra was $76.8 billion and grew 25%, reflecting strength across the connected layers of our platform.",
    "section": "Earnings call"
   },
   {
    "i": 130,
-   "text": "Now to segment results.",
+   "text": "Commercial bookings decreased 12% and 11% in constant currency driven by the impact from large Azure commitments in the prior year, partially offset by healthy growth in our commercial sales motions including a large Azure commitment this quarter.",
    "section": "Earnings call"
   },
   {
    "i": 131,
-   "text": "Revenue from Productivity and Business Processes was $33 billion and grew 17% and 14% in constant currency.",
+   "text": "Commercial remaining performance obligation grew 73% to $677 billion, with a smaller sequential decline relative to historical seasonality due to the large Azure commitment this quarter.",
    "section": "Earnings call"
   },
   {
    "i": 132,
-   "text": "M365 commercial cloud revenue increased 17% and 15% in constant currency with 1 point of benefit from in-period revenue recognition. Year-over-year growth was driven by both ARPU and seats, with ARPU growth again led by E5 and M365 Copilot. Paid M365 commercial seats grew 6% year-over-year with installed base expansion across all customer segments, though primarily in our small and medium business and frontline worker offerings.",
+   "text": "Our RPO has a weighted average duration of 2.3 years. And roughly 30% will be recognized in revenue in the next 12 months, up 29% year-over-year. The remaining portion recognized beyond the next 12 months increased 98%.",
    "section": "Earnings call"
   },
   {
    "i": 133,
-   "text": "M365 commercial products revenue increased 17% and 14% in constant currency, ahead of expectations due to higher-than-expected Office 2024 transactional purchasing.",
+   "text": "Now to Microsoft Cloud. Revenue was $63.9 billion and growth accelerated to 30% and 31% in constant currency, with sequential dollars added nearly doubling year-over-year, reflecting strong demand across Azure and M365 Commercial cloud.",
    "section": "Earnings call"
   },
   {
    "i": 134,
-   "text": "M365 consumer cloud revenue increased 26% and 25% in constant currency, again driven by ARPU growth. M365 consumer subscriptions grew 7% to over 90 million.",
+   "text": "Azure revenue was ahead of expectations and increased 48%, even with the 3P capacity delays noted earlier, driven by Foundry and improved CPU monetization. Foundry revenue more than tripled year-over-year with upside driven by efficiency gains across our GPU fleet that allowed us to allocate additional capacity to customers, as well as higher revenue per token that we benefited from in the quarter. Across our CPU fleet, engineering work enabled us to identify and monetize underutilized capacity this quarter, helping us serve more of the growing demand with our existing capacity. The timing of engineering efficiencies like these as well as 3P GPU lease deliveries, our own capacity build outs, and ARPU changes from model mix, can create quarterly variability in the year-over-year growth rate.",
    "section": "Earnings call"
   },
   {
    "i": 135,
-   "text": "LinkedIn revenue increased 10% and 9% in constant currency driven by Marketing Solutions. The Talent Solutions business was impacted by continued weakness in the hiring market.",
+   "text": "M365 Commercial cloud revenue increased 18% and 19% in constant currency when adjusted for the prior-year comparable that benefited from 1 point of in-period revenue recognition. On a reported basis, revenue growth was 17% and 18% in constant currency. Results were ahead of expectations driven by stronger GitHub Copilot adoption and usage, partially offset by weaker sales execution in our M365 E3 and standalone SKUs. We continue to evolve our sales motions to balance those more traditional SKU per-seat rhythms with the newer premium E7, M365 Copilot, and usage-based productivity offerings.",
    "section": "Earnings call"
   },
   {
    "i": 136,
-   "text": "Dynamics 365 revenue increased 18% and 16% in constant currency with continued growth across all workloads.",
+   "text": "Year-over-year growth was driven by both ARPU and seats. ARPU growth was led by our premium seat-based offerings, including M365 Copilot, E5, and E7, which has already reached millions of paid seats, with additional contribution from usage-based offerings, primarily GitHub Copilot. And Copilot revenue growth accelerated quarter-over-quarter with continued adoption across M365, GitHub, and security. Paid M365 commercial seats grew 5% with some impact from the weaker sales execution noted earlier.",
    "section": "Earnings call"
   },
   {
    "i": 137,
-   "text": "Segment gross margin dollars increased 19% and 16% in constant currency. And gross margin percentage increased, driven by efficiency gains in M365 Commercial cloud that were partially offset by investments in AI, including the impact of growing usage in M365 Copilot Chat. Operating expenses increased 6% and 5% in constant currency and operating income increased 24% and 20% in constant currency. Operating margins increased 3 points year-over-year to 62% driven by the higher gross margin noted earlier as well as improved operating leverage.",
+   "text": "Growth was driven by installed base expansion across all customer segments, though primarily in our SMB and frontline worker offerings.",
    "section": "Earnings call"
   },
   {
    "i": 138,
-   "text": "Next, the Intelligent Cloud segment. Revenue was $30.9 billion and grew 28% and 27% in constant currency.",
+   "text": "M365 consumer cloud revenue increased 17% and 16% in constant currency, down sequentially as we begin to lap the benefit from the price increase in the prior year.",
    "section": "Earnings call"
   },
   {
    "i": 139,
-   "text": "In Azure and other cloud services, where we continue to see accelerating demand, revenue grew 40% and 39% in constant currency. Results were ahead of expectations, driven by better than expected growth in our core infrastructure business, primarily from our largest customers. Azure AI services revenue was generally in line with expectations. And this quarter, demand again exceeded supply across workloads even as we brought more capacity online.",
+   "text": "Productivity and server licensing revenue decreased 3% and 2% in constant currency, primarily driven by a decrease in transactional purchasing as we lap the benefit from product launches in the prior year, partially offset by a greater mix of contracts that carry higher in-period revenue recognition.",
    "section": "Earnings call"
   },
   {
    "i": 140,
-   "text": "In our on-premises server business, revenue increased 1% and was relatively unchanged in constant currency. Results were ahead of expectations driven by transactional purchasing of Windows Server 2025.",
+   "text": "Industry solutions cloud revenue increased 10% with growth in Dynamics 365 and LinkedIn Talent Solutions, though bookings trends continued to moderate.",
    "section": "Earnings call"
   },
   {
    "i": 141,
-   "text": "Segment gross margin dollars increased 20% and 19% in constant currency. And gross margin percentage decreased year-over-year driven by investments in AI that were partially offset by efficiency gains in Azure. Operating expenses increased 4% and operating income grew 27%. Operating margins were 43%, down only slightly year-over-year, as increased investments in AI were mostly offset by improved operating leverage.",
+   "text": "And in Frontier and support services, revenue increased 4% and 5% in constant currency, driven by support.",
    "section": "Earnings call"
   },
   {
    "i": 142,
-   "text": "Now to More Personal Computing. Revenue was $13.8 billion and grew 4%.",
+   "text": "Microsoft Cloud gross margin percentage declined year-over-year to 66%, driven by sales mix shift to Azure, partially offset by product-level margin improvements, primarily in Azure.",
    "section": "Earnings call"
   },
   {
    "i": 143,
-   "text": "Windows OEM and Devices revenue increased 6% year-over-year, significantly ahead of expectations, driven by strong demand ahead of Windows 10 end of support as well as a benefit from inventory levels that remained elevated.",
+   "text": "And for the segment, gross margin dollars increased 20% and 21% in constant currency. Operating expenses increased 10% driven by the R&D investments noted earlier. Operating income grew 24% and 25% in constant currency, and operating margins decreased slightly year-over-year to 53%, as strong revenue growth, platform efficiency gains, and focused investments across our portfolio were more than offset by sales mix shift to Azure.",
    "section": "Earnings call"
   },
   {
    "i": 144,
-   "text": "Search and news advertising revenue ex-TAC increased 16% and 15% in constant currency driven by growth in volume as well as a continued benefit from third-party partnerships that was better-than-expected.",
+   "text": "Now to devices and consumer. Revenue was $15.5 billion and declined 3%.",
    "section": "Earnings call"
   },
   {
    "i": 145,
-   "text": "And in Gaming, revenue decreased 2% and 3% in constant currency. Against a strong prior year comparable, Xbox content and services revenue increased 1% and was relatively unchanged in constant currency, driven by better-than-expected performance from third-party content.",
+   "text": "Search advertising revenue ex-TAC increased 12% and was ahead of expectations driven by higher volume and rate across LinkedIn, Edge, and Bing.",
    "section": "Earnings call"
   },
   {
    "i": 146,
-   "text": "Segment gross margin dollars increased 11% and 10% in constant currency. And gross margin percentage increased year-over-year driven by sales mix shift to higher margin businesses. Operating expenses increased 4% and 3% in constant currency and operating income increased 18% and 16% in constant currency. Operating margins increased 3 points year-over-year to 30% driven by the higher gross margin noted earlier.",
+   "text": "XBOX revenue decreased 2%. And XBOX content and services revenue decreased 2% and 1% in constant currency driven by declines in third-party content and XBOX Game Pass, partially offset by growth in first-party content.",
    "section": "Earnings call"
   },
   {
    "i": 147,
-   "text": "Now, moving to our Q2 outlook, which unless specifically noted otherwise, is on a US dollar basis.",
+   "text": "And Windows OEM and Devices revenue decreased 22%. Windows OEM revenue was below expectations and decreased 27% and 28% in constant currency driven by the Windows 10 end of support demand in the prior year, inventory drawdowns by OEM and channel partners, and weaker PC market demand. Inventory levels remain elevated.",
    "section": "Earnings call"
   },
   {
    "i": 148,
-   "text": "Based on current rates, we expect FX to increase total revenue growth by 2 points. Within the segments, we expect FX to increase revenue growth by 2 points in Productivity and Business Processes and Intelligent Cloud and 1 point in More Personal Computing. We expect FX to increase COGS and operating expense growth by 1 point.",
+   "text": "Segment gross margin dollars were relatively unchanged year-over-year and operating expenses decreased 3%, driven by XBOX, partially offset by the continued investments in R&D noted earlier. Operating income increased 2% and 3% in constant currency and operating margins increased year-over-year to 35%, driven by lower amortization of intangible assets from the Activision acquisition, partially offset by the impact from a lower mix of Windows OEM revenue.",
    "section": "Earnings call"
   },
   {
    "i": 149,
-   "text": "Starting with the total company. We expect revenue of $79.5 to $80.6 billion or growth of 14% to 16%. We expect COGS of $26.35 to $26.55 billion, or growth of 21% to 22%. And operating expense of $17.3 to $17.4 billion or growth of 7% to 8%. Operating margins should be relatively flat year-over-year and down sequentially aligned with historic seasonality.",
+   "text": "Now, moving to the outlook for our second quarter, which unless specifically noted otherwise, is on a US dollar basis.",
    "section": "Earnings call"
   },
   {
    "i": 150,
-   "text": "Now, other income and expense. The combination of OpenAI’s conversion to a public benefit corp and the ongoing nature of our partnership will result in increased volatility. Therefore, going forward, we will provide our outlook excluding any impact from our investments in OpenAI. On that basis, in Q2, other income and expense is estimated to be roughly $100 million as interest income will more than offset interest expense.",
+   "text": "Based on current rates, we expect FX to have no meaningful impact on total revenue, COGS or operating expense growth, or on revenue growth in either segment.",
    "section": "Earnings call"
   },
   {
    "i": 151,
-   "text": "And we expect our Q2 effective tax rate to be approximately 19%.",
+   "text": "Starting with segment guidance.",
    "section": "Earnings call"
   },
   {
    "i": 152,
-   "text": "Next, capital expenditures. With accelerating demand and a growing RPO balance, we’re increasing our spend on GPUs and CPUs. Therefore, total spend will increase sequentially, and we now expect the FY26 growth rate to be higher than FY25. As a reminder, there can be quarterly spend variability from cloud infrastructure buildouts and the timing of delivery of finance leases.",
+   "text": "We expect revenue from Agents and Infra of $80.1 to $80.7 billion, or growth of 24 to 25%.",
    "section": "Earnings call"
   },
   {
    "i": 153,
-   "text": "Next, our commercial business.",
+   "text": "In commercial bookings, we expect healthy growth in our commercial sales motions, though results will be impacted by the significant Azure commitments signed in the prior year. Timing related to significant Azure commitments like these will result in material volatility in bookings, making quarterly growth rates less indicative of underlying sales execution.",
    "section": "Earnings call"
   },
   {
    "i": 154,
-   "text": "In commercial bookings, we expect healthy growth in the core business on a low expiry base when adjusted for the OpenAI contracts in the prior year. And we expect commercial bookings will be positively impacted by the significant OpenAI commitments announced yesterday. As a reminder, larger long-term Azure contracts, which are more unpredictable in their timing, drive increased quarterly volatility in our bookings growth rate.",
+   "text": "In Azure, we expect revenue growth of 49 to 50% in constant currency with continued efficiency gains across our CPU and GPU fleet helping to offset some 3P GPU as a service contracts that have been delayed to H2. Customer demand continues to exceed available supply. And looking beyond Q2, year-over-year growth will continue to reflect the timing and scale of engineering efficiencies delivered in the quarter, and new capacity adds, as well as a strong prior-year comparable that included accelerating growth in the second half.",
    "section": "Earnings call"
   },
   {
    "i": 155,
-   "text": "Microsoft Cloud gross margin percentage should be roughly 66%, down year-over-year driven by the continued investments in AI as well as the mix shift to Azure.",
+   "text": "In M365 Commercial cloud, we expect growth of approximately 19% in constant currency, with FX expected to reduce reported growth by less than a point. We expect continued momentum across our premium per-seat offerings and usage-based offerings, along with some improvement in execution across E3 and our standalone SKUs. Growth will be driven primarily by ARPU, with additional contribution from seats. And we continue to expect revenue growth to accelerate through the year.",
    "section": "Earnings call"
   },
   {
    "i": 156,
-   "text": "Now to segment guidance.",
+   "text": "M365 consumer cloud revenue should grow in the low-teens, down sequentially as we lap the price impact noted earlier.",
    "section": "Earnings call"
   },
   {
    "i": 157,
-   "text": "In Productivity and Business Processes we expect revenue of $33.3 to $33.6 billion, or growth of 13% to 14%.",
+   "text": "Productivity and server licensing revenue should decline in the mid to high-single digits, down sequentially due to a lower expected mix of contracts that carry higher in-period revenue recognition. Quarterly growth can vary materially based on contract mix, product launch timing, and other transactional purchasing trends.",
    "section": "Earnings call"
   },
   {
    "i": 158,
-   "text": "In M365 commercial cloud, we expect revenue growth to be between 13% and 14% in constant currency, with business trends that remain relatively stable quarter over quarter. ARPU growth will again be driven by E5 and M365 Copilot.",
+   "text": "In Industry solutions cloud, we expect revenue growth to be in the mid to high-single digits with continued impact from the bookings trends noted earlier.",
    "section": "Earnings call"
   },
   {
    "i": 159,
-   "text": "M365 commercial products revenue growth should be in the low to mid-single digits. As a reminder, M365 commercial products includes components that can be variable due to the in-period revenue recognition dynamics.",
+   "text": "And in Frontier and support services, we expect revenue to grow in the low to mid-single digits.",
    "section": "Earnings call"
   },
   {
    "i": 160,
-   "text": "M365 consumer cloud revenue growth should be in the mid-twenties driven by growth in ARPU.",
+   "text": "Microsoft Cloud gross margin percentage should be roughly 65%, down year-over-year as continued improvement in product-level margins is more than offset by sales mix shift to Azure.",
    "section": "Earnings call"
   },
   {
    "i": 161,
-   "text": "For LinkedIn, we expect revenue growth of approximately 10%.",
+   "text": "In devices and consumer, we expect revenue to be $15.9 to $16.4 billion.",
    "section": "Earnings call"
   },
   {
    "i": 162,
-   "text": "And in Dynamics 365, we expect revenue growth to be in the mid to high teens with continued growth across all workloads.",
+   "text": "Search advertising revenue ex-TAC growth should be in the low-double digits driven by consistent trends in rate and volume, with overall search and advertising revenue expected to grow at a similar rate.",
    "section": "Earnings call"
   },
   {
    "i": 163,
-   "text": "For Intelligent Cloud, we expect revenue of $32.25 to $32.55 billion, or growth of 26% to 27%.",
+   "text": "And in XBOX content and services, we expect revenue growth to be in the mid to high-single digits, up sequentially driven by the timing of content launches across both third- and first-party. With content launch patterns through the year, we expect growth to be strongest in the second quarter, with some deceleration in Q3 and further moderation in Q4. Hardware revenue in Q2 should decline year-over-year.",
    "section": "Earnings call"
   },
   {
    "i": 164,
-   "text": "In Azure, we expect Q2 revenue growth of approximately 37% in constant currency as demand remains significantly ahead of the capacity we have available. And while we’re accelerating the amount of capacity we're bringing online, we will continue to balance Azure revenue growth with the growing needs across our first-party apps and AI solutions, our own R&D efforts, and the end of life server replacements. Therefore, we now expect to be capacity constrained through at least the end of our fiscal year. As a reminder, there can be quarterly variability in the year-on-year growth rates depending on the timing of capacity delivery and when it comes online, as well as from in-period revenue recognition depending on the mix of contracts.",
+   "text": "Windows OEM and Devices revenue should decline in the mid-thirties. Growth will continue to be impacted by elevated inventory levels, PC market demand, and a prior-year comparable that benefited from Windows 10 end of support. As in prior quarters, the range of potential outcomes remains wider than normal. We expect these trends to continue through the rest of this fiscal year.",
    "section": "Earnings call"
   },
   {
    "i": 165,
-   "text": "In our on-premises server business, we expect revenue to decline in the low to mid-single digits with ongoing customer shift to cloud offerings.",
+   "text": "Therefore, at the total company level, revenue should be between $96 and $97.1 billion or growth of 18 to 19%.",
    "section": "Earnings call"
   },
   {
    "i": 166,
-   "text": "In More Personal Computing, we expect revenue to be in the $13.95 to $14.45 billion.",
+   "text": "We expect COGS of $32.7 to $32.9 billion, or growth of 26 to 27%. And operating expense of $18.5 to $18.6 billion or growth of 9% driven by continued investment in R&D compute capacity and talent. Our cost guidance across both COGS and OpEx includes an estimate for the recently announced employee voluntary exit offer. Operating margins should be down slightly year-over-year.",
    "section": "Earnings call"
   },
   {
    "i": 167,
-   "text": "Windows OEM and Devices revenue should decline in the mid-single digits. We expect continued momentum from Windows 10 end of support, although growth rates will be impacted by elevated inventory levels at the end of Q1 that we expect to come down through the quarter. Therefore, Windows OEM revenue should decline in the low to mid-single digits. The range of potential outcomes remains wider than normal. Devices revenue should decline year-over-year.",
+   "text": "Excluding any impact from our investments in OpenAI, other income and expense is expected to be roughly negative $300 million as interest income will be more than offset by interest expense, which includes the interest payments related to datacenter finance leases.",
    "section": "Earnings call"
   },
   {
    "i": 168,
-   "text": "Search and news advertising ex-TAC revenue growth should be in the low double digits, down sequentially as growth rates normalize following the benefit from third-party partnerships noted earlier. Growth will continue to be driven by volume and revenue per search across Edge and Bing.",
+   "text": "And we expect our Q2 effective tax rate to be approximately 20%.",
    "section": "Earnings call"
   },
   {
    "i": 169,
-   "text": "And in Xbox content and services, we expect revenue to decline in the low to mid-single digits against a prior year comparable that benefited from strong first-party performance, partially offset by growth in subscriptions.",
+   "text": "Next, capital expenditures.",
    "section": "Earnings call"
   },
   {
    "i": 170,
-   "text": "And hardware revenue should decline year-over-year.",
+   "text": "In Q2, we expect CapEx spend will be over $50 billion. Therefore, for the calendar year, spend should be approximately $170 billion due to the 3P capacity delays noted earlier. In the second half of the fiscal year, we currently expect CapEx spend to accelerate primarily from CPUs, inclusive of higher memory and storage costs, and GPUs, as well as the 3P capacity deliveries that shifted to H2. And as we continue to improve the efficiency of our infrastructure, each dollar of capex has the potential to support more revenue and higher returns over time.",
    "section": "Earnings call"
   },
   {
    "i": 171,
-   "text": "And in closing, demand signals across bookings, RPO, and product usage are accelerating faster than we expected. We’re investing in infrastructure, AI talent, and product innovation to capture that momentum and expand our leadership position. And we remain focused on delivering real value to our customers that results in durable revenue growth for the long term.",
+   "text": "Given our strong business performance, we expect to continue to remain free cash flow positive in FY27. To complement cash generated by the business and preserve financial flexibility, we will access additional sources of funding when we believe it is attractive to do so.",
    "section": "Earnings call"
   },
   {
    "i": 172,
-   "text": "With that, let’s go to Q&A, Jonathan.",
+   "text": "In closing, we are off to a strong start to FY27, with accelerated growth across the Microsoft Cloud. Product improvements, along with efficiency gains across our datacenter infrastructure and our first party apps and agents, are increasing the value and improving the outcomes we deliver to our customers. Delivering that value to our customers positions us for durable, long-term growth.",
    "section": "Earnings call"
   },
   {
    "i": 173,
-   "text": "JONATHAN NEILSON: Thanks, Amy. We’ll now move over to Q&A. Out of respect for others on the call, we request that participants please only ask one question.",
+   "text": "With that, let’s go to Q&A, Jonathan.",
    "section": "Earnings call"
   },
   {
    "i": 174,
-   "text": "KEITH WEISS, Morgan Stanley: Excellent. Thank you, guys, for taking the question, and congratulations on another outstanding quarter.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "JONATHAN NEILSON: Thanks, Amy. We’ll now move over to Q&A. Out of respect for others on the call, we request that participants please only ask one question. Operator, can you please repeat your instructions? (Operator Direction.)",
+   "section": "Earnings call"
   },
   {
    "i": 175,
-   "text": "And if I’m looking at Microsoft, this is two quarters in a row, we’re really seeing results that are well ahead of anybody’s expectations when we were thinking about this company a year ago or five years ago. 111% commercial bookings growth was not on anybody’s bingo card, if you will. Yet, the stock is underperforming the broader market.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "OPERATOR: And our first question comes from the line of Adam Wood with Morgan Stanley. Please proceed.",
+   "section": "Earnings call"
   },
   {
    "i": 176,
-   "text": "And the question I have is getting at the zeitgeist that I think is weighing on the stock, and it is something about to change. And I think AGI is a nomenclature or shorthand for that, and it’s something that’s still included in your guys’ OpenAI agreement.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "ADAM WOOD, Morgan Stanley: Hi, thanks very much. (Audio break) alongside lower expected CapEx and those better cloud growth margins sequentially.",
+   "section": "Earnings call"
   },
   {
    "i": 177,
-   "text": "Satya, when we think about AGI, or we think about how application and computing architectures are changing, is there anything that you see on the horizon, whether it’s AGI or something else, that could potentially change what appears to be a really strong positioning for Microsoft in the marketplace today, where that strength will perhaps weaken on a go-forward basis? Is there anything that you’re worrying about in that evolution, and particularly the evolution of these generative AI models?",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "Can I ask, as incremental AI capacity comes online, what do you see as likely to be the more important driver of returns over the next few years, improving utilization and unit cost within Azure, or your ability to monetize more layers of each workload across Fabric, Foundry, and Copilot?",
+   "section": "Earnings call"
   },
   {
    "i": 178,
-   "text": "SATYA NADELLA: Thank you, Keith, for the question. Here’s how I would say that I think there are two parts we feel very, very good about, even this, I’d say, the new agreement that we now have with OpenAI, because I think even, it just creates more certainty to all the IP relationship we have as it relates to even this definition of AGI.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "SATYA NADELLA: Thanks for the question, Adam. I’d say all of the above, but I think the way we’re coming at this is we have one pool, and we want to get the pool to be as efficient and fungible. That’s the place where, if I think about all of the physics of how we’re building out the data centers, all the operational rigor with which we can bring up the capacity, and then, of course, how do we run the workloads that are optimized on our infrastructure?",
+   "section": "Earnings call"
   },
   {
    "i": 179,
-   "text": "But beyond that, I think your question touches on something that’s pretty important, which is, how are these AI systems going to truly be deployed in the real world and make a real difference and make a return for both the customers who are deploying them and then obviously, the providers of these systems?",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "And once you do that, then it’s just a function of how we allocate it by looking at the demand signal. And even there, even in our new segment reporting, I think you kind of see it, which is Copilot, Copilot stateful database underneath it is Work IQ. That gets used in Foundry, which is where people will build, let’s say, a multi-agent system for supply chain that spans both unstructured and structured. Of course, it uses a Postgres database in Azure. And then, by the way, all the agentic work is registered in the Agent 365, and Perception manages the security of it.",
+   "section": "Earnings call"
   },
   {
    "i": 180,
-   "text": "And I think the best way to characterize the situation is that even as the intelligence capability increases, let’s even say, exponentially, model version over model version, the problem is, it’s always going to still be jagged. I think the term people use is the jagged intelligence or spikey intelligence. You may even have a capability that’s fantastic at a particular task, but it may not uniformly grow.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "To us, at least, we look at all of this as the same infrastructure. Of course, we report to you in a variety of different products, but your core question of where is the margin going to come from, where is the leverage going to come from, it’s going to come from every one of them. And it compounds when we work them across.",
+   "section": "Earnings call"
   },
   {
    "i": 181,
-   "text": "What is required is, in fact, these systems, whether it is GitHub Agent HQ or the M365 Copilot system. Don’t think of this as a product. Think of it as a system that, in some sense, smooths out those jagged edges and really helps the capability.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "AMY HOOD: And Adam, I’m sorry if we missed the front half of your question. I think we, at least, caught the back half.",
+   "section": "Earnings call"
   },
   {
    "i": 182,
-   "text": "I mean, just to give you a flavor for it, if I am in M365 Copilot, I can generate an Excel spreadsheet. The good news is, now an expert spreadsheet does understand Office JS, has the formulas in it. It feels like, wow, it is a great spreadsheet created by a good model.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "SATYA NADELLA: That’s great.",
+   "section": "Earnings call"
   },
   {
    "i": 183,
-   "text": "The more interesting thing is, I can go into Agent Mode in Excel and iterate on that model, and yet it’ll stay on rails. It won’t go off rails. It’ll be able to do the iteration. Then I can even give it to the Analyst agent, and then it’ll even make sense of it like a data analyst would, of our Excel model.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "JONATHAN NEILSON: Thanks, Adam.",
+   "section": "Earnings call"
   },
   {
    "i": 184,
-   "text": "The reason I say all of that is because that’s the type of construction that will be needed. Even when the model is magical, all powerful, I think we will be in this jagged intelligence phase for a long time.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "ADAM WOOD: Yeah, absolutely. It’s very helpful. Thank you.",
+   "section": "Earnings call"
   },
   {
    "i": 185,
-   "text": "One of the fundamental things that, whether it’s GitHub, whether it’s security, whether it’s M365, the three main domains we are in, we feel very, very good about building these as organizing layers for agents to help customers.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "JONATHAN NEILSON: Operator, next question, please.",
+   "section": "Earnings call"
   },
   {
    "i": 186,
-   "text": "And by the way, that’s the same thing that we want to put into Foundry for our third-party customers. That’s how people will build these multiagent systems.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "OPERATOR: The next question comes from the line of Karl Keirstead with UBS. Please proceed.",
+   "section": "Earnings call"
   },
   {
    "i": 187,
-   "text": "I feel actually, pretty good about both the progress in AI. I don’t think AGI, as defined, at least, by us in our contract, is ever going to be achieved anytime soon, but I do believe we can drive a lot of value for customers with advances in AI models by building these systems. It’s the real question that needs to be well understood, and I feel very, very confident about our ability to make progress.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "KARL KEIRSTEAD, UBS: Okay, thank you. Amy and Satya, I’m wondering if you could unpack what I thought was one of the key metrics from this call, and that is the guidance for Azure growth of 49 to 50% constant currency in December.",
+   "section": "Earnings call"
   },
   {
    "i": 188,
-   "text": "KEITH WEISS: Excellent. That’s super helpful.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "I can imagine there’s a number of variables, the capacity you’re putting up, the allocation to third-party customers, probably OpenAI strength. But perhaps you could comment a little bit on what some of the key drivers are, given how good that number seems, at least to me. Thank you.",
+   "section": "Earnings call"
   },
   {
    "i": 189,
-   "text": "JONATHAN NEILSON: Thanks, Keith. Operator, next question, please. (Operator Direction.)",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "AMY HOOD: Thanks, Karl, for the question. Maybe I’ll start by talking a little bit about Q1, and I think that’ll help to think through Q2 and even going forward. And it’s not unrelated, really, to Adam’s question at some level as well.",
+   "section": "Earnings call"
   },
   {
    "i": 190,
-   "text": "BRENT THILL, Jefferies: Thanks. Amy, on the bookings blow out, I guess many are somewhat concerned about concentration risk. And I think you noted a number of $100 million contracts. And not to go into a lot of detail, but can you just give a sense of what you’re seeing in that 51% RPO and 110%-plus bookings growth that gives you confidence about what you’re seeing in terms of the breadth and extent of some of these deals on a global basis. Thanks.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "In Q1, I would say the engineering teams have really delivered very, very good work in terms of improving efficiency at the platform layer. That is not just a statement around the efficiency of GPUs. It’s a statement around the efficiency of every layer, how the app utilizes the platform, and how Foundry utilizes the platform as well as the Azure platform itself.",
+   "section": "Earnings call"
   },
   {
    "i": 191,
-   "text": "AMY HOOD: Thanks, Brent. A couple things to maybe take a step back on RPO. With a nearly $400 billion balance, we’ve been trying to help people understand how to think about, really the breadth of that. It covers numerous products. It covers customers of all sizes. And that’s been a balance that we’ve been growing, obviously, at a good clip.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "Those efficiencies, they’re ground out every week. And you have good ideas; a lot work, some don’t, and you stay at it. They’re not maybe as predictable in terms of how much impact we’ll get in quarter. Q1, they did a very good job, and you saw some of that result in us being able to put more allocation into Foundry in the quarter.",
+   "section": "Earnings call"
   },
   {
    "i": 192,
-   "text": "But what people need to realize is it sits across multiple products because of the things Satya’s talking about around creating systems and where we’re investing. And if you’re going to have that type of balance, and then, more importantly, have the weighted average duration be two years, it means that most of that is being consumed in relatively short order.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "That’s a great thing because, as I said in the call, we still have demand that exceeds supply. Where we can have our engineering teams deliver those efficiencies, we do really try to put it into Foundry when we can because it’s so important, as Satya talked about, into how customers broadly are building what I would call against a new stack.",
+   "section": "Earnings call"
   },
   {
    "i": 193,
-   "text": "People are not consuming, and I say this broadly, unless there’s value. And I think this is why we keep coming back to are we creating real-world value in our AI platforms, in our AI solutions and apps and systems?",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "Secondly, and you mentioned it, token pricing will create a little bit of variability. We had higher token pricing than we expected in the quarter. Listen, high quality models that we’re able to take advantage of and see good margins on do benefit us in the quarter. That did happen in Q1.",
+   "section": "Earnings call"
   },
   {
    "i": 194,
-   "text": "And so, I think the way to think about RPO is it’s been building across a number of customers. We’re thrilled to have OpenAI be a piece of that. We’re learning a ton and building leading systems because of it that are being used at scale, that benefits every other customer.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "And I think also in that number in Q1 was the efficiencies I talked about applied not just to our GPU fleet, but I think people underestimated when the example Satya gave for Adam’s question, that’s a GPU, CPU, storage, memory, workload. I mean, it takes all of the pieces. And so, our ability to also create additional capacity within our existing fleet gave us some room to be able to convert that actually, pretty quickly, as well, in Q1.",
+   "section": "Earnings call"
   },
   {
    "i": 195,
-   "text": "And so, it’s why we’ve tried to get a little bit more color to that RPO balance, because I do understand that there have been a lot of concerns or questions about, is it long dated? Is it coming over a long period of time? And hopefully, this is helpful for people to realize that these are contracts being signed by customers who intend to use it in relatively short order. And at that type of scale, I think that’s a pretty remarkable execution.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "In Q2 we’ve got those efficiency gains, which is great, and those will continue into Q2. We need to find some more, which we’re counting on, enable to get to that guidance that I gave because I have faith in the teams who work in Q1 continuing into Q2. But we also need that work to be able to help us a little bit because we had some supply we were counting on Q2 move out into H2.",
+   "section": "Earnings call"
   },
   {
    "i": 196,
-   "text": "BRENT THILL: Thank you.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "And so, I think, and to your point, there’s also some unknown on some token pricing through the quarter. That stuff can change.",
+   "section": "Earnings call"
   },
   {
    "i": 197,
-   "text": "JONATHAN NEILSON: Thanks, Brent. Operator, next question, please. (Operator Direction.)",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "Anyway, I think I feel good in terms of the efficiency gains that we saw when we’re able and when I’m able to see those and put them in. I feel good about guiding to that, but as other things are less predictable. I mean, I hope that’s helpful on the levers, Karl.",
+   "section": "Earnings call"
   },
   {
    "i": 198,
-   "text": "MARK MOERDLER, Bernstein: Thank you very much for taking my question, and congratulations on the quarter. It’s pretty amazing, what you guys are doing.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "KARL KEIRSTEAD: Yeah, it is. Thanks, Amy.",
+   "section": "Earnings call"
   },
   {
    "i": 199,
-   "text": "Satya and Amy, I’d like to ask you the number one question I receive, whether from investors or at AI conferences I attend. How much confidence do you have that the software, even the consumer internet business can monetize all the investments we’re seeing globally, or, frankly, are we in a bubble?",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "JONATHAN NEILSON: Thanks, Karl. Operator, next question, please.",
+   "section": "Earnings call"
   },
   {
    "i": 200,
-   "text": "In fact, Amy, what would be the factors you’d be watching for to assure that you’re not over building for current demand and that demand will sustain? Thank you.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "OPERATOR: The next question comes from the line of Mark Moerdler with Bernstein Research. Please proceed.",
+   "section": "Earnings call"
   },
   {
    "i": 201,
-   "text": "AMY HOOD: Maybe I’ll start, Satya, and then you could add.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "MARK MOERDLER, Bernstein: Thank you very much for taking my question. Congratulations on the solid quarter and the solid guidance. It’s really nice to see how well you guys are executing.",
+   "section": "Earnings call"
   },
   {
    "i": 202,
-   "text": "Let me talk a little bit about maybe connecting a couple of the dots, because with $400 billion of RPO that’s short dated, as we talked about, our needs to continue to build out the infrastructure is very high. And that’s for booked business today. That is not any new book to business we started trying to accomplish on October 1st.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "I’d like to get a sense on the drivers of the AI strength in Azure, being from enterprise versus digitally native in general, or AI native. With inferencing starting to ramp and Microsoft the go-to for enterprises, how should we think, Amy, about the mix of enterprise customer workloads within overall workloads at this point?",
+   "section": "Earnings call"
   },
   {
    "i": 203,
-   "text": "And so, the way to think about that, and you saw it this quarter in particular and as we talked about ‘26, the remainder, number one, we’re pivoting toward, increasingly, we talked about this, short lived assets, both GPUs and CPUs. Again, we talk about all these workloads are burning both in terms of app building.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "And Satya, with the strong growth of the Azure AI platform offering, can you give us color on what’s driving that? Is it again enterprise? Is it digitally native? Obviously, it’s a mix of both, but any color that shows the ramp of that enterprise, I think, would be valuable.",
+   "section": "Earnings call"
   },
   {
    "i": 204,
-   "text": "Now, when that happens short-lived assets generally are done to match the duration of the contracts, or the duration of your expectation of those contracts. And so, I sometimes think when people think about risk, they’re not realizing that most of the lifetimes of these and the lifetimes of the contracts are very similar. And so, when you think about having revenue and the bookings and coming on the balance sheet and the depreciation of short lived assets, they’re actually quite matched, Mark.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "SATYA NADELLA: Yeah. Thanks for the question, Mark. Maybe I’ll start, and Amy, you can add to it.",
+   "section": "Earnings call"
   },
   {
    "i": 205,
-   "text": "And as you know, we’ve spent the past few years not actually being short GPUs and CPUs per se, we were short the space or the power, is the language we use, to put them in. We spent a lot of time building out that infrastructure. Now, we’re continuing to do that, also using leases. Those are very long-lived assets, as we’ve talked about, 15 to 20 years. And over that period of time, do I have confidence that we’ll need to use all of that? It is very high.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "I was even in Europe just last week, and it was great to see the quality of the agentic systems that are just broadly getting deployed. When Unilever deploys what is their automated auto taking and trade coupon dispute management stuff, all as a fully agentic, touchless system.",
+   "section": "Earnings call"
   },
   {
    "i": 206,
-   "text": "And so, when I think about balancing those things, seeing the pivot to GPUs, CPUs, short lived, seeing the pivot in terms of how those are being utilized, we are, and I said this now, we’ve been short now for many quarters. I thought we were going to catch up. We are not. Demand is increasing. It is not increasing in just one place. It is increasing across many places. We’re seeing usage increases in products. We are seeing new products launch that are getting increasing usage, and increasing uses very quickly. When people see real value, they actually commit real usage.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "Rolls Royce deploys a system to really manage all of their maintenance of, whatever, their jet engines with 30,000 parts, a pretty complex supply chain, both planning, execution, inventory management systems, all built on Foundry agentic systems.",
+   "section": "Earnings call"
   },
   {
    "i": 207,
-   "text": "And I sometimes think this is where this cycle needs to be thought through completely, is that you know when you see these demand signals, and we know we’re behind, we do need to spend. But we’re spending with a different amount of confidence in usage patterns and in bookings, and I feel very good about that.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "RBI, which is an Austrian bank, showed me 20+ business processes end-to-end, and they were talking about whether it’s infra credit or what have you, how they are able to now do that so much more optimally. The breadth, the quality, their ability – Oh, by the way, the multi-model nature of it, they start with a frontier model. Many of them, in fact, the Unilever one, they just dropped an MAI model trained using our traces. Even the degree of sophistication of what I think of as model optimization, workload optimization, token optimization was just great to see.",
+   "section": "Earnings call"
   },
   {
    "i": 208,
-   "text": "I have said we are now likely to be short capacity to serve the most important things we need to do, which is Azure, our first-party applications. We need to invest in product R&D, and we’re doing end-of-life replacements in the fleet. We’re going to spend to make sure that happens. It’s about modernization. It’s about high quality. It’s about service delivery, and it’s about meeting demand.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "The breadth finally does feel like the enterprise workloads. They feel like to me, the database applications enterprises built in the past that I grew up with are happening now when it comes to AI. And in fact, if anything, some of the shiny object stuff is waning, which is, it’s not about the next big thing. They’re really more about, wow, can I build the system? Can I own the weights? Can I manage my costs? Can I have reliability? What about security?",
+   "section": "Earnings call"
   },
   {
    "i": 209,
-   "text": "And so, I feel good about doing that, and I feel good that we’ve been able to do it so efficiently and with a growing book of business behind it.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "And so, in that sense, the enterprise breadth motion is starting, but like everything else, the enterprise stuff is not a quarter over quarter. It’s a decade-long thing, and that’s what I’ve been waiting for, as opposed to four customers who buy a lot of capacity from you, and you can show a few quarters of growth. And that’s not a business, as far as I’m concerned.",
+   "section": "Earnings call"
   },
   {
    "i": 210,
-   "text": "SATYA NADELLA: Yeah, the only thing I would add to what Amy captured was, if you look out, there are two things that matter, I think, and that are critical in terms of how we think about our allocation of capital, also our R&D.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "I want the breadth. We are well positioned on the breadth, and we have large customers who want to buy from us. And we’re open for business with it. And as long as the pricing is right, we may sell them some. If not, we will be patient about building the breadth business.",
+   "section": "Earnings call"
   },
   {
    "i": 211,
-   "text": "One is, how efficient is our planet scale token factory? I mean, that’s, at the end of the day, what you have to do. And you in order to do that, you have to start with building out a very fungible fleet. It’s not like we’re building one data center in one region in the world that’s mega scale. We’re building it out across the globe for inference, for pre-training, for post-training, for RL, for datacenter, what have you. Therefore, the fungibility is super important.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "JONATHAN NEILSON: Thanks, Mark. Operator, next question, please.",
+   "section": "Earnings call"
   },
   {
    "i": 212,
-   "text": "The second thing that we’re also doing is continually modernizing the fleet. It’s not like we buy one version of, say, Nvidia and load up for all the gigawatts we have. Each year, your buy; you write the Moore’s Law. You continuously modernize and depreciate it. And that means you also use software to grow efficiency. I talked about, I think, 30% improvement on both serving up GPT-41 and 5o. That’s software.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "OPERATOR: The next question comes from the line of Gabriela Borges with Goldman Sachs. Please proceed.",
+   "section": "Earnings call"
   },
   {
    "i": 213,
-   "text": "And by the way, it’s helpful on A100s. It’s helpful on GB200s, and it’ll be helpful on GB300s. That’s the beauty of having the efficiency of the fleet.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "GABRIELA BORGES, Goldman Sachs: Hi, good evening. Thank you. Satya, I want to stay on this topic of breadth because you had a comment in the prepared remarks talking about how MAI can now be comparable to leading models within three to six months of their release. At the same time, you have OpenAI at 11% of revenue in the quarter.",
+   "section": "Earnings call"
   },
   {
    "i": 214,
-   "text": "Keep improving utilization, keep improving the efficiency. That’s what you do in the token factory.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "Maybe just take a step back and give us your latest thinking on how you think token mix and token value is going to evolve between the frontier MAI and maybe what some of your more sophisticated enterprise customers are doing from a proprietary AI strategy standpoint. Thank you.",
+   "section": "Earnings call"
   },
   {
    "i": 215,
-   "text": "The other aspect, which Amy spoke to, is we have some of the best agent systems that matter in the high value domains. It’s in information work. That’s the Copilot system. Coding, I mean, I should also say, one of the things I like about Copilot is, I mean, Copilot ARPUs compared to M365 ARPUs, it’s expansive. The same thing that happened between server and cloud, we used to always say, “Well, is it zero sum?” It turned out that the cloud was so much more expansive to the server market.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "SATYA NADELLA: Yeah, I think, in fact, I would say that you should think of three things perhaps as in the toolbox for any workload.",
+   "section": "Earnings call"
   },
   {
    "i": 216,
-   "text": "The same thing is happening in AI, because first, you could say, hey, our ARPUs are too low when it comes to M365, or you could say, we have the opportunity with AI to be much more expansive.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "The first is a new model drops, and it’s got some great performance, and you can eval max on whatever that matters to you, i.e., the outcome that matters to you by using it, people should use it. We saw that with some of the OpenAI models in the last quarter. They were fantastic models, and we’re obviously very thrilled about the progress OpenAI has made with Astra and also what’s to come. And I thought we saw some good demand on that.",
+   "section": "Earnings call"
   },
   {
    "i": 217,
-   "text": "Same thing with tools. I mean, tooling, this tools business was not a leading business, whereas coding business is going to be one of the most expansive AI systems. And so, we feel very good about being in that category. Same thing with security, same thing with health.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "Then the next thing people do is, hey, can I actually put multiple of the frontier models, because these have very different prices? In fact, this morning, artificial analysis had what I think is the real benchmark, which is the coding agents using our Fusion. And I think we were number two or number three there, which is awesome to see, which is you can now get frontier performance 45% faster, 75% cheaper. Who would want to not take that?",
+   "section": "Earnings call"
   },
   {
    "i": 218,
-   "text": "And in consumer, one of the things is it’s not just about ads, it’s ads plus subscriptions. That also opens up opportunity for us.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "If you’re a coding agent user, you want, in fact, Anthropic and OpenAI, by the way, to compete for your workload, not once a quarter but for every task. And that, to me, is what the value of these routers and auto Fusion routing does. And we are very excited about it.",
+   "section": "Earnings call"
   },
   {
    "i": 219,
-   "text": "When I look at the entirety of these high value agent systems, and when we look at the efficiency of and fungibility of our fleet, that’s what gives us the confidence to invest both the capital and the R&D talent to go after this opportunity.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "And then the last thing is another important one. A lot of customers are saying, hey, look – take the Unilever one, it’s their system. They will ultimately take even the traces after having done even a bunch with frontier models, and they just want to train their own model. It can be open weights, or in this case, it was MAI model.",
+   "section": "Earnings call"
   },
   {
    "i": 220,
-   "text": "MARK MOERDLER: That was pretty amazing. I really appreciate all the details.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "And so, I think all of that needs to be as options that are available, and then depending on pricing, depending on the need of the customer, they will exercise it. And there’s a temporality to it. It’s never like, oh, I start one place and that’s where I stop. It’s like I may start at the frontier. I may go to an open weight. I may go to an MAI model. I may go back to the frontier for the next drop for a few months, come out. That’s how I think how dynamic these workloads are.",
+   "section": "Earnings call"
   },
   {
    "i": 221,
-   "text": "JONATHAN NEILSON: Thanks, Mark. Operator, next question, please. (Operator Direction.)",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "And that’s where, when we think about Foundry or when we think about Fabric or when we think about Copilot and GitHub Copilot, we really want to build a model system that delivers customers’ value continuously, versus them being stuck in any one thing.",
+   "section": "Earnings call"
   },
   {
    "i": 222,
-   "text": "KARL KEIRSTEAD, UBS: Okay, thank you. This one is for Amy.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "GABRIELA BORGES: Thank you.",
+   "section": "Earnings call"
   },
   {
    "i": 223,
-   "text": "Amy, I certainly don’t want to take you down too complex an accounting path with this question. But the investment in OpenAI that sits another income at $4.1 billion is so large that I think the audience listening in could benefit from a little bit more color about what that is. It feels like it’s so much larger than you were running through other income in prior quarters that it mustn’t just be your share of the OpenAI losses.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "JONATHAN NEILSON: Thanks, Gabriela. Operator, next question, please.",
+   "section": "Earnings call"
   },
   {
    "i": 224,
-   "text": "Could you just describe that and what we can expect in subsequent quarters, and whether this signals any kind of accounting change? Thanks so much.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "OPERATOR: The next question comes from the line of Brent Thill with Jefferies. Please proceed.",
+   "section": "Earnings call"
   },
   {
    "i": 225,
-   "text": "AMY HOOD: The Q1 number was not impacted at all by the new agreement that was put in place. Let me first say that. Secondly, that increased loss was all due to our percentage of losses and OpenAI equity method, just to be very clear. There is not anything there that is not the increased losses from OpenAI.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "BRENT THILL, Jefferies: Thanks. Amy, good to see Azure approaching 50%. You have another line item approaching 50%, and that’s your operating margin. I think many ask, how can you sustain this level of growth with a 50 in the top and a 50 in the bottom? Maybe you can discuss the operational improvements you continue to put forward to maintain that that high level on the bottom line.",
+   "section": "Earnings call"
   },
   {
    "i": 226,
-   "text": "KARL KEIRSTEAD: Okay, understood. Thank you.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "AMY HOOD: Thanks, Brent. Let me first say the best solution here is revenue growth. And so, I would say I tend to start and focus there, even though I think many people seem to think I start at the bottom of the P&L and work up. The right answer is you always start at the top of the P&L and work down.",
+   "section": "Earnings call"
   },
   {
    "i": 227,
-   "text": "AMY HOOD: Thanks, Karl.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "And so, what we’ve been focused on, and I think really, it’s almost inherent in all of the commentary, is we change segments because we’re changing how we deliver products and services to customers. We’re changing it because we’re delivering new and different products with a lot, a lot of value in them, and those products are far more integrated than they were before.",
+   "section": "Earnings call"
   },
   {
    "i": 228,
-   "text": "JONATHAN NEILSON: Thanks, Karl. Operator, next question, please. (Operator Direction.)",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "I think when you see that revenue accelerate at the top line, of course, it does, in a pretty healthy way, contribute to positive margin and positive margin dollars, which I think I need people to also focus on.",
+   "section": "Earnings call"
   },
   {
    "i": 229,
-   "text": "MARK MURPHY, JP Morgan: Thank you so much. We seem to be entering into a new era where the contractual commitments from a small number of AI natives are just incredibly large, and not only at absolute terms, but sometimes relative to the size of the companies themselves, for instance, contracts worth hundreds of billions of dollars that are 20 times their current revenue scale.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "The second piece is there’s real focus on efficiency because efficiency, when we say the word, I think people believe it’s cost related. The outcome is cost related, but the real benefit of efficiency is stability, its security, its reliability, is that it delivers the highest quality unit at the lowest possible cost. And so, it’s operational excellence.",
+   "section": "Earnings call"
   },
   {
    "i": 230,
-   "text": "Philosophically, how do you evaluate the ability of those companies to follow through on these commitments? And how do you think about placing guardrails on customer concentration for any single entity?",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "And so, I think when you think about, you can deliver product excellence, which is what we’re really focused on, I think we did a very good job on product quality in the past quarter, which I think teams should be proud of in lots of places. I think then you have this operational focus on improvement, and then it is a real focus in terms of operating expense to make sure it’s going toward building the new thing or providing security and quality.",
+   "section": "Earnings call"
   },
   {
    "i": 231,
-   "text": "SATYA NADELLA: Yeah, maybe I’ll start and then, Amy, you can add.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "And I think we’ve made, I think, a very active choice to be really focused on those two things, especially in this environment and how important it is. And I think when you do those things and you happen to be in a good market with breadth and breadth in customers and a global business, we’ve seen a good result.",
+   "section": "Earnings call"
   },
   {
    "i": 232,
-   "text": "I mean, it goes back a little bit, Mark, to what I said about building first the asset itself such that it’s most fungible, and then to recognize the strength of even our portfolio. We have a third-party business. We have a first-party business. We have third party also spread between enterprise, digital natives.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "This quarter in particular, when you’re delivering a lot of efficiency gains in a quarter, and you can deliver revenue growth without spending additional costs, you, of course, see a benefit, which we did, but I feel good about what’s behind that number, which is, I think, a focus on the right levers.",
+   "section": "Earnings call"
   },
   {
    "i": 233,
-   "text": "I’ve always felt that we need a balance there, because it may start with digital natives. They’re always going to be the early adopters. You always have the hit app of the generation, and then, essentially, it spreads throughout. The enterprise adoption cycle is just starting.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "JONATHAN NEILSON: Thanks, Brent. Operator, next question, please. (Break for direction.)",
+   "section": "Earnings call"
   },
   {
    "i": 234,
-   "text": "And so, therefore, having over the arc of time, I think that third-party balance of customers will only increase. But it’s great to have the hit first-party apps in the beginning, because you can build scale that then, it’s a fungible. And that’s where the key is. You don’t want to build for a digital native as if you’re just doing hosting for them. You want to build.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "OPERATOR: Our next question comes from the line of Brad Reback with Stifel.",
+   "section": "Earnings call"
   },
   {
    "i": 235,
-   "text": "That’s where I think some of the decision making of ours is probably getting better understood. What do we say yes to? What do we say no to? I think there was a lot of confusion. Hopefully, by now, anyone who’s switched on would figure this out.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "BRAD REBACK, Stifel: Great. Sorry about that. I did not hear my name.",
+   "section": "Earnings call"
   },
   {
    "i": 236,
-   "text": "And so, that’s, I think, one thing we’re doing on the third party, but the one first-party is probably where a lot of our leverage comes. And it’s not even about one hit app on our first party, even. Our portfolio of stuff, which I just walked through in the earlier answer, gives us, again, the confidence that between that mix, we will be able to use our fleet to the maximum.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "On M365 consumption, when you all shifted GitHub from a per-seat model to a consumption model, it unlocked a ton of revenue growth for y’all. As you think about the tools in place now, on the consumption side for the core M365 customer, do you think the unlocks as fast and without sales effort, or is it going to take a fair amount of effort to get those meters spinning? Thanks.",
+   "section": "Earnings call"
   },
   {
    "i": 237,
-   "text": "And remember, these assets, especially the data centers and so on, are long assets. There will be many refresh cycles for any one of these when it comes to the gear.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "SATYA NADELLA: Yeah, thanks for the question. I think on the coding side, it will be faster just because I think people are used to paying on this pay-go as the general market and how it works. And if anything, hopefully some of the things that we announced even at GitHub Universe today with Fusion are a more attractive way, because even if you think about it, you buy a bunch of credits, and you want to use those credits most efficiently. That’s the promise of GitHub Copilot Fusion. We are very optimistic about making progress on that.",
+   "section": "Earnings call"
   },
   {
    "i": 238,
-   "text": "I feel that once you think about all those dimensions, the concentration risk gets mitigated by being thoughtful about how you really ensure the build is for the broad customer base.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "And then when it comes to Copilot itself, we are trying to make sure that we, in some sense, are driving more and more value into the subscription with every model drop, and essentially consolidating the frontier gains for broad deployment. And in many instances, as my remark said, IT funds this as the thing that you want to have standard issue across the board. And at the same time, you have your pay-as-you-go or consumption meters for places where you need it.",
+   "section": "Earnings call"
   },
   {
    "i": 239,
-   "text": "AMY HOOD: And maybe just to help with another angle, because I think Satya has helped a lot, is that when you think about concentration risk or delivering to any customer, you have to remember that, because we’re talking about this very large, flexible fleet that can be used for anyone and for any purpose, 1P, 3P, and including our commercial cloud, by the way, which I should be quite clear on, it is pretty flexible in every regard, you have to remember that the CPU and GPU and the storage gear doesn’t come into play until the contracts start happening.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "And so, both of those options are open, and I think that’s why with Copilot, as Amy referenced, which is we’re trying to make sure that customers understand both options. They’re able to use the two options in the optimal way that benefits them. We don’t want them to overbuy one thing and then feel like they’re token maxing because that doesn’t serve anybody’s purpose.",
+   "section": "Earnings call"
   },
   {
    "i": 240,
-   "text": "And so, you’re right. Some of these large contracts have delivery dates over time, so you get a lot of lead time in being able to say, oh, what’s the status? And so, I think we’re pretty thoughtful around what’s always gone in our RPO balance, and been considerate of that. There’s always been that taken into account when we publish that bookings number and publish the RPO balance.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "We want to make sure that they understand the value of the subscription and how it is a continually improving value. It’s not even static, and at the same time, you can exercise this consumption meter.",
+   "section": "Earnings call"
   },
   {
    "i": 241,
-   "text": "MARK MURPHY: Thank you very much.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "And so, that’s a little bit of the degree of sophistication in both in our sales motions, even a customer’s understanding that’s, I think, coming together. We feel very good about the progress, but a lot more to do.",
+   "section": "Earnings call"
   },
   {
    "i": 242,
-   "text": "JONATHAN NEILSON: Thanks, Mark. Operator, next question, please. (Operator Direction.)",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "AMY HOOD: And I think I would say it’s also why we’ve made the investment into the Frontier Company here, coupled with changes in our sales motion, which I talked a little bit about. We need both of those things to make sure customers are – because what I think Satya is saying, we want them to utilize both the Copilot license to its fullest, and understand when the consumption meter is delivering value to them.",
+   "section": "Earnings call"
   },
   {
    "i": 243,
-   "text": "BRAD ZELNICK, Deutsche Bank: Great. Thanks so much for taking the question, and I’ll echo my congrats on an amazing start to the year.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "The investment in the FDE organization or the Frontier Co, as well as new motions within our Modern Work and Microsoft 365 sales teams, are both meant to do that. And I think, to Satya’s point, it will be a slower move outside of coding, but I also still think we’re still seeing encouraging signs. And I’m still positive about that.",
+   "section": "Earnings call"
   },
   {
    "i": 244,
-   "text": "Amy, is there any way to quantify or frame the revenue impact of Azure being short on capacity? And while I appreciate the constraints you face are brought across the industry, is there risk of workloads going elsewhere, and how do you mitigate that?",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "BRAD REBACK: Thank you.",
+   "section": "Earnings call"
   },
   {
    "i": 245,
-   "text": "AMY HOOD: Yeah, Brad, it’s a great question. It’s always hard to quantify precisely what would have been the revenue impact in quarter, but I would offer a way to think about it, is Azure probably does bear most of the revenue impact, because when you think about real priorities that you have to fill first, it’s obviously the increasing usage and adoption and sales we’ve seen of M365 Copilot and the usage of Copilot Chat, which we’ve seen very different patterns, which we’re encouraged by. It’s the adoption of security features. It’s the GitHub momentum.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "JONATHAN NEILSON: Thanks, Brad. Operator, we have time for one last question.",
+   "section": "Earnings call"
   },
   {
    "i": 246,
-   "text": "And so, when you’re thinking about it, that is where, and it is a priority for us to allocate resourcing there first. And so, you are right to ask, how do I think about that? We’ve worked very hard to try to mitigate it as best we can, but we have been short in Azure. And we’ve been clear on it.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "OPERATOR: The next question will come from the line of Tal Liani with Bank of America. Please proceed.",
+   "section": "Earnings call"
   },
   {
    "i": 247,
-   "text": "And I would say the other two priorities that I haven’t mentioned maybe as much before, it’s also just making sure our product teams and the AI talent that we’ve been able to hire into the company, really, over the past year and a half, have access also to significant capacity, because we’re seeing it make the product better in a loop that is adding great benefit today, into products people are using today for real-world work.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "TAL LIANI, Bank of America: Hey, just clarification on something you just said. Did you disclose the Copilot numbers this quarter?",
+   "section": "Earnings call"
   },
   {
    "i": 248,
-   "text": "And so, we are making that a priority to make sure our research teams have that as well as our product engineering teams. And yes, it does impact Azure directly. That is the place where you see that prioritization, but I think it’s probably hard for me to give an exact number. But it is safe to say that the number could be higher.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "But my question is more about the capital commitment or the capital strategy. You said in the prepared remarks that you will approach raising capital if need be in the future. Can you discuss your strategy around it between debt and equity and other sources? How do you intend to raise capital if need be? Thanks.",
+   "section": "Earnings call"
   },
   {
    "i": 249,
-   "text": "BRAD ZELNICK: Great. Thank you.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "AMY HOOD: Great. I’ll take that. I think what I said is, if it’s attractive and makes sense. We’re lucky; we have a lot of flexibility in terms of our capacity to raise financing. I’ve talked about this before. There’s a form of financing called leasing, and we’ve been using that one as a vehicle. Also, we’re fortunate to have access in the debt markets, given that where our ratings are, and we haven’t been able to, and we haven’t yet, I would say, tap that.",
+   "section": "Earnings call"
   },
   {
    "i": 250,
-   "text": "JONATHAN NEILSON: Thanks, Brad. Operator, we have time for one last question. (Operator Direction.)",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "And then, of course, there’s other options, but I think the way I see it is we’re feeling good that we’re free cash flow positive. We feel good that the return on every dollar of CapEx we’re spending, we’re confident in that. And therefore, we feel like we have lots of options to be able to tap the financing markets when they make sense and they’re attractive.",
+   "section": "Earnings call"
   },
   {
    "i": 251,
-   "text": "KASH RANGAN, Goldman Sachs: Thank you very much.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "And we did not disclose, to answer your direct question, an update on the Copilot number this quarter. We talked about momentum in revenue and usage.",
+   "section": "Earnings call"
   },
   {
    "i": 252,
-   "text": "Amy, I just wanted to congratulate you. I think you said before that it is possible to accelerate Azure growth while getting efficient margins, and you’ve done it. Congrats on that.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "TAL LIANI: Thank you.",
+   "section": "Earnings call"
   },
   {
    "i": 253,
-   "text": "I have one for you, Satya. With respect to the elephant in the room, just being a little bit more direct, following up on Keith Weiss’ question, there’s talk that another hyperscaler came in and took away the business that was rightfully Microsoft’s. I’m sure that there is a different point of view here.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
+   "text": "JONATHAN NEILSON: Thanks, Tal. That wraps up the Q&A portion of today’s earnings call.",
+   "section": "Earnings call"
   },
   {
    "i": 254,
-   "text": "I’m wondering if you could offer some perspective on your criteria to, is it about a certain volume of business that you wish to execute on the Microsoft paper, or something broader than that, that I don’t think maybe people fully appreciate the terminal value that Microsoft will have on its balance sheet at the end of these contracts, which I think is probably being underestimated, as you have the full stack and you’ve got the multiple vectors to monetize, be it databases, Foundry, and to your point, that you are a platform company, not just a hyperscaler?",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
-  },
-  {
-   "i": 255,
-   "text": "Maybe that’s what it is all about, or maybe there’s another story about you letting the other hyperscaler company come in from nowhere, and claiming a big piece of that four-to-five-year puzzle. Thank you so much once again, really appreciate it, and congratulations.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
-  },
-  {
-   "i": 256,
-   "text": "SATYA NADELLA: Well, thanks, Kash. I mean, for us, again, it just always goes back to, I think, the core principle, which is build a fleet that is fungible across the planet and works for third-party and first-party and research. That’s essentially what we have done.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
-  },
-  {
-   "i": 257,
-   "text": "And so, when some demand comes in shapes that don’t fit that goal, where it’s too concentrated, not just by customer, by location, by type of skewing, I think Amy mentioned some very key things, when you think about the margin profile of a hyperscaler, you’ve got to remember this the AI accelerator piece. But there’s compute, there’s storage. And if so, if all of the demand just comes for just one meter, that’s really not a long-term business we want to be in.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
-  },
-  {
-   "i": 258,
-   "text": "That’s even from a third party. We have to balance it with all of our first-party stuff, because that’s, after all, a different margin stack for us. And then we have to fund our own R&D and model capability, because in the long run, that’s what’s going to differentiate us.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
-  },
-  {
-   "i": 259,
-   "text": "And so, I look at all of those, we use all of that to make sure we are saying yes to all the demand that we want. We say no to some of the demand that may be something that we could serve, but it’s not in our long-term interest. And so, that’s the decision making we’ve done, and we feel very, very good about the decisions. In some sense, I feel even each time we say no to, the day after, I feel better.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
-  },
-  {
-   "i": 260,
-   "text": "KASH RANGAN: That’s fantastic, very clear.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
-  },
-  {
-   "i": 261,
-   "text": "AMY HOOD: Yeah. And Kash, I think this is our last call with you, and I just want to say thanks and congratulations. It’s been a privilege to work with you, and best of luck.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
-  },
-  {
-   "i": 262,
-   "text": "SATYA NADELLA: Let me add to that. Best of luck, Kash.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
-  },
-  {
-   "i": 263,
-   "text": "KASH RANGAN: Thank you so much. Very kind of you.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
-  },
-  {
-   "i": 264,
-   "text": "JONATHAN NEILSON: Thanks, Kash.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
-  },
-  {
-   "i": 265,
-   "text": "That wraps up the Q&A portion of today’s earnings call. Thank you for joining us today, and we look forward to speaking with all of you soon.",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
-  },
-  {
-   "i": 266,
-   "text": "SATYA NADELLA: Thank you all. (Operator Direction.)",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
-  },
-  {
-   "i": 267,
-   "text": "END Microsoft Corp (MSFT)",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
-  },
-  {
-   "i": 268,
-   "text": "2026 ANNUAL REPORT",
-   "section": "Operator, can you please repeat your instructions? (Operator Direction.)"
-  },
-  {
-   "i": 269,
-   "text": "DOWNLOAD NOW Follow us Share this page Surface Laptop Ultra Surface Pro Surface Laptop Surface RTX Spark Dev Box Explore Copilot Explore Microsoft products Windows 11 apps Account profile Download Center Microsoft Store support Returns Order tracking Certified Refurbished Why buy from Microsoft Store Flexible Payments Microsoft in education Devices for education Microsoft Teams for Education Microsoft 365 Education How to buy for your school Educator training and development Deals for students and parents AI for education Microsoft AI Microsoft Security Dynamics 365 Microsoft 365 Microsoft Power Platform Microsoft Teams Microsoft Copilot Small Business Azure Microsoft Developer Microsoft Learn Support for AI marketplace apps Microsoft Tech Community Microsoft Marketplace Software companies",
-   "section": "VIEW ONLINE"
-  },
-  {
-   "i": 270,
-   "text": "Visual Studio Careers About Microsoft Company news Privacy at Microsoft Investors Diversity and inclusion Accessibility Sustainability English (United States)",
-   "section": "VIEW ONLINE"
-  },
-  {
-   "i": 271,
-   "text": "Your Privacy Choices Opt-Out Icon Your Privacy Choices Your Privacy Choices Opt-Out Icon Your Privacy Choices Consumer Health Privacy Sitemap Contact Microsoft Privacy Manage cookies Terms of use Trademarks Safety & eco Recycling About our ads",
-   "section": "VIEW ONLINE"
+   "text": "Thank you for joining us today, and we look forward to speaking with all of you soon.",
+   "section": "Earnings call"
   }
  ],
- "retrievedAt": "2026-12-13"
+ "retrievedAt": "2026-12-22"
 }

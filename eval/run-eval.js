@@ -11,6 +11,7 @@
 //   npm run eval:validate    check every anchor and every near-miss against the corpus
 //   npm run eval -- --only ask:amd-fact-01     one unit, for a resume or a debug
 //   npm run eval -- --budget 18                hard cap on model calls
+//   npm run eval -- --stamp                    record each checkpointed unit's input hash, 0 calls
 //
 // The free Gemini tier allows 20 model calls per day, so a run is a scarce
 // resource and the harness treats it like one: it refuses to start a plan that
@@ -24,8 +25,8 @@ import questionsDoc from './questions.json' with { type: 'json' };
 import movementsDoc from './movements.json' with { type: 'json' };
 import { askQuestion } from '../src/core/ask.js';
 import { compareGuidance } from '../src/core/compare.js';
-import { sentenceById, sentences, docsFor } from '../src/core/corpus.js';
-import { search } from '../src/core/retrieve.js';
+import { sentenceById, sentences, docsFor, resolveTicker } from '../src/core/corpus.js';
+import { search, guidanceCandidates } from '../src/core/retrieve.js';
 import { normalizeForMatch } from '../src/core/text.js';
 import { verifyQuote } from '../src/core/verify.js';
 import { isConfigured, modelName, modelChain } from '../src/core/gemini.js';
@@ -34,6 +35,8 @@ import { installStub } from './stub.js';
 import { installTap, modelJson } from './lib/tap.js';
 import { wilson, fmt, median, p95, matchesAll, matchesAny } from './lib/metrics.js';
 import { scoreMovements } from './lib/score-movements.js';
+import { checkPeriods } from './lib/periods.js';
+import corpusBundle from '../corpus/bundle.js';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const RESULTS = path.join(ROOT, 'eval', 'results');
@@ -60,7 +63,7 @@ const EQ = movementsDoc.meta.directionEquivalence;
 
 function buildPlan() {
   const units = [];
-  // Every company with a hand-labelled movement set needs its own compare run,
+  // Every company with a labelled movement set needs its own compare run,
   // whether or not it also carries a scored workflow question.
   const companies = [...new Set([
     ...Object.keys(movementsDoc.companies),
@@ -147,6 +150,11 @@ function validate() {
       const hit = spec && spec.items.some((g) => new RegExp(q.metricPattern, 'i').test(g.metric));
       if (!hit) push(q.id, `metricPattern matches no ground-truth item for ${q.company}`);
     }
+  }
+
+  // A company's three documents must report one quarter (eval/lib/periods.js).
+  for (const r of checkPeriods(corpusBundle)) {
+    for (const p of r.problems) push(`corpus:${r.ticker}`, `documents cover different quarters: ${p}`);
   }
 
   for (const [company, spec] of Object.entries(movementsDoc.companies)) {
@@ -413,13 +421,29 @@ function rawModelOutput(unit, captured) {
 // ---------------------------------------------------------------- state
 
 async function readState(key) {
+  const fresh = () => ({ suiteKey: key, mode: MODE, units: {}, startedAt: new Date().toISOString() });
+  let raw;
   try {
-    const raw = JSON.parse(await fs.readFile(STATE_FILE, 'utf8'));
-    if (raw.suiteKey !== key || raw.mode !== MODE) return { suiteKey: key, mode: MODE, units: {}, startedAt: new Date().toISOString() };
-    return raw;
+    raw = JSON.parse(await fs.readFile(STATE_FILE, 'utf8'));
   } catch {
-    return { suiteKey: key, mode: MODE, units: {}, startedAt: new Date().toISOString() };
+    return fresh();
   }
+  if (raw.mode !== MODE) return fresh();
+  if (raw.suiteKey === key) return raw;
+  // The suite changed. Keep a finished unit only if what its model call saw is
+  // byte-for-byte what it would see now.
+  const state = { ...fresh(), day: raw.day, callsToday: raw.callsToday, carriedFrom: { suiteKey: raw.suiteKey, startedAt: raw.startedAt }, dropped: [] };
+  for (const unit of PLAN) {
+    const old = raw.units[unit.id];
+    if (!old || old.status !== 'done') continue;
+    const now = await unitInputHash(unit);
+    if (old.inputHash && old.inputHash === now) {
+      state.units[unit.id] = { ...old, carriedOver: old.carriedOver || { fromSuite: raw.suiteKey, inputHash: now } };
+    } else {
+      state.dropped.push({ id: unit.id, reason: old.inputHash ? 'model input changed' : 'no input hash recorded' });
+    }
+  }
+  return state;
 }
 const saveState = (state) => fs.writeFile(STATE_FILE, JSON.stringify(state, null, 2));
 
@@ -427,6 +451,46 @@ async function runUnit(unit) {
   if (unit.kind === 'compare') return compareGuidance({ ticker: unit.company });
   if (unit.kind === 'ask') return askQuestion({ question: unit.q.question, ticker: unit.q.company });
   return plainAnswer({ question: unit.q.question, ticker: unit.q.company });
+}
+
+// ---------------------------------------------------------------- unit input hash
+
+// A unit's model output depends on the code that builds the prompt and on the
+// exact sentences that prompt shows the model. Both are hashed here. When the
+// suite changes (a relabel, a rebuilt document), a checkpointed unit whose
+// input hash is unchanged is carried over instead of paying for the same call
+// again; a unit whose input moved is run again. Retrieval statistics are
+// corpus-wide, so a new document for one company can change what another
+// company's question retrieves: that case changes the hash and is rerun.
+const PROMPT_CODE = [
+  'src/core/ask.js', 'src/core/compare.js', 'src/core/gemini.js', 'src/core/retrieve.js',
+  'src/core/corpus.js', 'src/core/text.js', 'src/core/cite.js', 'eval/lib/plain-arm.js',
+];
+let codeHash = null;
+async function promptCodeHash() {
+  if (codeHash) return codeHash;
+  const h = crypto.createHash('sha256');
+  for (const f of PROMPT_CODE) h.update(f).update(await fs.readFile(path.join(ROOT, f)));
+  codeHash = h.digest('hex').slice(0, 16);
+  return codeHash;
+}
+// What the prompt prints for a sentence. The BM25 score is not shown to the
+// model, so it is left out.
+const shown = (s) => [s.id, s.docId, s.role, s.section || '', s.page || '', s.text];
+async function unitInputHash(unit) {
+  const h = crypto.createHash('sha256').update(await promptCodeHash()).update(unit.kind);
+  if (unit.kind === 'compare') {
+    const t = resolveTicker(unit.company);
+    h.update(JSON.stringify(docsFor(t).map((d) => [d.id, d.company, d.role, d.form, d.filingDate, d.sourceUrl])));
+    h.update(JSON.stringify(guidanceCandidates(t, ['press_release', 'filing'], 40).map(shown)));
+    h.update(JSON.stringify(guidanceCandidates(t, ['call'], 42).map(shown)));
+  } else {
+    const q = String(unit.q.question || '').trim();
+    const t = resolveTicker(unit.q.company);
+    h.update(JSON.stringify([q, t]));
+    h.update(JSON.stringify(search(q, { ticker: t, k: 24 }).map(shown)));
+  }
+  return h.digest('hex').slice(0, 16);
 }
 
 // ---------------------------------------------------------------- run
@@ -454,9 +518,40 @@ async function main() {
     return;
   }
   if (has('--plan')) {
-    console.log(`\nPlan (${MODE}): ${PLANNED_CALLS} model calls, budget ${BUDGET}\n`);
-    for (const u of PLAN) console.log(`  ${u.calls} call  ${u.id}`);
+    // Which checkpointed units would be reused (same suite, or same input hash)
+    // and which would be paid for. Reads run-state.json, writes nothing.
+    const state = MODE === 'baseline' ? { units: {} } : await readState(suiteHash);
+    const scope = ONLY ? PLAN.filter((u) => u.id === ONLY || u.id.endsWith(`:${ONLY}`)) : PLAN;
+    const reuse = (u) => state.units[u.id]?.status === 'done';
+    const toRun = scope.filter((u) => !reuse(u));
+    console.log(`\nPlan (${MODE}): ${PLANNED_CALLS} units' worth of calls in the full suite, budget ${BUDGET}`);
+    console.log(`This invocation: ${toRun.reduce((n, u) => n + u.calls, 0)} model call(s) before retries, ${scope.length - toRun.length} unit(s) reused\n`);
+    for (const u of scope) {
+      const s = state.units[u.id];
+      const tag = !reuse(u) ? 'run' : s.carriedOver ? 'carry over (input hash unchanged)' : 'cached (same suite)';
+      console.log(`  ${u.calls} call  ${u.id.padEnd(26)} ${tag}`);
+    }
+    for (const d of state.dropped || []) console.log(`  dropped from checkpoint: ${d.id} (${d.reason})`);
     console.log('');
+    return;
+  }
+
+  if (has('--stamp')) {
+    // Only for a checkpoint made on exactly these inputs: the suite key proves it.
+    const raw = JSON.parse(await fs.readFile(STATE_FILE, 'utf8'));
+    if (raw.suiteKey !== suiteHash) {
+      console.error(`Refusing to stamp: run-state.json was made for suite ${raw.suiteKey}, the inputs now hash to ${suiteHash}.`);
+      process.exit(2);
+    }
+    let n = 0;
+    for (const unit of PLAN) {
+      const u = raw.units[unit.id];
+      if (u?.status !== 'done') continue;
+      u.inputHash = await unitInputHash(unit);
+      n += 1;
+    }
+    await fs.writeFile(STATE_FILE, JSON.stringify(raw, null, 2));
+    console.log(`Stamped ${n} checkpointed units with their input hash (suite ${suiteHash}). 0 model calls.`);
     return;
   }
 
@@ -511,7 +606,7 @@ async function main() {
     const tap = installTap();
     for (const unit of planned) {
       if (state.units[unit.id]?.status === 'done') {
-        console.log(`  ${unit.id.padEnd(28)} cached from a previous run`);
+        console.log(`  ${unit.id.padEnd(28)} ${state.units[unit.id].carriedOver ? 'carried over: model input unchanged' : 'cached from a previous run'}`);
         continue;
       }
       const previous = state.units[unit.id];
@@ -537,7 +632,7 @@ async function main() {
           attempts.push({ at: new Date(t0).toISOString(), keySlot: KEY_SLOT, outcome: 'ok', status: 200, ms });
           callsUsed += unit.calls;
           state.callsToday = callsUsed;
-          state.units[unit.id] = { status: 'done', ms, calls: unit.calls, keySlot: KEY_SLOT, attempts, modelRaw: raw, result };
+          state.units[unit.id] = { status: 'done', ms, calls: unit.calls, keySlot: KEY_SLOT, attempts, modelRaw: raw, result, inputHash: await unitInputHash(unit) };
           await saveState(state);
           console.log(`  ${unit.id.padEnd(28)} ok  ${String(ms).padStart(6)}ms`);
           done = true;
@@ -634,6 +729,10 @@ async function main() {
   const callsSucceeded = allAttempts.filter((a) => a.outcome === 'ok').length;
   const callsAttempted = allAttempts.length;
   const callsFailed = callsAttempted - callsSucceeded;
+  // Calls this run paid for: attempts on units that were not carried over.
+  const thisRunAttempts = Object.entries(state.units)
+    .filter(([id, u]) => !id.startsWith('baseline:') && !u.carriedOver)
+    .flatMap(([, u]) => attemptsOf(u));
 
   // Which model actually answered each completed unit. The head of the chain is
   // not evidence: with a fallback chain, a unit can be answered by any model in it.
@@ -643,6 +742,7 @@ async function main() {
     modelsAnswered[u.result.model] = (modelsAnswered[u.result.model] || 0) + 1;
   }
   const answeredList = Object.keys(modelsAnswered);
+  const carried = PLAN.map((u) => u.id).filter((id) => state.units[id]?.carriedOver);
   const deployment = MODE === 'model' ? await deployedModelEvidence() : null;
 
   const results = {
@@ -660,7 +760,20 @@ async function main() {
     startedAt,
     corpusHash,
     suiteHash,
-    budget: { callsPlanned: PLANNED_CALLS, callsSucceeded, callsFailed, callsAttempted, cap: BUDGET },
+    budget: {
+      callsPlanned: PLANNED_CALLS, callsSucceeded, callsFailed, callsAttempted, cap: BUDGET,
+      thisRun: { callsAttempted: thisRunAttempts.length, callsSucceeded: thisRunAttempts.filter((x) => x.outcome === 'ok').length },
+    },
+    carriedOver: carried.length
+      ? {
+        units: carried,
+        fromSuite: state.carriedFrom?.suiteKey || null,
+        fromRunStartedAt: state.carriedFrom?.startedAt || null,
+        rerun: PLAN.map((u) => u.id).filter((id) => !carried.includes(id)),
+        dropped: state.dropped || [],
+        rule: 'A unit is carried over from the previous run only when its model input hash (the prompt code plus every sentence the prompt shows the model) is unchanged. Its attempts, latency and output are the previous run\'s. Scores are recomputed against the current labels.',
+      }
+      : null,
     runComplete,
     runState: runComplete
       ? 'complete'
@@ -693,7 +806,7 @@ async function main() {
     units: PLAN.map((u) => {
       const s = state.units[u.id];
       return s
-        ? { id: u.id, status: s.status === 'done' ? 'done' : 'pending', ms: s.ms, keySlot: s.keySlot || 'unspecified', model: s.result?.model || null, quota: s.quota || false, attempts: attemptsOf(s) }
+        ? { id: u.id, status: s.status === 'done' ? 'done' : 'pending', ms: s.ms, keySlot: s.keySlot || 'unspecified', model: s.result?.model || null, quota: s.quota || false, carriedOver: Boolean(s.carriedOver), inputHash: s.inputHash || null, attempts: attemptsOf(s) }
         : { id: u.id, status: 'pending' };
     }),
   };
